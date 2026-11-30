@@ -238,6 +238,25 @@ body #status-menu:not(.u) .search-container{opacity:1;translate:none}}
 @media (min-width:927px){@container style(--stuck:1){
 body #status-menu:not(.u)~.list-block .list-table>tbody:first-of-type{opacity:1;translate:none}
 body #status-menu:not(.u)~.list-block .list-table .list-table-header{position:sticky;top:42px;left:auto;margin-left:50%}}}
+/* back to top: MAL's status tabs are plain links, so the active tab's ::after becomes a fixed button that follows
+   its own link back to the top of the current view. MAL custom CSS can't run JS and the DOM has no scroll-to-top
+   control (all href="#" are Vue-handled), so this reloads the page — but keeps the same tab. High specificity is
+   needed because the theme sets content:none on every tab's ::after. */
+@container style(--stuck:1){
+body[data-query*='"status":7'] #status-menu .status-button.all_anime::after,
+body[data-query*='"status":1'] #status-menu .status-button.watching::after,
+body[data-query*='"status":1'] #status-menu .status-button.reading::after,
+body[data-query*='"status":2'] #status-menu .status-button.completed::after,
+body[data-query*='"status":3'] #status-menu .status-button.onhold::after,
+body[data-query*='"status":4'] #status-menu .status-button.dropped::after,
+body[data-query*='"status":6'] #status-menu .status-button.plantowatch::after,
+body[data-query*='"status":6'] #status-menu .status-button.plantoread::after{
+content:"\f077";position:fixed;left:auto;right:22px;bottom:22px;z-index:160;display:grid;place-items:center;box-sizing:border-box;
+width:42px;height:42px;border:1px solid hsla(var(--accent),.45);border-radius:50%;
+background:hsla(var(--bgAlt),.85);color:hsl(var(--accent));box-shadow:0 6px 20px hsla(0,0%,0%,.45);
+font:14px/1 "FontAwesome 4";text-shadow:none;text-decoration:none;opacity:.88;
+transition:transform var(--timeButton) var(--bezierFast),box-shadow var(--timeButton) var(--bezierFast),opacity var(--timeButton) var(--bezierFast)}
+body[data-query] #status-menu .status-button::after:hover{opacity:1;transform:translateY(-3px);box-shadow:0 9px 26px hsla(0,0%,0%,.55)}}
 /* special tags: gold trophy badge for Award-winning (top-right; on favourite cards stacked under the ribbon; hidden
    on hover like it), soft rose glow around Heart-touching cards. The badge is drawn by MAL's empty, hidden status cell (not by the
    tag link), so "Award-winning" still shows by name in the hover tag list, with a gold trophy icon. */
