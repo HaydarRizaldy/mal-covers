@@ -725,9 +725,9 @@ body #status-menu.fixed::after{opacity:0}
 body #status-menu.fixed .search-container{opacity:1;translate:none}
 /* cinematic banner: shorter than Brink's 30vw, framed a little higher, with the owner's name (Dela Gothic One) and the day's quote
    (--bannerQuote: quote, line break, attribution) over a bottom fade into the page */
-body #cover-image-container{height:clamp(210px,19vw,350px) !important;min-height:0 !important;max-height:none !important}
+body #cover-image-container{height:clamp(250px,24vw,420px) !important;min-height:0 !important;max-height:none !important}
 body #cover-image{object-position:50% 28%}
-body .list-block{min-height:calc(100vh - (42px + clamp(210px,19vw,350px))) !important}
+body .list-block{min-height:calc(100vh - (42px + clamp(250px,24vw,420px))) !important}
 body #cover-image-container::before{content:var(--bannerName,none);position:absolute;left:max(16px,calc(50% - var(--listW) / 2 + 28px));bottom:66px;z-index:3;color:#fff;font:400 clamp(28px,2.6vw,40px)/1 "Dela Gothic One",var(--font);letter-spacing:1px;text-shadow:0 2px 14px hsla(0,0%,0%,.75);pointer-events:none}
 body #cover-image-container::after{content:var(--bannerQuote,"");display:flex;align-items:flex-end;box-sizing:border-box;padding:0 16px 14px max(18px,calc(50% - var(--listW) / 2 + 30px));color:hsla(0,0%,100%,.88);font:italic 14px/1.45 var(--font);letter-spacing:.3px;text-align:left;white-space:pre-wrap;text-shadow:0 1px 8px hsla(0,0%,0%,.8);background:linear-gradient(to top,hsla(var(--bg),.8),hsla(var(--bg),0) 60%),radial-gradient(ellipse farthest-corner at center top,transparent 66.6667%,hsla(var(--bg),var(--bannerVignetteOpacity)))}
 /* the bar freezes as one aligned row. Brink stuck the tabs at 0 and Order at 22px but the flags + Filters row
