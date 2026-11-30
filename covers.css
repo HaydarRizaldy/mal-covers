@@ -770,7 +770,7 @@ body[data-query*='"status":3'] #status-menu .status-button.onhold::after,
 body[data-query*='"status":4'] #status-menu .status-button.dropped::after,
 body[data-query*='"status":6'] #status-menu .status-button.plantowatch::after,
 body[data-query*='"status":6'] #status-menu .status-button.plantoread::after{
-content:"\f077";position:fixed;left:auto;right:22px;bottom:22px;z-index:160;display:grid;place-items:center;box-sizing:border-box;
+content:"077";position:fixed;left:auto;right:22px;bottom:22px;z-index:160;display:grid;place-items:center;box-sizing:border-box;
 width:42px;height:42px;border:1px solid hsla(var(--accent),.45);border-radius:50%;
 background:hsla(var(--bgAlt),.85);color:hsl(var(--accent));box-shadow:0 6px 20px hsla(0,0%,0%,.45);
 font:14px/1 "FontAwesome 4";text-shadow:none;text-decoration:none;opacity:.88;
