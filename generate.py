@@ -259,39 +259,46 @@ background:hsla(var(--bgAlt),.85);color:hsl(var(--accent));box-shadow:0 6px 20px
 font:14px/1 "FontAwesome 4";text-shadow:none;text-decoration:none;opacity:.88;
 transition:transform var(--timeButton) var(--bezierFast),box-shadow var(--timeButton) var(--bezierFast),opacity var(--timeButton) var(--bezierFast)}
 body[data-query] #status-menu .status-button::after:hover{opacity:1;transform:translateY(-3px);box-shadow:0 9px 26px hsla(0,0%,0%,.55)}}
-/* hover focus: a separate sharp cover card floats above the hovered card (below it for the top rows, before
-   the sticky bar locks), the hovered card's own cover blurs into a backdrop for its details, and the rest of
-   the page dims. Two pseudos on the free .data.progress cell: ::before = cover, ::after = full-screen dim.
-   Only transform/opacity animate; --hzAnchor / --pvCover are emitted per entry below. */
+/* hover focus: a separate sharp cover card at its original size floats BELOW the hovered card (ABOVE it in the
+   bottom row), the hovered card's own cover blurs into a backdrop for its readable details, and the rest dims.
+   Two pseudos on the free .data.progress cell: ::before = cover, ::after = full-screen dim. Only transform/opacity
+   animate — no visibility toggling, which would cut the fade-out short. --hzAnchor / --pvCover are per entry. */
 body .list-item{anchor-name:var(--hzAnchor,--hz-card)}
 /* drop the card's containment and hover transform so fixed descendants can escape to the viewport */
 body .list-item:hover{content-visibility:visible;contain:none;z-index:200;transform:none}
 body .list-item .data.progress::before,body .list-item .data.progress::after{
   position:fixed;position-anchor:var(--hzAnchor,--hz-card);box-sizing:border-box;
-  z-index:160;pointer-events:none;opacity:0;visibility:hidden;
-  transition:opacity .24s var(--ease),transform .24s var(--ease),visibility 0s linear .24s;
+  z-index:160;pointer-events:none;opacity:0;
+  transition:opacity .24s var(--ease),transform .24s var(--ease);
 }
 body .list-item .data.progress::before{
-  content:"";width:250px;height:355px;border-radius:10px;
-  left:clamp(12px,anchor(center) - 125px,calc(100vw - 12px - 250px));
-  top:clamp(12px,anchor(top) - 367px,calc(100vh - 12px - 355px));
+  --belowTop:clamp(12px,anchor(bottom) + 12px,calc(100vh - 12px - 285px));
+  --aboveTop:clamp(12px,anchor(top) - 297px,calc(100vh - 12px - 285px));
+  content:"";width:200px;height:285px;border-radius:10px;
+  left:clamp(12px,anchor(center) - 100px,calc(100vw - 12px - 200px));
+  top:var(--belowTop);
   background:var(--pvCover,none) center/cover no-repeat;
-  box-shadow:0 18px 46px hsla(0,0%,0%,.65),0 0 0 1px hsla(0,0%,100%,.10);
+  box-shadow:0 14px 34px hsla(0,0%,0%,.6),0 0 0 1px hsla(0,0%,100%,.10);
   transform:translateY(12px)
 }
-/* top rows: no room above the card yet, so float down instead */
-@container style(--stuck:0){
-  body .list-item .data.progress::before{top:clamp(12px,anchor(bottom) + 12px,calc(100vh - 12px - 355px))}}
-body .list-item .data.progress::after{
-  content:"";inset:0;z-index:0;background:hsla(var(--bg),.62);
-  transition:opacity .24s var(--ease),visibility 0s linear .24s;
-}
-body .list-item:hover .data.progress::before{opacity:1;visibility:visible;transform:none}
-body .list-item:hover .data.progress::after{opacity:1;visibility:visible}
+/* bottom row: no room below, so the cover floats up instead. Column count follows the grid breakpoints. */
+body .list-table>tbody.list-item:nth-last-child(-n+6) .data.progress::before{top:var(--aboveTop)}
+@media (max-width:1372px){
+  body .list-table>tbody.list-item:nth-last-child(-n+6) .data.progress::before{top:var(--belowTop)}
+  body .list-table>tbody.list-item:nth-last-child(-n+5) .data.progress::before{top:var(--aboveTop)}}
+@media (max-width:1150px){
+  body .list-table>tbody.list-item:nth-last-child(-n+5) .data.progress::before{top:var(--belowTop)}
+  body .list-table>tbody.list-item:nth-last-child(-n+4) .data.progress::before{top:var(--aboveTop)}}
+@media (max-width:926px){
+  body .list-table>tbody.list-item:nth-last-child(-n+4) .data.progress::before{top:var(--belowTop)}
+  body .list-table>tbody.list-item:nth-last-child(-n+2) .data.progress::before{top:var(--aboveTop)}}
+body .list-item .data.progress::after{content:"";inset:0;z-index:0;background:hsla(var(--bg),.62)}
+body .list-item:hover .data.progress::before{opacity:1;transform:none}
+body .list-item:hover .data.progress::after{opacity:1}
 /* the hovered card's own cells stay above the dim layer: every bit of its text remains readable */
 body .list-item:hover .list-table-data>td:not(.data.progress){position:relative;z-index:1}
 @supports not (anchor-name:--x){
-  body .list-item .data.progress::before{left:calc(50% - 125px);top:calc(50% - 177px)}}
+  body .list-item .data.progress::before{left:calc(50% - 100px);top:calc(50% - 142px)}}
 /* the hovered card's cover becomes a blurred backdrop; its details stay sharp and readable */
 body .list-item:hover .data.image .link{filter:blur(7px) brightness(.5) saturate(.8)}
 /* special tags: gold trophy badge for Award-winning (top-right; on favourite cards stacked under the ribbon; hidden
