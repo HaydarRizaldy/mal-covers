@@ -283,11 +283,13 @@ body .list-item .data.progress::before{
 @container style(--stuck:0){
   body .list-item .data.progress::before{top:clamp(12px,anchor(bottom) + 12px,calc(100vh - 12px - 355px))}}
 body .list-item .data.progress::after{
-  content:"";inset:0;z-index:150;background:hsla(var(--bg),.62);
+  content:"";inset:0;z-index:0;background:hsla(var(--bg),.62);
   transition:opacity .24s var(--ease),visibility 0s linear .24s;
 }
 body .list-item:hover .data.progress::before{opacity:1;visibility:visible;transform:none}
 body .list-item:hover .data.progress::after{opacity:1;visibility:visible}
+/* the hovered card's own cells stay above the dim layer: every bit of its text remains readable */
+body .list-item:hover .list-table-data>td:not(.data.progress){position:relative;z-index:1}
 @supports not (anchor-name:--x){
   body .list-item .data.progress::before{left:calc(50% - 125px);top:calc(50% - 177px)}}
 /* the hovered card's cover becomes a blurred backdrop; its details stay sharp and readable */
