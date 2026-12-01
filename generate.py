@@ -209,7 +209,9 @@ body #status-menu.fixed .search-container{opacity:1;translate:none}
 body #cover-image-container{height:clamp(250px,24vw,420px) !important;min-height:0 !important;max-height:none !important}
 body #cover-image{object-position:50% 28%}
 body .list-block{min-height:calc(100vh - (42px + clamp(250px,24vw,420px))) !important}
-body #cover-image-container::before{content:var(--bannerName,none);position:absolute;left:max(16px,calc(50% - var(--listW) / 2 + 28px));bottom:66px;z-index:3;color:#fff;font:400 clamp(28px,2.6vw,40px)/1 "Dela Gothic One",var(--font);letter-spacing:1px;text-shadow:0 2px 14px hsla(0,0%,0%,.75);pointer-events:none}
+body #cover-image-container::before{content:var(--bannerName,none);position:absolute;left:max(16px,calc(50% - var(--listW) / 2 + 28px));bottom:66px;z-index:3;color:#fff;font:400 clamp(28px,2.6vw,40px)/1 "Dela Gothic One",var(--font);letter-spacing:1px;text-shadow:0 2px 14px hsla(0,0%,0%,.75);pointer-events:none;transition:opacity .2s ease}
+/* while the bar is stuck, the name must not sit in front of the top bar — the daily quote stays */
+@container style(--stuck:1){body #cover-image-container::before{opacity:0}}
 body #cover-image-container::after{content:var(--bannerQuote,"");display:flex;align-items:flex-end;box-sizing:border-box;padding:0 16px 14px max(18px,calc(50% - var(--listW) / 2 + 30px));color:hsla(0,0%,100%,.88);font:italic 14px/1.45 var(--font);letter-spacing:.3px;text-align:left;white-space:pre-wrap;text-shadow:0 1px 8px hsla(0,0%,0%,.8);background:linear-gradient(to top,hsla(var(--bg),.8),hsla(var(--bg),0) 60%),radial-gradient(ellipse farthest-corner at center top,transparent 66.6667%,hsla(var(--bg),var(--bannerVignetteOpacity)))}
 /* the bar freezes as one aligned row. Brink stuck the tabs at 0 and Order at 22px but the flags + Filters row
    (.stats) at 43px, then MAL's script added .fixed (in the owner's 75%-zoomed browser ~700px late) and
@@ -257,6 +259,39 @@ background:hsla(var(--bgAlt),.85);color:hsl(var(--accent));box-shadow:0 6px 20px
 font:14px/1 "FontAwesome 4";text-shadow:none;text-decoration:none;opacity:.88;
 transition:transform var(--timeButton) var(--bezierFast),box-shadow var(--timeButton) var(--bezierFast),opacity var(--timeButton) var(--bezierFast)}
 body[data-query] #status-menu .status-button::after:hover{opacity:1;transform:translateY(-3px);box-shadow:0 9px 26px hsla(0,0%,0%,.55)}}
+/* hover focus: a separate sharp cover card floats above the hovered card (below it for the top rows, before
+   the sticky bar locks), the hovered card's own cover blurs into a backdrop for its details, and the rest of
+   the page dims. Two pseudos on the free .data.progress cell: ::before = cover, ::after = full-screen dim.
+   Only transform/opacity animate; --hzAnchor / --pvCover are emitted per entry below. */
+body .list-item{anchor-name:var(--hzAnchor,--hz-card)}
+/* drop the card's containment and hover transform so fixed descendants can escape to the viewport */
+body .list-item:hover{content-visibility:visible;contain:none;z-index:200;transform:none}
+body .list-item .data.progress::before,body .list-item .data.progress::after{
+  position:fixed;position-anchor:var(--hzAnchor,--hz-card);box-sizing:border-box;
+  z-index:160;pointer-events:none;opacity:0;visibility:hidden;
+  transition:opacity .24s var(--ease),transform .24s var(--ease),visibility 0s linear .24s;
+}
+body .list-item .data.progress::before{
+  content:"";width:250px;height:355px;border-radius:10px;
+  left:clamp(12px,anchor(center) - 125px,calc(100vw - 12px - 250px));
+  top:clamp(12px,anchor(top) - 367px,calc(100vh - 12px - 355px));
+  background:var(--pvCover,none) center/cover no-repeat;
+  box-shadow:0 18px 46px hsla(0,0%,0%,.65),0 0 0 1px hsla(0,0%,100%,.10);
+  transform:translateY(12px)
+}
+/* top rows: no room above the card yet, so float down instead */
+@container style(--stuck:0){
+  body .list-item .data.progress::before{top:clamp(12px,anchor(bottom) + 12px,calc(100vh - 12px - 355px))}}
+body .list-item .data.progress::after{
+  content:"";inset:0;z-index:150;background:hsla(var(--bg),.62);
+  transition:opacity .24s var(--ease),visibility 0s linear .24s;
+}
+body .list-item:hover .data.progress::before{opacity:1;visibility:visible;transform:none}
+body .list-item:hover .data.progress::after{opacity:1;visibility:visible}
+@supports not (anchor-name:--x){
+  body .list-item .data.progress::before{left:calc(50% - 125px);top:calc(50% - 177px)}}
+/* the hovered card's cover becomes a blurred backdrop; its details stay sharp and readable */
+body .list-item:hover .data.image .link{filter:blur(7px) brightness(.5) saturate(.8)}
 /* special tags: gold trophy badge for Award-winning (top-right; on favourite cards stacked under the ribbon; hidden
    on hover like it), soft rose glow around Heart-touching cards. The badge is drawn by MAL's empty, hidden status cell (not by the
    tag link), so "Award-winning" still shows by name in the hover tag list, with a gold trophy icon. */
@@ -391,7 +426,7 @@ def broadcast_wib(anime_id):
 
 
 def main():
-    rules, per_entry, lists, titles = [], [], [], []
+    rules, per_entry, lists, titles, preview = [], [], [], [], []
     cutoff = max(time.time() - UPDATED_DAYS * 86400, UPDATED_NOT_BEFORE)
     for kind in ("anime", "manga"):
         items = entries(kind)
@@ -432,6 +467,12 @@ def main():
                     props.append(f'--airs:"\\f017  {airs}"')
             if props:
                 per_entry.append(f".list-item:has({link}){{{';'.join(props)}}}")
+            # hover-focus data: unique anchor name + sharp cover for the floating card (no new requests)
+            id_ = it[kind + "_id"]
+            pv = [f"--hzAnchor:--hz-{kind}-{id_}"]
+            if url:
+                pv.append(f"--pvCover:url({url})")
+            preview.append(f"body .list-item:has({link}){{{';'.join(pv)}}}")
             # ENG/JP titles for the slider: both come from the anonymous feed, so JP stays romaji even when
             # the owner's MAL title-language setting renders the page's own title text in English
             jp = str(it.get(f"{kind}_title") or "").strip()
@@ -461,6 +502,7 @@ def main():
         + "/* tag colours (icon only) */\n" + tags + "\n"
         + "\n".join(lists) + "\n"
         + "".join(p + "\n" for p in per_entry)
+        + "/* hover-focus data */\n" + "".join(p + "\n" for p in preview)
         + "/* English titles for the ENG/JP slider */\n" + "".join(t + "\n" for t in titles)
         # the theme itself goes last: it used to be pasted into MAL after the covers.css import, so it keeps
         # winning specificity ties over everything above, exactly as before the move
