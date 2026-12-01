@@ -257,58 +257,6 @@ background:hsla(var(--bgAlt),.85);color:hsl(var(--accent));box-shadow:0 6px 20px
 font:14px/1 "FontAwesome 4";text-shadow:none;text-decoration:none;opacity:.88;
 transition:transform var(--timeButton) var(--bezierFast),box-shadow var(--timeButton) var(--bezierFast),opacity var(--timeButton) var(--bezierFast)}
 body[data-query] #status-menu .status-button::after:hover{opacity:1;transform:translateY(-3px);box-shadow:0 9px 26px hsla(0,0%,0%,.55)}}
-/* hover preview: the hovered card blurs and two cards (cover + grey glass details) open centred on it,
-   clamped inside the viewport. Chrome does not support anchor() on <tbody> pseudos, so the two cards live on
-   the free .data.progress cell pseudos, anchored to the row. --pv* values come from generated per-entry rules.
-   Only transform/opacity animate: 100ms beat -> 300ms continuous split, 160ms fade-out on leave. */
-body .list-item{anchor-name:var(--hzAnchor,--hz-card)}
-/* a card is content-visibility:auto; drop that containment while hovered so fixed descendants can escape */
-body .list-item:hover{content-visibility:visible;contain:none;z-index:100;transform:none}
-body .list-item .data.progress::before,body .list-item .data.progress::after{
-  --pairW:min(888px,94vw);
-  --coverW:calc(var(--pairW) * 250 / 888);
-  --gap:calc(var(--pairW) * 18 / 888);
-  --detailW:calc(var(--pairW) * 620 / 888);
-  --panelH:calc(var(--pairW) * 355 / 888);
-  position:fixed;position-anchor:var(--hzAnchor,--hz-card);box-sizing:border-box;
-  z-index:160;pointer-events:none;opacity:0;visibility:hidden;
-  transition:opacity .16s ease,transform .16s var(--ease),visibility 0s linear .16s;
-}
-body .list-item .data.progress::before{
-  content:"";
-  left:clamp(12px,anchor(center) - var(--pairW)/2,calc(100vw - 12px - var(--pairW)));
-  top:clamp(12px,anchor(center) - var(--panelH)/2,calc(100vh - 12px - var(--panelH)));
-  width:var(--coverW);height:var(--panelH);border-radius:10px;
-  background:var(--pvCover,none) center/cover no-repeat;
-  box-shadow:0 18px 50px hsla(0,0%,0%,.55),0 0 0 1px hsla(0,0%,100%,.10);
-  transform:translate(calc(var(--pairW) * 319 / 888),12px) scale(1.16);transform-origin:center;
-}
-body .list-item .data.progress::after{
-  content:var(--pvTitle,"") "\\A\\A" var(--pvL1,"") "\\A" var(--pvL2,"") "\\A" var(--pvL3,"")
-          "\\A\\A" var(--pvL4,"") "\\A" var(--pvL5,"") "\\A" var(--pvL6,"");
-  left:clamp(calc(12px + var(--coverW) + var(--gap)),calc(anchor(center) - var(--pairW)/2 + var(--coverW) + var(--gap)),calc(100vw - 12px - var(--detailW)));
-  top:clamp(12px,anchor(center) - var(--panelH)/2,calc(100vh - 12px - var(--panelH)));
-  width:var(--detailW);height:var(--panelH);padding:calc(var(--pairW) * 22 / 888);
-  border:1px solid hsla(0,0%,100%,.14);border-radius:10px;
-  background:linear-gradient(145deg,hsla(220,7%,68%,.24),hsla(220,7%,38%,.10));
-  -webkit-backdrop-filter:blur(14px) saturate(1.2) brightness(1.08);
-  backdrop-filter:blur(14px) saturate(1.2) brightness(1.08);
-  box-shadow:0 18px 50px hsla(0,0%,0%,.45),inset 0 1px hsla(0,0%,100%,.08);
-  color:#efeff4;font:calc(var(--pairW) * 13 / 888)/1.65 var(--font);letter-spacing:.2px;
-  text-align:left;white-space:pre-wrap;text-shadow:0 1px 4px hsla(0,0%,0%,.5);
-  transform:translate(calc(var(--pairW) * -134 / 888),12px) scale(.468,1.16);transform-origin:center;
-}
-@supports not (anchor-name:--x){
-  body .list-item .data.progress::before,body .list-item .data.progress::after{top:50%}
-  body .list-item .data.progress::before{left:calc(50% - var(--pairW)/2)}
-  body .list-item .data.progress::after{left:calc(50% - var(--pairW)/2 + var(--coverW) + var(--gap))}}
-body .list-item:hover .data.progress::before{opacity:1;visibility:visible;transform:none;will-change:transform,opacity;
-  transition:opacity .16s ease .1s,transform .3s var(--ease) .18s,visibility 0s linear 0s}
-body .list-item:hover .data.progress::after{opacity:1;visibility:visible;transform:none;will-change:transform,opacity;
-  transition:opacity .2s ease .26s,transform .3s var(--ease) .18s,visibility 0s linear 0s}
-/* the hovered card recedes: blur its cells except .data.progress, which hosts the preview */
-body .list-table-data>td{transition:filter .16s ease}
-body .list-item:hover .list-table-data>td:not(.data.progress){filter:blur(7px) brightness(.62) saturate(.85);transition:filter .28s var(--ease) .1s}
 /* special tags: gold trophy badge for Award-winning (top-right; on favourite cards stacked under the ribbon; hidden
    on hover like it), soft rose glow around Heart-touching cards. The badge is drawn by MAL's empty, hidden status cell (not by the
    tag link), so "Award-winning" still shows by name in the hover tag list, with a gold trophy icon. */
@@ -443,14 +391,13 @@ def broadcast_wib(anime_id):
 
 
 def main():
-    rules, per_entry, lists, titles, preview = [], [], [], [], []
+    rules, per_entry, lists, titles = [], [], [], []
     cutoff = max(time.time() - UPDATED_DAYS * 86400, UPDATED_NOT_BEFORE)
     for kind in ("anime", "manga"):
         items = entries(kind)
         for it in sorted(items, key=lambda i: i[f"{kind}_id"]):
             link = f'.data.image a[href^="/{kind}/{it[kind + "_id"]}/"]'
             url = hd(it.get(f"{kind}_image_path"))
-            airs = None
             # per-entry data, attached WITHOUT :has() where possible (see PERFORMANCE note in EXTRA_CSS):
             #  - on the cover link itself (cover image, progress bar values)
             #  - on the MAL-score cell via the tag cell's unique id (#tags-<id> precedes it; anime only, manga has neither)
@@ -485,37 +432,10 @@ def main():
                     props.append(f'--airs:"\\f017  {airs}"')
             if props:
                 per_entry.append(f".list-item:has({link}){{{';'.join(props)}}}")
-            # hover-preview data: every value here is already fetched for this entry (no extra requests).
-            # Scoped to the card via a shallow :has() on its cover link; the generic preview block above has none.
-            id_ = it[kind + "_id"]
-            jp = str(it.get(f"{kind}_title") or "").strip()
-            en = str(it.get("anime_title_eng" if kind == "anime" else "manga_english") or "").strip()
-            status_label = {1: "Watching", 2: "Completed", 3: "On Hold", 4: "Dropped", 6: "Plan to Watch"}.get(it.get("status"), "")
-            pv = [f"--hzAnchor:--hz-{kind}-{id_}"]
-            if url:
-                pv.append(f"--pvCover:url({url})")
-            pv.append(f"--pvTitle:{css_string(jp or en)}")
-            l1 = "  ·  ".join(x for x in (en if en != jp else "", status_label) if x)
-            score_bits = []
-            if it.get("score"):
-                score_bits.append(f"Your score {it['score']}")
-            if mal:
-                score_bits.append(f"MAL {mal:g}")
-            if diff is not None and float(diff) >= GEM_DIFF:
-                score_bits.append("HIDDEN GEM")
-            l2 = "  ·  ".join(score_bits)
-            type_ = it.get("anime_media_type_string" if kind == "anime" else "manga_media_type_string") or ""
-            prog = f"{done_n}/{total_n} {'eps' if kind == 'anime' else 'chapters'}" if total_n else ""
-            l3 = "  ·  ".join(x for x in (prog, type_, airs) if x)
-            tag_list = [t.strip() for t in (it.get("tags") or "").split(",") if t.strip()]
-            l4 = "  ·  ".join(tag_list[:5])
-            l5 = "  ·  ".join(tag_list[5:11])
-            note = (it.get("editable_notes") or "").replace("\n", " ")
-            l6 = f"Notes: {note}" if note else ""
-            pv += [f"--pvL{i}:{css_string(v)}" for i, v in enumerate((l1, l2, l3, l4, l5, l6), 1)]
-            preview.append(f"body .list-item:has({link}){{{';'.join(pv)}}}")
             # ENG/JP titles for the slider: both come from the anonymous feed, so JP stays romaji even when
             # the owner's MAL title-language setting renders the page's own title text in English
+            jp = str(it.get(f"{kind}_title") or "").strip()
+            en = str(it.get("anime_title_eng" if kind == "anime" else "manga_english") or "").strip()
             if en and en != jp:
                 titles.append(f'.data.title a[href^="/{kind}/{it[kind + "_id"]}/"]{{--tEn:{css_string(en)};--tJp:{css_string(jp)};--hasEn:1}}')
         scored = [it["score"] for it in items if it.get("score")]
@@ -541,7 +461,6 @@ def main():
         + "/* tag colours (icon only) */\n" + tags + "\n"
         + "\n".join(lists) + "\n"
         + "".join(p + "\n" for p in per_entry)
-        + "/* hover-preview data */\n" + "".join(p + "\n" for p in preview)
         + "/* English titles for the ENG/JP slider */\n" + "".join(t + "\n" for t in titles)
         # the theme itself goes last: it used to be pasted into MAL after the covers.css import, so it keeps
         # winning specificity ties over everything above, exactly as before the move
