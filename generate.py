@@ -210,7 +210,10 @@ body #cover-image-container{height:clamp(250px,24vw,420px) !important;min-height
 body #cover-image{object-position:50% 28%}
 body .list-block{min-height:calc(100vh - (42px + clamp(250px,24vw,420px))) !important}
 body #cover-image-container::before{content:var(--bannerName,none);position:absolute;left:max(16px,calc(50% - var(--listW) / 2 + 28px));bottom:66px;z-index:3;color:#fff;font:400 clamp(28px,2.6vw,40px)/1 "Dela Gothic One",var(--font);letter-spacing:1px;text-shadow:0 2px 14px hsla(0,0%,0%,.75);pointer-events:none;transition:opacity .2s ease}
-/* while the bar is stuck, the name must not sit in front of the top bar — the daily quote stays */
+/* the name fades as the banner scrolls off, so it never sits in front of the top bar; the daily quote stays */
+body #cover-image-container{view-timeline:--hzBanner block}
+@keyframes hzNameOut{to{opacity:0}}
+body #cover-image-container::before{animation:hzNameOut linear both;animation-timeline:--hzBanner;animation-range:exit-crossing 20px exit-crossing 130px}
 @container style(--stuck:1){body #cover-image-container::before{opacity:0}}
 body #cover-image-container::after{content:var(--bannerQuote,"");display:flex;align-items:flex-end;box-sizing:border-box;padding:0 16px 14px max(18px,calc(50% - var(--listW) / 2 + 30px));color:hsla(0,0%,100%,.88);font:italic 14px/1.45 var(--font);letter-spacing:.3px;text-align:left;white-space:pre-wrap;text-shadow:0 1px 8px hsla(0,0%,0%,.8);background:linear-gradient(to top,hsla(var(--bg),.8),hsla(var(--bg),0) 60%),radial-gradient(ellipse farthest-corner at center top,transparent 66.6667%,hsla(var(--bg),var(--bannerVignetteOpacity)))}
 /* the bar freezes as one aligned row. Brink stuck the tabs at 0 and Order at 22px but the flags + Filters row
@@ -263,57 +266,65 @@ body[data-query] #status-menu .status-button::after:hover{opacity:1;transform:tr
    bottom row), the hovered card's own cover blurs into a backdrop for its readable details, and the rest dims.
    Two pseudos on the free .data.progress cell: ::before = cover, ::after = full-screen dim. Only transform/opacity
    animate — no visibility toggling, which would cut the fade-out short. --hzAnchor / --pvCover are per entry. */
-body .list-item{anchor-name:var(--hzAnchor,--hz-card)}
-/* Brink's permanent transform:scale(.95) is a containing block: with it, the fixed cover is trapped and its
-   fade-out snaps when the hover transform is removed. Neutralise it on every card, and drop containment only
-   while hovered, so the cover can escape to the viewport and animate both ways. */
+/* Brink's permanent transform:scale(.95) is a containing block; neutralise it so the cover can sit beside the
+   card. On hover the progress cell becomes static, making the card itself the containing block for the cover. */
 body .list-item{transform:none}
 body .list-item:hover{content-visibility:visible;contain:none;z-index:200}
+body .list-item:hover .data.progress{position:static}
 body .list-item .data.progress::before{
-  position:fixed;position-anchor:var(--hzAnchor,--hz-card);box-sizing:border-box;
-  z-index:160;pointer-events:none;opacity:0;
-  transition:opacity .3s var(--ease),transform .3s var(--ease);
-}
-body .list-item .data.progress::before{
-  /* beside the card, centred on it vertically; the side is chosen below by column */
-  content:"";width:200px;height:285px;border-radius:10px;
-  left:clamp(12px,anchor(end) + 12px,calc(100vw - 12px - 200px));
-  top:clamp(12px,anchor(center) - 142px,calc(100vh - 12px - 285px));
+  /* beside the card, top edges level; the side is chosen below by column */
+  content:"";position:absolute;left:100%;right:auto;top:0;box-sizing:border-box;
+  margin-left:12px;margin-right:0;width:200px;height:285px;border-radius:10px;
   background:var(--pvCover,none) center/cover no-repeat;
   box-shadow:0 14px 34px hsla(0,0%,0%,.6),0 0 0 1px hsla(0,0%,100%,.10);
-  transform:translateX(-12px)
+  z-index:160;pointer-events:none;opacity:0;transform:translateX(-12px);
+  transition:opacity .3s var(--ease),transform .3s var(--ease)
 }
 /* cards in the right half of a row get the cover on their left; the header tbody is child 1, so indices shift.
    Column counts follow the grid breakpoints (6/5/4/2). */
 body .list-table>tbody.list-item:nth-child(6n+5) .data.progress::before,
 body .list-table>tbody.list-item:nth-child(6n+6) .data.progress::before,
 body .list-table>tbody.list-item:nth-child(6n+7) .data.progress::before{
-  left:clamp(12px,anchor(start) - 212px,calc(100vw - 12px - 200px));transform:translateX(12px)}
+  left:auto;right:100%;margin-left:0;margin-right:12px;transform:translateX(12px)}
+/* wider layouts (e.g. a zoomed-out browser) show 7 or 8 columns */
+@media (min-width:1501px){
+  body .list-table>tbody.list-item:nth-child(6n+5) .data.progress::before,
+  body .list-table>tbody.list-item:nth-child(6n+6) .data.progress::before,
+  body .list-table>tbody.list-item:nth-child(6n+7) .data.progress::before{left:100%;margin-left:12px;margin-right:0}
+  body .list-table>tbody.list-item:nth-child(7n+6) .data.progress::before,
+  body .list-table>tbody.list-item:nth-child(7n+7) .data.progress::before,
+  body .list-table>tbody.list-item:nth-child(7n+8) .data.progress::before{left:auto;right:100%;margin-left:0;margin-right:12px}}
+@media (min-width:1701px){
+  body .list-table>tbody.list-item:nth-child(7n+6) .data.progress::before,
+  body .list-table>tbody.list-item:nth-child(7n+7) .data.progress::before,
+  body .list-table>tbody.list-item:nth-child(7n+8) .data.progress::before{left:100%;margin-left:12px;margin-right:0}
+  body .list-table>tbody.list-item:nth-child(8n+6) .data.progress::before,
+  body .list-table>tbody.list-item:nth-child(8n+7) .data.progress::before,
+  body .list-table>tbody.list-item:nth-child(8n+8) .data.progress::before,
+  body .list-table>tbody.list-item:nth-child(8n+9) .data.progress::before{left:auto;right:100%;margin-left:0;margin-right:12px}}
 @media (max-width:1372px){
   body .list-table>tbody.list-item:nth-child(6n+5) .data.progress::before,
   body .list-table>tbody.list-item:nth-child(6n+6) .data.progress::before,
-  body .list-table>tbody.list-item:nth-child(6n+7) .data.progress::before{left:clamp(12px,anchor(end) + 12px,calc(100vw - 12px - 200px));transform:translateX(-12px)}
+  body .list-table>tbody.list-item:nth-child(6n+7) .data.progress::before{left:100%;margin-left:12px;margin-right:0;transform:translateX(-12px)}
   body .list-table>tbody.list-item:nth-child(5n+4) .data.progress::before,
   body .list-table>tbody.list-item:nth-child(5n+5) .data.progress::before,
-  body .list-table>tbody.list-item:nth-child(5n+6) .data.progress::before{left:clamp(12px,anchor(start) - 212px,calc(100vw - 12px - 200px));transform:translateX(12px)}}
+  body .list-table>tbody.list-item:nth-child(5n+6) .data.progress::before{left:auto;right:100%;margin-left:0;margin-right:12px;transform:translateX(12px)}}
 @media (max-width:1150px){
   body .list-table>tbody.list-item:nth-child(5n+4) .data.progress::before,
   body .list-table>tbody.list-item:nth-child(5n+5) .data.progress::before,
-  body .list-table>tbody.list-item:nth-child(5n+6) .data.progress::before{left:clamp(12px,anchor(end) + 12px,calc(100vw - 12px - 200px));transform:translateX(-12px)}
+  body .list-table>tbody.list-item:nth-child(5n+6) .data.progress::before{left:100%;margin-left:12px;margin-right:0;transform:translateX(-12px)}
   body .list-table>tbody.list-item:nth-child(4n+4) .data.progress::before,
-  body .list-table>tbody.list-item:nth-child(4n+5) .data.progress::before{left:clamp(12px,anchor(start) - 212px,calc(100vw - 12px - 200px));transform:translateX(12px)}}
+  body .list-table>tbody.list-item:nth-child(4n+5) .data.progress::before{left:auto;right:100%;margin-left:0;margin-right:12px;transform:translateX(12px)}}
 @media (max-width:926px){
   body .list-table>tbody.list-item:nth-child(4n+4) .data.progress::before,
-  body .list-table>tbody.list-item:nth-child(4n+5) .data.progress::before{left:clamp(12px,anchor(end) + 12px,calc(100vw - 12px - 200px));transform:translateX(-12px)}
-  body .list-table>tbody.list-item:nth-child(2n+3) .data.progress::before{left:clamp(12px,anchor(start) - 212px,calc(100vw - 12px - 200px));transform:translateX(12px)}}
+  body .list-table>tbody.list-item:nth-child(4n+5) .data.progress::before{left:100%;margin-left:12px;margin-right:0;transform:translateX(-12px)}
+  body .list-table>tbody.list-item:nth-child(2n+3) .data.progress::before{left:auto;right:100%;margin-left:0;margin-right:12px;transform:translateX(12px)}}
 /* the dim lives on a stable element, not inside the card, so it fades in and out reliably. The hovered card
    is raised above it by z-index:200 — no changes to its cells, so Brink's layout stays intact. */
 .list-block::after{content:"";position:fixed;inset:0;z-index:150;pointer-events:none;
   background:hsla(var(--bg),.62);opacity:0;transition:opacity .24s var(--ease)}
 body:has(.list-item:hover) .list-block::after{opacity:1}
 body .list-table>tbody.list-item:hover .data.progress::before{opacity:1;transform:none}
-@supports not (anchor-name:--x){
-  body .list-item .data.progress::before{left:calc(50% - 100px);top:calc(50% - 142px)}}
 /* the hovered card's cover becomes a blurred backdrop; its details stay sharp and readable */
 body .list-item:hover .data.image .link{filter:blur(7px) brightness(.5) saturate(.8)}
 /* special tags: gold trophy badge for Award-winning (top-right; on favourite cards stacked under the ribbon; hidden
@@ -491,12 +502,10 @@ def main():
                     props.append(f'--airs:"\\f017  {airs}"')
             if props:
                 per_entry.append(f".list-item:has({link}){{{';'.join(props)}}}")
-            # hover-focus data: unique anchor name + sharp cover for the floating card (no new requests)
-            id_ = it[kind + "_id"]
-            pv = [f"--hzAnchor:--hz-{kind}-{id_}"]
-            if url:
-                pv.append(f"--pvCover:url({url})")
-            preview.append(f"body .list-item:has({link}){{{';'.join(pv)}}}")
+            # hover-focus data: sharp cover for the side card (no new requests, no anchor variables needed)
+            pv = [f"--pvCover:url({url})"] if url else []
+            if pv:
+                preview.append(f"body .list-item:has({link}){{{';'.join(pv)}}}")
             # ENG/JP titles for the slider: both come from the anonymous feed, so JP stays romaji even when
             # the owner's MAL title-language setting renders the page's own title text in English
             jp = str(it.get(f"{kind}_title") or "").strip()
