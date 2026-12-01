@@ -264,39 +264,54 @@ body[data-query] #status-menu .status-button::after:hover{opacity:1;transform:tr
    Two pseudos on the free .data.progress cell: ::before = cover, ::after = full-screen dim. Only transform/opacity
    animate — no visibility toggling, which would cut the fade-out short. --hzAnchor / --pvCover are per entry. */
 body .list-item{anchor-name:var(--hzAnchor,--hz-card)}
-/* drop the card's containment and hover transform so fixed descendants can escape to the viewport */
-body .list-item:hover{content-visibility:visible;contain:none;z-index:200;transform:none}
-body .list-item .data.progress::before,body .list-item .data.progress::after{
+/* Brink's permanent transform:scale(.95) is a containing block: with it, the fixed cover is trapped and its
+   fade-out snaps when the hover transform is removed. Neutralise it on every card, and drop containment only
+   while hovered, so the cover can escape to the viewport and animate both ways. */
+body .list-item{transform:none}
+body .list-item:hover{content-visibility:visible;contain:none;z-index:200}
+body .list-item .data.progress::before{
   position:fixed;position-anchor:var(--hzAnchor,--hz-card);box-sizing:border-box;
   z-index:160;pointer-events:none;opacity:0;
-  transition:opacity .24s var(--ease),transform .24s var(--ease);
+  transition:opacity .3s var(--ease),transform .3s var(--ease);
 }
 body .list-item .data.progress::before{
-  --belowTop:clamp(12px,anchor(bottom) + 12px,calc(100vh - 12px - 285px));
-  --aboveTop:clamp(12px,anchor(top) - 297px,calc(100vh - 12px - 285px));
+  /* beside the card, centred on it vertically; the side is chosen below by column */
   content:"";width:200px;height:285px;border-radius:10px;
-  left:clamp(12px,anchor(center) - 100px,calc(100vw - 12px - 200px));
-  top:var(--belowTop);
+  left:clamp(12px,anchor(end) + 12px,calc(100vw - 12px - 200px));
+  top:clamp(12px,anchor(center) - 142px,calc(100vh - 12px - 285px));
   background:var(--pvCover,none) center/cover no-repeat;
   box-shadow:0 14px 34px hsla(0,0%,0%,.6),0 0 0 1px hsla(0,0%,100%,.10);
-  transform:translateY(12px)
+  transform:translateX(-12px)
 }
-/* bottom row: no room below, so the cover floats up instead. Column count follows the grid breakpoints. */
-body .list-table>tbody.list-item:nth-last-child(-n+6) .data.progress::before{top:var(--aboveTop)}
+/* cards in the right half of a row get the cover on their left; the header tbody is child 1, so indices shift.
+   Column counts follow the grid breakpoints (6/5/4/2). */
+body .list-table>tbody.list-item:nth-child(6n+5) .data.progress::before,
+body .list-table>tbody.list-item:nth-child(6n+6) .data.progress::before,
+body .list-table>tbody.list-item:nth-child(6n+7) .data.progress::before{
+  left:clamp(12px,anchor(start) - 212px,calc(100vw - 12px - 200px));transform:translateX(12px)}
 @media (max-width:1372px){
-  body .list-table>tbody.list-item:nth-last-child(-n+6) .data.progress::before{top:var(--belowTop)}
-  body .list-table>tbody.list-item:nth-last-child(-n+5) .data.progress::before{top:var(--aboveTop)}}
+  body .list-table>tbody.list-item:nth-child(6n+5) .data.progress::before,
+  body .list-table>tbody.list-item:nth-child(6n+6) .data.progress::before,
+  body .list-table>tbody.list-item:nth-child(6n+7) .data.progress::before{left:clamp(12px,anchor(end) + 12px,calc(100vw - 12px - 200px));transform:translateX(-12px)}
+  body .list-table>tbody.list-item:nth-child(5n+4) .data.progress::before,
+  body .list-table>tbody.list-item:nth-child(5n+5) .data.progress::before,
+  body .list-table>tbody.list-item:nth-child(5n+6) .data.progress::before{left:clamp(12px,anchor(start) - 212px,calc(100vw - 12px - 200px));transform:translateX(12px)}}
 @media (max-width:1150px){
-  body .list-table>tbody.list-item:nth-last-child(-n+5) .data.progress::before{top:var(--belowTop)}
-  body .list-table>tbody.list-item:nth-last-child(-n+4) .data.progress::before{top:var(--aboveTop)}}
+  body .list-table>tbody.list-item:nth-child(5n+4) .data.progress::before,
+  body .list-table>tbody.list-item:nth-child(5n+5) .data.progress::before,
+  body .list-table>tbody.list-item:nth-child(5n+6) .data.progress::before{left:clamp(12px,anchor(end) + 12px,calc(100vw - 12px - 200px));transform:translateX(-12px)}
+  body .list-table>tbody.list-item:nth-child(4n+4) .data.progress::before,
+  body .list-table>tbody.list-item:nth-child(4n+5) .data.progress::before{left:clamp(12px,anchor(start) - 212px,calc(100vw - 12px - 200px));transform:translateX(12px)}}
 @media (max-width:926px){
-  body .list-table>tbody.list-item:nth-last-child(-n+4) .data.progress::before{top:var(--belowTop)}
-  body .list-table>tbody.list-item:nth-last-child(-n+2) .data.progress::before{top:var(--aboveTop)}}
-body .list-item .data.progress::after{content:"";inset:0;z-index:0;background:hsla(var(--bg),.62)}
-body .list-item:hover .data.progress::before{opacity:1;transform:none}
-body .list-item:hover .data.progress::after{opacity:1}
-/* the hovered card's own cells stay above the dim layer: every bit of its text remains readable */
-body .list-item:hover .list-table-data>td:not(.data.progress){position:relative;z-index:1}
+  body .list-table>tbody.list-item:nth-child(4n+4) .data.progress::before,
+  body .list-table>tbody.list-item:nth-child(4n+5) .data.progress::before{left:clamp(12px,anchor(end) + 12px,calc(100vw - 12px - 200px));transform:translateX(-12px)}
+  body .list-table>tbody.list-item:nth-child(2n+3) .data.progress::before{left:clamp(12px,anchor(start) - 212px,calc(100vw - 12px - 200px));transform:translateX(12px)}}
+/* the dim lives on a stable element, not inside the card, so it fades in and out reliably. The hovered card
+   is raised above it by z-index:200 — no changes to its cells, so Brink's layout stays intact. */
+.list-block::after{content:"";position:fixed;inset:0;z-index:150;pointer-events:none;
+  background:hsla(var(--bg),.62);opacity:0;transition:opacity .24s var(--ease)}
+body:has(.list-item:hover) .list-block::after{opacity:1}
+body .list-table>tbody.list-item:hover .data.progress::before{opacity:1;transform:none}
 @supports not (anchor-name:--x){
   body .list-item .data.progress::before{left:calc(50% - 100px);top:calc(50% - 142px)}}
 /* the hovered card's cover becomes a blurred backdrop; its details stay sharp and readable */
