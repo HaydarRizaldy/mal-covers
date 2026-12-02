@@ -15,6 +15,7 @@ import json
 import os
 import re
 import sys
+import tempfile
 import time
 import urllib.parse
 import urllib.request
@@ -71,7 +72,8 @@ body[data-query*='"status":7']{--allView:1}
 .data.status.onhold~.data.image{--statusColor:var(--paused)}
 .data.status.dropped~.data.image{--statusColor:var(--dropped)}
 .data.status[class*="planto"]~.data.image{--statusColor:var(--planned)}
-body .data.image .link::before{background:linear-gradient(to right,hsla(var(--statusColor,var(--accent)),calc(.95 * max(var(--progOn,0),var(--allView,0)))) var(--prog,100%),hsla(var(--text),calc(.18 * var(--progOn,0))) var(--prog,100%)) left bottom/100% 3px no-repeat,linear-gradient(to top,hsla(var(--bg),var(--imageFade)) 0,hsla(var(--bg),calc(var(--imageFade) * .6)) 20%,transparent 45%)}
+body .data.image .link{background-image:none!important}
+body .data.image .link::before{background:linear-gradient(to right,hsla(var(--statusColor,var(--accent)),calc(.95 * max(var(--progOn,0),var(--allView,0)))) var(--prog,100%),hsla(var(--text),calc(.18 * var(--progOn,0))) var(--prog,100%)) left bottom/100% 3px no-repeat,linear-gradient(to top,hsla(var(--bg),var(--imageFade)) 0,hsla(var(--bg),calc(var(--imageFade) * .6)) 20%,transparent 45%),var(--pvCover,none) center/cover no-repeat}
 /* dim Plan-to-watch covers in the ALL view so watched entries stand out; full colour on hover */
 .data.image{transition:filter calc(var(--timeItem)*2) var(--bezierFast)}
 [data-query*='"status":7'] .list-item:not(:hover):not(:focus-within) .data.status[class*="planto"]~.data.image{filter:saturate(.3) brightness(.62)}
@@ -112,13 +114,15 @@ body .data .score-8{--rated:var(--gemRated,var(--bronzeRating));--toggle:var(--g
 /* keyboard: show a card's details while anything inside it has focus, like hover does */
 .list-item:focus-within{transform:scale(1)}
 .list-item:focus-within .data:not(.image),.list-item:focus-within .add-edit-more,.list-item:focus-within .notes,.list-item:focus-within .malicon,.list-item:focus-within .data.tags a{opacity:1}
-.list-item:focus-within .data.image .link{filter:brightness(var(--imageBrightnessHov)) opacity(var(--imageBrightnessHov)) blur(var(--imageBlurHov))}
+.list-item:focus-within .data.image .link{filter:none}
+.list-item:focus-within .data.image .link::before{filter:brightness(var(--imageBrightnessHov)) opacity(var(--imageBrightnessHov)) blur(var(--imageBlurHov))}
 .list-item:focus-within .data.tags span a[href*="=Favourite"]:not(:focus){opacity:0}
 .list-item :focus-visible{outline:2px solid hsl(var(--accent));outline-offset:2px;border-radius:3px}
 /* reduced motion: no card zoom, no blur; near-zero durations (delays kept, so the NOTES click latch still works) */
 @media (prefers-reduced-motion:reduce){
 body .list-item,body .list-item:is(:hover,:focus-within){transform:scale(.95)}
-body .list-item:is(:hover,:focus-within) .data.image .link{filter:brightness(var(--imageBrightnessHov)) opacity(var(--imageBrightnessHov))}
+body .list-item:is(:hover,:focus-within) .data.image .link{filter:none}
+body .list-item:is(:hover,:focus-within) .data.image .link::before{filter:brightness(var(--imageBrightnessHov)) opacity(var(--imageBrightnessHov))}
 body .more-content,body .notes .text,body .notes textarea{-webkit-backdrop-filter:none!important;backdrop-filter:none!important}
 *,*::before,*::after{transition-duration:.01ms!important;animation-duration:.01ms!important;animation-iteration-count:1!important}}
 /* smoother owner user menu: slide with transform (GPU) instead of animating `left` (re-layout every frame),
@@ -262,71 +266,74 @@ background:hsla(var(--bgAlt),.85);color:hsl(var(--accent));box-shadow:0 6px 20px
 font:14px/1 "FontAwesome 4";text-shadow:none;text-decoration:none;opacity:.88;
 transition:transform var(--timeButton) var(--bezierFast),box-shadow var(--timeButton) var(--bezierFast),opacity var(--timeButton) var(--bezierFast)}
 body[data-query] #status-menu .status-button::after:hover{opacity:1;transform:translateY(-3px);box-shadow:0 9px 26px hsla(0,0%,0%,.55)}}
-/* hover focus: a separate sharp cover card at its original size floats BELOW the hovered card (ABOVE it in the
-   bottom row), the hovered card's own cover blurs into a backdrop for its readable details, and the rest dims.
-   Two pseudos on the free .data.progress cell: ::before = cover, ::after = full-screen dim. Only transform/opacity
-   animate — no visibility toggling, which would cut the fade-out short. --hzAnchor / --pvCover are per entry. */
-/* Brink's permanent transform:scale(.95) is a containing block; neutralise it so the cover can sit beside the
-   card. On hover the progress cell becomes static, making the card itself the containing block for the cover. */
+/* hover focus: a separate sharp cover card at its original size floats BESIDE the hovered card, the hovered card's
+   own cover blurs into a backdrop for its readable details, and the rest dims. The preview is attached to the
+   direct image link, so generated per-entry data uses the same href selector as the cover itself instead of
+   creating one relational :has() selector per card. Only transform/opacity animate — no visibility toggling,
+   which would cut the fade-out short. --pvCover is inherited by the link pseudo-element. */
+/* Brink's permanent transform:scale(.95) is a containing block; neutralise it so the cover can sit beside the card.
+   The image cell normally clips its cover, so it becomes overflow-visible only while its card is hovered. */
 body .list-item{transform:none}
-body .list-item:hover{content-visibility:visible;contain:none;z-index:200}
-body .list-item:hover .data.progress{position:static}
-body .list-item .data.progress::before{
+body .list-item:hover{content-visibility:visible;contain:none;z-index:200;transform:scale(1.02)}
+body .list-item:hover .data.image{overflow:visible;z-index:1}
+body .list-item .data.image .link::after{
   /* beside the card, top edges level; the side is chosen below by column */
-  content:"";position:absolute;left:100%;right:auto;top:0;box-sizing:border-box;
-  margin-left:12px;margin-right:0;width:200px;height:285px;border-radius:10px;
-  background:var(--pvCover,none) center/cover no-repeat;
+  content:"";position:absolute;left:100% !important;right:auto;top:0;box-sizing:border-box;
+  margin-left:12px;margin-right:0;width:208px !important;height:297px !important;border-radius:10px;
+  background:var(--pvCover,none) center/cover no-repeat !important;
   box-shadow:0 14px 34px hsla(0,0%,0%,.6),0 0 0 1px hsla(0,0%,100%,.10);
-  z-index:160;pointer-events:none;opacity:0;transform:translateX(-12px);
-  transition:opacity .3s var(--ease),transform .3s var(--ease)
+  z-index:160;pointer-events:none;opacity:0;transform:translateX(-16px) scale(.985);transform-origin:center;
+  will-change:opacity,transform;
+  transition:opacity .38s var(--ease),transform .38s var(--ease)
 }
 /* cards in the right half of a row get the cover on their left; the header tbody is child 1, so indices shift.
    Column counts follow the grid breakpoints (6/5/4/2). */
-body .list-table>tbody.list-item:nth-child(6n+5) .data.progress::before,
-body .list-table>tbody.list-item:nth-child(6n+6) .data.progress::before,
-body .list-table>tbody.list-item:nth-child(6n+7) .data.progress::before{
-  left:auto;right:100%;margin-left:0;margin-right:12px;transform:translateX(12px)}
+body .list-table>tbody.list-item:nth-child(6n+5) .data.image .link::after,
+body .list-table>tbody.list-item:nth-child(6n+6) .data.image .link::after,
+body .list-table>tbody.list-item:nth-child(6n+7) .data.image .link::after{
+  left:auto;right:100%;margin-left:0;margin-right:12px;transform:translateX(16px) scale(.985)}
 /* wider layouts (e.g. a zoomed-out browser) show 7 or 8 columns */
 @media (min-width:1501px){
-  body .list-table>tbody.list-item:nth-child(6n+5) .data.progress::before,
-  body .list-table>tbody.list-item:nth-child(6n+6) .data.progress::before,
-  body .list-table>tbody.list-item:nth-child(6n+7) .data.progress::before{left:100%;margin-left:12px;margin-right:0}
-  body .list-table>tbody.list-item:nth-child(7n+6) .data.progress::before,
-  body .list-table>tbody.list-item:nth-child(7n+7) .data.progress::before,
-  body .list-table>tbody.list-item:nth-child(7n+8) .data.progress::before{left:auto;right:100%;margin-left:0;margin-right:12px}}
+  body .list-table>tbody.list-item:nth-child(6n+5) .data.image .link::after,
+  body .list-table>tbody.list-item:nth-child(6n+6) .data.image .link::after,
+  body .list-table>tbody.list-item:nth-child(6n+7) .data.image .link::after{left:100%;margin-left:12px;margin-right:0}
+  body .list-table>tbody.list-item:nth-child(7n+6) .data.image .link::after,
+  body .list-table>tbody.list-item:nth-child(7n+7) .data.image .link::after,
+  body .list-table>tbody.list-item:nth-child(7n+8) .data.image .link::after{left:auto;right:100%;margin-left:0;margin-right:12px}}
 @media (min-width:1701px){
-  body .list-table>tbody.list-item:nth-child(7n+6) .data.progress::before,
-  body .list-table>tbody.list-item:nth-child(7n+7) .data.progress::before,
-  body .list-table>tbody.list-item:nth-child(7n+8) .data.progress::before{left:100%;margin-left:12px;margin-right:0}
-  body .list-table>tbody.list-item:nth-child(8n+6) .data.progress::before,
-  body .list-table>tbody.list-item:nth-child(8n+7) .data.progress::before,
-  body .list-table>tbody.list-item:nth-child(8n+8) .data.progress::before,
-  body .list-table>tbody.list-item:nth-child(8n+9) .data.progress::before{left:auto;right:100%;margin-left:0;margin-right:12px}}
+  body .list-table>tbody.list-item:nth-child(7n+6) .data.image .link::after,
+  body .list-table>tbody.list-item:nth-child(7n+7) .data.image .link::after,
+  body .list-table>tbody.list-item:nth-child(7n+8) .data.image .link::after{left:100%;margin-left:12px;margin-right:0}
+  body .list-table>tbody.list-item:nth-child(8n+6) .data.image .link::after,
+  body .list-table>tbody.list-item:nth-child(8n+7) .data.image .link::after,
+  body .list-table>tbody.list-item:nth-child(8n+8) .data.image .link::after,
+  body .list-table>tbody.list-item:nth-child(8n+9) .data.image .link::after{left:auto;right:100%;margin-left:0;margin-right:12px}}
 @media (max-width:1372px){
-  body .list-table>tbody.list-item:nth-child(6n+5) .data.progress::before,
-  body .list-table>tbody.list-item:nth-child(6n+6) .data.progress::before,
-  body .list-table>tbody.list-item:nth-child(6n+7) .data.progress::before{left:100%;margin-left:12px;margin-right:0;transform:translateX(-12px)}
-  body .list-table>tbody.list-item:nth-child(5n+4) .data.progress::before,
-  body .list-table>tbody.list-item:nth-child(5n+5) .data.progress::before,
-  body .list-table>tbody.list-item:nth-child(5n+6) .data.progress::before{left:auto;right:100%;margin-left:0;margin-right:12px;transform:translateX(12px)}}
+  body .list-table>tbody.list-item:nth-child(6n+5) .data.image .link::after,
+  body .list-table>tbody.list-item:nth-child(6n+6) .data.image .link::after,
+  body .list-table>tbody.list-item:nth-child(6n+7) .data.image .link::after{left:100%;margin-left:12px;margin-right:0;transform:translateX(-16px) scale(.985)}
+  body .list-table>tbody.list-item:nth-child(5n+4) .data.image .link::after,
+  body .list-table>tbody.list-item:nth-child(5n+5) .data.image .link::after,
+  body .list-table>tbody.list-item:nth-child(5n+6) .data.image .link::after{left:auto;right:100%;margin-left:0;margin-right:12px;transform:translateX(16px) scale(.985)}}
 @media (max-width:1150px){
-  body .list-table>tbody.list-item:nth-child(5n+4) .data.progress::before,
-  body .list-table>tbody.list-item:nth-child(5n+5) .data.progress::before,
-  body .list-table>tbody.list-item:nth-child(5n+6) .data.progress::before{left:100%;margin-left:12px;margin-right:0;transform:translateX(-12px)}
-  body .list-table>tbody.list-item:nth-child(4n+4) .data.progress::before,
-  body .list-table>tbody.list-item:nth-child(4n+5) .data.progress::before{left:auto;right:100%;margin-left:0;margin-right:12px;transform:translateX(12px)}}
+  body .list-table>tbody.list-item:nth-child(5n+4) .data.image .link::after,
+  body .list-table>tbody.list-item:nth-child(5n+5) .data.image .link::after,
+  body .list-table>tbody.list-item:nth-child(5n+6) .data.image .link::after{left:100%;margin-left:12px;margin-right:0;transform:translateX(-16px) scale(.985)}
+  body .list-table>tbody.list-item:nth-child(4n+4) .data.image .link::after,
+  body .list-table>tbody.list-item:nth-child(4n+5) .data.image .link::after{left:auto;right:100%;margin-left:0;margin-right:12px;transform:translateX(16px) scale(.985)}}
 @media (max-width:926px){
-  body .list-table>tbody.list-item:nth-child(4n+4) .data.progress::before,
-  body .list-table>tbody.list-item:nth-child(4n+5) .data.progress::before{left:100%;margin-left:12px;margin-right:0;transform:translateX(-12px)}
-  body .list-table>tbody.list-item:nth-child(2n+3) .data.progress::before{left:auto;right:100%;margin-left:0;margin-right:12px;transform:translateX(12px)}}
+  body .list-table>tbody.list-item:nth-child(4n+4) .data.image .link::after,
+  body .list-table>tbody.list-item:nth-child(4n+5) .data.image .link::after{left:100%;margin-left:12px;margin-right:0;transform:translateX(-16px) scale(.985)}
+  body .list-table>tbody.list-item:nth-child(2n+3) .data.image .link::after{left:auto;right:100%;margin-left:0;margin-right:12px;transform:translateX(16px) scale(.985)}}
 /* the dim lives on a stable element, not inside the card, so it fades in and out reliably. The hovered card
    is raised above it by z-index:200 — no changes to its cells, so Brink's layout stays intact. */
 .list-block::after{content:"";position:fixed;inset:0;z-index:150;pointer-events:none;
   background:hsla(var(--bg),.62);opacity:0;transition:opacity .24s var(--ease)}
 body:has(.list-item:hover) .list-block::after{opacity:1}
-body .list-table>tbody.list-item:hover .data.progress::before{opacity:1;transform:none}
+body .list-table>tbody.list-item:hover .data.image .link::after{opacity:1;transform:translateX(0) scale(1)}
 /* the hovered card's cover becomes a blurred backdrop; its details stay sharp and readable */
-body .list-item:hover .data.image .link{filter:blur(7px) brightness(.5) saturate(.8)}
+body .list-item:hover .data.image .link{filter:none;background-image:none!important}
+body .list-item:hover .data.image .link::before{filter:blur(7px) brightness(.5) saturate(.8)}
 /* special tags: gold trophy badge for Award-winning (top-right; on favourite cards stacked under the ribbon; hidden
    on hover like it), soft rose glow around Heart-touching cards. The badge is drawn by MAL's empty, hidden status cell (not by the
    tag link), so "Award-winning" still shows by name in the hover tag list, with a gold trophy icon. */
@@ -460,8 +467,37 @@ def broadcast_wib(anime_id):
     return f"{DAYS[mins // 1440][:3].upper()} {mins % 1440 // 60:02d}:{mins % 60:02d} WIB"
 
 
+def write_atomic(path, text):
+    """Replace a generated file without exposing a partially written stylesheet."""
+    out = os.path.abspath(os.fspath(path))
+    directory = os.path.dirname(out) or "."
+    fd, tmp = tempfile.mkstemp(prefix=os.path.basename(out) + ".", suffix=".tmp", dir=directory)
+    os.close(fd)
+    try:
+        with open(tmp, "w", encoding="utf-8", newline="\n") as f:
+            f.write(text)
+            f.flush()
+            os.fsync(f.fileno())
+        os.replace(tmp, out)
+    finally:
+        if os.path.exists(tmp):
+            os.unlink(tmp)
+
+
+def validate_css(css, cover_count):
+    """Reject obviously incomplete output before it can replace the good build."""
+    required = ('@charset "UTF-8";', "theme: Brink V2.1.3", ".data.image a[href^=")
+    missing = [marker for marker in required if marker not in css]
+    if missing:
+        raise RuntimeError(f"generated CSS is missing required markers: {missing}")
+    if "None" in css or css.count("{") != css.count("}"):
+        raise RuntimeError("generated CSS failed basic integrity checks")
+    if cover_count <= 0:
+        raise RuntimeError("generated CSS contains no cover rules")
+
+
 def main():
-    rules, per_entry, lists, titles, preview = [], [], [], [], []
+    rules, per_entry, lists, titles = [], [], [], []
     cutoff = max(time.time() - UPDATED_DAYS * 86400, UPDATED_NOT_BEFORE)
     for kind in ("anime", "manga"):
         items = entries(kind)
@@ -472,7 +508,7 @@ def main():
             #  - on the cover link itself (cover image, progress bar values)
             #  - on the MAL-score cell via the tag cell's unique id (#tags-<id> precedes it; anime only, manga has neither)
             #  - only the few rare values that must reach cells before the tags (UPDATED, HIDDEN GEM, airing) keep :has()
-            link_props = [f"background-image:url({url})"] if url else []
+            link_props = [f"--pvCover:url({url})"] if url else []
             done_n = it.get("num_watched_episodes" if kind == "anime" else "num_read_chapters") or 0
             total_n = it.get("anime_num_episodes" if kind == "anime" else "manga_num_chapters") or 0
             if it.get("status") in (1, 3) and total_n:
@@ -502,10 +538,6 @@ def main():
                     props.append(f'--airs:"\\f017  {airs}"')
             if props:
                 per_entry.append(f".list-item:has({link}){{{';'.join(props)}}}")
-            # hover-focus data: sharp cover for the side card (no new requests, no anchor variables needed)
-            pv = [f"--pvCover:url({url})"] if url else []
-            if pv:
-                preview.append(f"body .list-item:has({link}){{{';'.join(pv)}}}")
             # ENG/JP titles for the slider: both come from the anonymous feed, so JP stays romaji even when
             # the owner's MAL title-language setting renders the page's own title text in English
             jp = str(it.get(f"{kind}_title") or "").strip()
@@ -535,20 +567,19 @@ def main():
         + "/* tag colours (icon only) */\n" + tags + "\n"
         + "\n".join(lists) + "\n"
         + "".join(p + "\n" for p in per_entry)
-        + "/* hover-focus data */\n" + "".join(p + "\n" for p in preview)
         + "/* English titles for the ENG/JP slider */\n" + "".join(t + "\n" for t in titles)
         # the theme itself goes last: it used to be pasted into MAL after the covers.css import, so it keeps
         # winning specificity ties over everything above, exactly as before the move
         + "/* ---- theme: Brink V2.1.3 + hand edits (theme.css) ---- */\n" + THEME
     )
+    validate_css(css, len(rules))
     old = open(OUT, encoding="utf-8").read() if __import__("os").path.exists(OUT) else ""
     # ignore the header comment (it holds the build date) when deciding whether anything changed
     body = lambda s: [l for l in s.splitlines() if not l.startswith("/*")]
     if body(old) == body(css):
         print("no change", file=sys.stderr)
         return
-    with open(OUT, "w", encoding="utf-8", newline="\n") as f:
-        f.write(css)
+    write_atomic(OUT, css)
     print(f"wrote {OUT}: {len(rules)} covers, {len(per_entry)} per-entry rules, {len(css)} bytes", file=sys.stderr)
 
 
