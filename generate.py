@@ -275,7 +275,7 @@ body[data-query] #status-menu .status-button::after:hover{opacity:1;transform:tr
    The image cell normally clips its cover, so it becomes overflow-visible only while its card is hovered. */
 body .list-item{transform:none}
 body .list-item:hover{content-visibility:visible;contain:none;z-index:200;transform:scale(1.02)}
-body .list-item:hover .data.image{overflow:visible;z-index:1}
+body .list-item:hover .data.image{content-visibility:visible;overflow:visible;z-index:1}
 body .list-item .data.image .link::after{
   /* beside the card, top edges level; the side is chosen below by column */
   content:"";position:absolute;left:100% !important;right:auto;top:0;box-sizing:border-box;
