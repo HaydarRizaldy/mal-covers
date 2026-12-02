@@ -274,6 +274,9 @@ body[data-query] #status-menu .status-button::after:hover{opacity:1;transform:tr
 /* Brink's permanent transform:scale(.95) is a containing block; neutralise it so the cover can sit beside the card.
    The image cell normally clips its cover, so it becomes overflow-visible only while its card is hovered. */
 body .list-item{transform:none}
+/* Keep the image cell paintable before hover; otherwise content-visibility:auto can make the pseudo-cover
+   appear only after it has already reached its final opacity/position, which looks like an instant pop. */
+body .list-item .data.image{content-visibility:visible}
 body .list-item:hover{content-visibility:visible;contain:none;z-index:200;transform:scale(1.02)}
 body .list-item:hover .data.image{content-visibility:visible;overflow:visible;z-index:1;border-radius:10px}
 body .list-item .data.image .link::after{
@@ -284,7 +287,7 @@ body .list-item .data.image .link::after{
   box-shadow:0 14px 34px hsla(0,0%,0%,.6),0 0 0 1px hsla(0,0%,100%,.10);
   z-index:160;pointer-events:none;opacity:0;transform:translateX(-16px) scale(.985);transform-origin:center;
   will-change:opacity,transform;
-  transition:opacity .38s var(--ease),transform .38s var(--ease)
+  transition:opacity .58s ease-out,transform .58s cubic-bezier(.22,1,.36,1) !important
 }
 /* cards in the right half of a row get the cover on their left; the header tbody is child 1, so indices shift.
    Column counts follow the grid breakpoints (6/5/4/2). */
