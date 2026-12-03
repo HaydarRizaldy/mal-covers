@@ -278,7 +278,7 @@ body .list-item{transform:none}
    appear only after it has already reached its final opacity/position, which looks like an instant pop. */
 body .list-item .data.image{content-visibility:visible}
 body .list-item:hover{content-visibility:visible;contain:none;z-index:200;transform:scale(1.02)}
-body .list-item:hover .data.image{content-visibility:visible;overflow:visible;z-index:1;border-radius:10px}
+body .list-item:hover .data.image{content-visibility:visible;overflow:visible;z-index:1;border-radius:10px!important;background-clip:padding-box}
 body .list-item .data.image .link::after{
   /* beside the card, top edges level; the side is chosen below by column */
   content:"";position:absolute;left:100% !important;right:auto;top:0;box-sizing:border-box;
