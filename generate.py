@@ -336,7 +336,7 @@ body:has(.list-item:hover) .list-block::after{opacity:1}
 body .list-table>tbody.list-item:hover .data.image .link::after{opacity:1;transform:translateX(0) scale(1)}
 /* the hovered card's cover becomes a blurred backdrop; its details stay sharp and readable */
 body .list-item:hover .data.image .link{filter:none;background-image:none!important;border-radius:10px}
-body .list-item:hover .data.image .link::before{border-radius:10px}
+body .list-item:hover .data.image .link::before{border-radius:10px;clip-path:inset(0 round 10px)}
 body .list-item:hover .data.image .link::before{filter:blur(7px) brightness(.5) saturate(.8)}
 /* special tags: gold trophy badge for Award-winning (top-right; on favourite cards stacked under the ribbon; hidden
    on hover like it), soft rose glow around Heart-touching cards. The badge is drawn by MAL's empty, hidden status cell (not by the
