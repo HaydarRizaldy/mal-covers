@@ -1,6 +1,6 @@
 @charset "UTF-8";
 @import url("https://fonts.googleapis.com/css2?family=Dela+Gothic+One&display=swap&text=_HyZer");
-/* Sharper covers + theme extras for MAL user _HyZer - 586 covers, built 2026-12-04 by github.com/HaydarRizaldy/mal-covers */
+/* Sharper covers + theme extras for MAL user _HyZer - 576 covers, built 2026-12-04 by github.com/HaydarRizaldy/mal-covers */
 .data.image a[href^="/anime/57/"]{--pvCover:url(https://cdn.myanimelist.net/r/320x452/images/anime/11/11636.webp);--pvGlow:359,95%,64%}
 .data.image a[href^="/anime/199/"]{--pvCover:url(https://cdn.myanimelist.net/r/320x452/images/anime/6/79597.webp);--pvGlow:8,70%,64%}
 .data.image a[href^="/anime/226/"]{--pvCover:url(https://cdn.myanimelist.net/r/320x452/images/anime/1780/121555.webp);--pvGlow:33,81%,64%}
@@ -55,7 +55,6 @@
 .data.image a[href^="/anime/11617/"]{--pvCover:url(https://cdn.myanimelist.net/r/320x452/images/anime/1331/111940.webp);--pvGlow:342,70%,64%}
 .data.image a[href^="/anime/11757/"]{--pvCover:url(https://cdn.myanimelist.net/r/320x452/images/anime/11/39717.webp);--pvGlow:199,75%,64%}
 .data.image a[href^="/anime/11771/"]{--pvCover:url(https://cdn.myanimelist.net/r/320x452/images/anime/11/50453.webp);--pvGlow:214,86%,64%}
-.data.image a[href^="/anime/11827/"] img{visibility:hidden}
 .data.image a[href^="/anime/11827/"]{--pvCover:url(https://cdn.myanimelist.net/r/320x452/images/anime/1933/103847.webp);--pvGlow:9,70%,64%}
 .data.image a[href^="/anime/11887/"]{--pvCover:url(https://cdn.myanimelist.net/r/320x452/images/anime/2/39665.webp);--pvGlow:34,70%,64%}
 .data.image a[href^="/anime/12355/"]{--pvCover:url(https://cdn.myanimelist.net/r/320x452/images/anime/9/35721.webp);--pvGlow:195,70%,64%}
@@ -104,7 +103,6 @@
 .data.image a[href^="/anime/22319/"]{--pvCover:url(https://cdn.myanimelist.net/r/320x452/images/anime/1498/134443.webp);--pvGlow:186,83%,64%}
 .data.image a[href^="/anime/22535/"]{--pvCover:url(https://cdn.myanimelist.net/r/320x452/images/anime/3/73178.webp);--pvGlow:354,95%,64%}
 .data.image a[href^="/anime/22729/"]{--pvCover:url(https://cdn.myanimelist.net/r/320x452/images/anime/7/60263.webp);--pvGlow:28,75%,64%}
-.data.image a[href^="/anime/23233/"] img{visibility:hidden}
 .data.image a[href^="/anime/23233/"]{--pvCover:url(https://cdn.myanimelist.net/r/320x452/images/anime/1654/112033.webp);--pvGlow:23,70%,64%}
 .data.image a[href^="/anime/23273/"]{--pvCover:url(https://cdn.myanimelist.net/r/320x452/images/anime/1405/143284.webp);--pvGlow:185,70%,64%;--prog:50.0%;--progOn:1}
 .data.image a[href^="/anime/23277/"]{--pvCover:url(https://cdn.myanimelist.net/r/320x452/images/anime/1329/142757.webp);--pvGlow:212,70%,64%}
@@ -301,7 +299,6 @@
 .data.image a[href^="/anime/40591/"]{--pvCover:url(https://cdn.myanimelist.net/r/320x452/images/anime/1764/106659.webp);--pvGlow:185,70%,64%}
 .data.image a[href^="/anime/40716/"]{--pvCover:url(https://cdn.myanimelist.net/r/320x452/images/anime/1048/128385.webp);--pvGlow:198,83%,64%}
 .data.image a[href^="/anime/40748/"]{--pvCover:url(https://cdn.myanimelist.net/r/320x452/images/anime/1171/109222.webp);--pvGlow:356,80%,64%}
-.data.image a[href^="/anime/40750/"] img{visibility:hidden}
 .data.image a[href^="/anime/40750/"]{--pvCover:url(https://cdn.myanimelist.net/r/320x452/images/anime/1301/110018.webp);--pvGlow:49,74%,64%}
 .data.image a[href^="/anime/40787/"]{--pvCover:url(https://cdn.myanimelist.net/r/320x452/images/anime/1714/108892.webp);--pvGlow:79,70%,64%}
 .data.image a[href^="/anime/40839/"]{--pvCover:url(https://cdn.myanimelist.net/r/320x452/images/anime/1902/128382.webp);--pvGlow:344,70%,64%}
@@ -330,7 +327,6 @@
 .data.image a[href^="/anime/43609/"]{--pvCover:url(https://cdn.myanimelist.net/r/320x452/images/anime/1027/115055.webp);--pvGlow:27,70%,64%}
 .data.image a[href^="/anime/43969/"]{--pvCover:url(https://cdn.myanimelist.net/r/320x452/images/anime/1713/117119.webp);--pvGlow:349,70%,64%}
 .data.image a[href^="/anime/44511/"]{--pvCover:url(https://cdn.myanimelist.net/r/320x452/images/anime/1806/126216.webp);--pvGlow:216,70%,64%}
-.data.image a[href^="/anime/44524/"] img{visibility:hidden}
 .data.image a[href^="/anime/44524/"]{--pvCover:url(https://cdn.myanimelist.net/r/320x452/images/anime/1490/126919.webp);--pvGlow:212,80%,64%;--prog:41.7%;--progOn:1}
 .data.image a[href^="/anime/44586/"]{--pvCover:url(https://cdn.myanimelist.net/r/320x452/images/anime/1115/114953.webp);--pvGlow:203,87%,64%}
 .data.image a[href^="/anime/44931/"]{--pvCover:url(https://cdn.myanimelist.net/r/320x452/images/anime/1765/122768.webp)}
@@ -350,7 +346,6 @@
 .data.image a[href^="/anime/47790/"]{--pvCover:url(https://cdn.myanimelist.net/r/320x452/images/anime/1928/117620.webp);--pvGlow:32,70%,64%}
 .data.image a[href^="/anime/47917/"]{--pvCover:url(https://cdn.myanimelist.net/r/320x452/images/anime/1448/127956.webp);--pvGlow:22,76%,64%}
 .data.image a[href^="/anime/48415/"]{--pvCover:url(https://cdn.myanimelist.net/r/320x452/images/anime/1904/120095.webp);--pvGlow:204,95%,64%}
-.data.image a[href^="/anime/48468/"] img{visibility:hidden}
 .data.image a[href^="/anime/48468/"]{--pvCover:url(https://cdn.myanimelist.net/r/320x452/images/anime/1836/113472.webp);--pvGlow:12,70%,64%}
 .data.image a[href^="/anime/48483/"]{--pvCover:url(https://cdn.myanimelist.net/r/320x452/images/anime/1277/117155.webp);--pvGlow:18,70%,64%}
 .data.image a[href^="/anime/48548/"]{--pvCover:url(https://cdn.myanimelist.net/r/320x452/images/anime/1037/122516.webp);--pvGlow:7,70%,64%}
@@ -401,7 +396,6 @@
 .data.image a[href^="/anime/50594/"]{--pvCover:url(https://cdn.myanimelist.net/r/320x452/images/anime/1598/128450.webp);--pvGlow:206,89%,64%}
 .data.image a[href^="/anime/50602/"]{--pvCover:url(https://cdn.myanimelist.net/r/320x452/images/anime/1111/127508.webp);--pvGlow:202,93%,64%}
 .data.image a[href^="/anime/50631/"]{--pvCover:url(https://cdn.myanimelist.net/r/320x452/images/anime/1108/121157.webp);--pvGlow:28,70%,64%}
-.data.image a[href^="/anime/50634/"] img{visibility:hidden}
 .data.image a[href^="/anime/50634/"]{--pvCover:url(https://cdn.myanimelist.net/r/320x452/images/anime/1881/120300.webp)}
 .data.image a[href^="/anime/50694/"]{--pvCover:url(https://cdn.myanimelist.net/r/320x452/images/anime/1691/148602.webp);--pvGlow:200,70%,64%}
 .data.image a[href^="/anime/50695/"]{--pvCover:url(https://cdn.myanimelist.net/r/320x452/images/anime/1249/132348.webp);--pvGlow:176,95%,64%}
@@ -530,7 +524,6 @@
 .data.image a[href^="/anime/59361/"]{--pvCover:url(https://cdn.myanimelist.net/r/320x452/images/anime/1123/146384.webp);--pvGlow:37,70%,64%;--prog:8.3%;--progOn:1}
 .data.image a[href^="/anime/59424/"]{--pvCover:url(https://cdn.myanimelist.net/r/320x452/images/anime/1072/149889.webp);--pvGlow:7,70%,64%;--prog:66.7%;--progOn:1}
 .data.image a[href^="/anime/59452/"]{--pvCover:url(https://cdn.myanimelist.net/r/320x452/images/anime/1069/148148.webp);--pvGlow:352,70%,64%;--prog:41.7%;--progOn:1}
-.data.image a[href^="/anime/59457/"] img{visibility:hidden}
 .data.image a[href^="/anime/59457/"]{--pvCover:url(https://cdn.myanimelist.net/r/320x452/images/anime/1521/148809.webp);--pvGlow:22,72%,64%}
 .data.image a[href^="/anime/59466/"]{--pvCover:url(https://cdn.myanimelist.net/r/320x452/images/anime/1501/148355.webp);--pvGlow:225,93%,64%}
 .data.image a[href^="/anime/59632/"]{--pvCover:url(https://cdn.myanimelist.net/r/320x452/images/anime/1323/149460.webp);--pvGlow:217,88%,64%}
@@ -547,7 +540,6 @@
 .data.image a[href^="/anime/61578/"]{--pvCover:url(https://cdn.myanimelist.net/r/320x452/images/anime/1877/160134.webp);--pvGlow:12,71%,64%;--prog:0.0%;--progOn:1}
 .data.image a[href^="/anime/61925/"]{--pvCover:url(https://cdn.myanimelist.net/r/320x452/images/anime/1563/150779.webp);--pvGlow:212,90%,64%}
 .data.image a[href^="/anime/62485/"]{--pvCover:url(https://cdn.myanimelist.net/r/320x452/images/anime/1393/156075.webp);--pvGlow:357,70%,64%}
-.data.image a[href^="/anime/63046/"] img{visibility:hidden}
 .data.image a[href^="/anime/63046/"]{--pvCover:url(https://cdn.myanimelist.net/r/320x452/images/anime/1086/153950.webp);--pvGlow:210,79%,64%}
 .data.image a[href^="/anime/63820/"]{--pvCover:url(https://cdn.myanimelist.net/r/320x452/images/anime/1428/156326.webp);--pvGlow:209,70%,64%}
 .data.image a[href^="/manga/3082/"]{--pvCover:url(https://cdn.myanimelist.net/r/320x452/images/manga/2/308847.webp);--pvGlow:35,70%,64%}
@@ -577,14 +569,12 @@
 .data.image a[href^="/manga/120974/"]{--pvCover:url(https://cdn.myanimelist.net/r/320x452/images/manga/1/265196.webp);--pvGlow:25,79%,64%}
 .data.image a[href^="/manga/121433/"]{--pvCover:url(https://cdn.myanimelist.net/r/320x452/images/manga/1/222075.webp);--pvGlow:350,70%,64%}
 .data.image a[href^="/manga/124036/"]{--pvCover:url(https://cdn.myanimelist.net/r/320x452/images/manga/2/252607.webp);--pvGlow:354,70%,64%}
-.data.image a[href^="/manga/124483/"] img{visibility:hidden}
 .data.image a[href^="/manga/124483/"]{--pvCover:url(https://cdn.myanimelist.net/r/320x452/images/manga/1/242797.webp);--pvGlow:353,70%,64%}
 .data.image a[href^="/manga/125182/"]{--pvCover:url(https://cdn.myanimelist.net/r/320x452/images/manga/3/232925.webp)}
 .data.image a[href^="/manga/127941/"]{--pvCover:url(https://cdn.myanimelist.net/r/320x452/images/manga/1/234918.webp);--pvGlow:3,87%,64%}
 .data.image a[href^="/manga/128072/"]{--pvCover:url(https://cdn.myanimelist.net/r/320x452/images/manga/1/233278.webp);--pvGlow:36,70%,64%}
 .data.image a[href^="/manga/128356/"]{--pvCover:url(https://cdn.myanimelist.net/r/320x452/images/manga/3/235672.webp)}
 .data.image a[href^="/manga/128634/"]{--pvCover:url(https://cdn.myanimelist.net/r/320x452/images/manga/1/237526.webp);--pvGlow:5,70%,64%}
-.data.image a[href^="/manga/135034/"] img{visibility:hidden}
 .data.image a[href^="/manga/135034/"]{--pvCover:url(https://cdn.myanimelist.net/r/320x452/images/manga/3/260069.webp);--pvGlow:7,70%,64%}
 .data.image a[href^="/manga/136979/"]{--pvCover:url(https://cdn.myanimelist.net/r/320x452/images/manga/2/249234.webp);--pvGlow:358,70%,64%}
 /* PERFORMANCE: avoid :has() wherever a plain selector can reach the target (it made every card re-check cost
@@ -830,12 +820,12 @@ body .list-item .data.image .link::after{
   transition:opacity .55s ease-out .05s,transform .8s cubic-bezier(.25,.6,.3,1),filter .35s ease-out !important
 }
 /* cards in the right half of a row get the cover on their left (generated from GRID_COLUMNS below) */
-@media (width < 927px){body .list-table>tbody.list-item:is(:nth-child(3n+4)) .data.image .link::after{left:auto!important;right:100%;margin-left:0;margin-right:12px;transform:translateX(56px) scale(.96)}}
-@media (927px <= width < 1151px){body .list-table>tbody.list-item:is(:nth-child(4n+4),:nth-child(4n+5)) .data.image .link::after{left:auto!important;right:100%;margin-left:0;margin-right:12px;transform:translateX(56px) scale(.96)}}
-@media (1151px <= width < 1374px){body .list-table>tbody.list-item:is(:nth-child(5n+5),:nth-child(5n+6)) .data.image .link::after{left:auto!important;right:100%;margin-left:0;margin-right:12px;transform:translateX(56px) scale(.96)}}
-@media (1374px <= width < 1598px){body .list-table>tbody.list-item:is(:nth-child(6n+5),:nth-child(6n+6),:nth-child(6n+7)) .data.image .link::after{left:auto!important;right:100%;margin-left:0;margin-right:12px;transform:translateX(56px) scale(.96)}}
-@media (1598px <= width < 1821px){body .list-table>tbody.list-item:is(:nth-child(7n+6),:nth-child(7n+7),:nth-child(7n+8)) .data.image .link::after{left:auto!important;right:100%;margin-left:0;margin-right:12px;transform:translateX(56px) scale(.96)}}
-@media (width >= 1821px){body .list-table>tbody.list-item:is(:nth-child(8n+6),:nth-child(8n+7),:nth-child(8n+8),:nth-child(8n+9)) .data.image .link::after{left:auto!important;right:100%;margin-left:0;margin-right:12px;transform:translateX(56px) scale(.96)}}
+@media (width < 927px){body .list-table>tbody.list-item:is(:nth-child(3n+4)) .data.image .link::after{left:auto!important;right:100%;margin-left:0;margin-right:12px;transform:translateX(56px) scale(.96)}body .list-table>tbody.list-item:is(:nth-child(3n+4)):has(.data.tags a[href$="tag=Hentai"]) .data.image .link img{left:auto!important;right:100%;margin:0 12px 0 0;transform:translateX(56px) scale(.96)}}
+@media (927px <= width < 1151px){body .list-table>tbody.list-item:is(:nth-child(4n+4),:nth-child(4n+5)) .data.image .link::after{left:auto!important;right:100%;margin-left:0;margin-right:12px;transform:translateX(56px) scale(.96)}body .list-table>tbody.list-item:is(:nth-child(4n+4),:nth-child(4n+5)):has(.data.tags a[href$="tag=Hentai"]) .data.image .link img{left:auto!important;right:100%;margin:0 12px 0 0;transform:translateX(56px) scale(.96)}}
+@media (1151px <= width < 1374px){body .list-table>tbody.list-item:is(:nth-child(5n+5),:nth-child(5n+6)) .data.image .link::after{left:auto!important;right:100%;margin-left:0;margin-right:12px;transform:translateX(56px) scale(.96)}body .list-table>tbody.list-item:is(:nth-child(5n+5),:nth-child(5n+6)):has(.data.tags a[href$="tag=Hentai"]) .data.image .link img{left:auto!important;right:100%;margin:0 12px 0 0;transform:translateX(56px) scale(.96)}}
+@media (1374px <= width < 1598px){body .list-table>tbody.list-item:is(:nth-child(6n+5),:nth-child(6n+6),:nth-child(6n+7)) .data.image .link::after{left:auto!important;right:100%;margin-left:0;margin-right:12px;transform:translateX(56px) scale(.96)}body .list-table>tbody.list-item:is(:nth-child(6n+5),:nth-child(6n+6),:nth-child(6n+7)):has(.data.tags a[href$="tag=Hentai"]) .data.image .link img{left:auto!important;right:100%;margin:0 12px 0 0;transform:translateX(56px) scale(.96)}}
+@media (1598px <= width < 1821px){body .list-table>tbody.list-item:is(:nth-child(7n+6),:nth-child(7n+7),:nth-child(7n+8)) .data.image .link::after{left:auto!important;right:100%;margin-left:0;margin-right:12px;transform:translateX(56px) scale(.96)}body .list-table>tbody.list-item:is(:nth-child(7n+6),:nth-child(7n+7),:nth-child(7n+8)):has(.data.tags a[href$="tag=Hentai"]) .data.image .link img{left:auto!important;right:100%;margin:0 12px 0 0;transform:translateX(56px) scale(.96)}}
+@media (width >= 1821px){body .list-table>tbody.list-item:is(:nth-child(8n+6),:nth-child(8n+7),:nth-child(8n+8),:nth-child(8n+9)) .data.image .link::after{left:auto!important;right:100%;margin-left:0;margin-right:12px;transform:translateX(56px) scale(.96)}body .list-table>tbody.list-item:is(:nth-child(8n+6),:nth-child(8n+7),:nth-child(8n+8),:nth-child(8n+9)):has(.data.tags a[href$="tag=Hentai"]) .data.image .link img{left:auto!important;right:100%;margin:0 12px 0 0;transform:translateX(56px) scale(.96)}}
 /* hover dim: every OTHER card fades its own overlay in, so moving between cards cross-fades (the card you leave
    dims down while the next one brightens) instead of snapping. Un-dimming waits 200ms, so crossing the gap between
    two cards doesn't flash the whole grid. (The old full-screen layer used an undefined var(--ease), which made its
@@ -860,11 +850,24 @@ body .list-table .list-item .data.title{border-radius:0 0 var(--cardR) var(--car
 body .list-item:hover .data.image .link::before{filter:blur(7px) brightness(.5) saturate(.8)}
 /* The theme deliberately leaves .data.title at z-index:auto for its notes panel. Raise it on hover so the
    anime title remains above the image backdrop, while the floating cover stays beside the card. */
-body .list-item:hover .data.title{z-index:6!important;opacity:1!important;visibility:visible}
+body .list-item:hover .data.title{z-index:12!important;opacity:1!important;visibility:visible}
+/* z 12 (not 6) so the NOTES panel inside the title cell layers above the tags column (z 10); the score/progress
+   cells that sit inside the title's area stay on top of it */
+body .list-item:hover :is(.data.score,.data.progress){z-index:14}
+/* NOTES toggles like MORE: while the panel is open, an invisible close target (the #number cell's ::after) sits
+   exactly over the NOTES label, latched with the same day-long visibility delay as the panel. Pressing it is a
+   press elsewhere on the card, which the theme already treats as "close". Label measured at (66.5, 8) in the card;
+   the number cell is at (12, 13), so the target is offset (54.5, -5). */
+body .list-table .list-item:hover .data.number{z-index:15}
+body .list-table .list-item .data.number::after{content:"";position:absolute;left:54.5px;top:-5px;width:50px;height:24px;
+  cursor:pointer;pointer-events:auto;visibility:hidden;transition:none}
+body .list-table .list-item:hover .data.number::after{visibility:collapse;transition:visibility 0s 86400s}
+body .list-table .list-item:hover:has(.notes:active) .data.number::after{visibility:visible;transition:none}
+body .list-table .list-item:hover .list-table-data:active:not(:has(.notes:active)) .data.number::after{visibility:collapse;transition:none}
 body .list-item:hover .data.title .link{position:relative;z-index:7}
 /* explicit (H-tagged) cards: blurred everywhere on the list page. Resting: a strong backdrop blur under an eye-off 18+
    badge and "EXPLICIT CONTENT". Hover: the details sit on a heavily blurred, darkened cover and the side cover is
-   blurred too (clip-path keeps its rounded edge crisp). Peek: a vertical "HOLD TO PEEK" tab straddles the hovered
+   blurred too (a frosted backdrop-filter pane over MAL's own <img>, so its edge, rim and glow stay crisp). Peek: a vertical "HOLD TO PEEK" tab straddles the hovered
    card's left edge (the score cell's free ::before; the cell isn't a link, so releasing never navigates); while it is
    held the side cover un-blurs. Overrides the theme's "Hide Hentai Covers"
    block with more specific selectors, so it also works while MAL still serves the old paste. */
@@ -875,7 +878,19 @@ body .list-table .list-item:has(.data.tags a[href$="tag=Hentai"]) .list-table-da
   -webkit-backdrop-filter:blur(18px) saturate(.7);backdrop-filter:blur(18px) saturate(.7);box-shadow:inset 0 0 0 1px hsla(var(--accent),.16);
   color:hsl(var(--textProminent));font:700 11.5px/20px var(--font);letter-spacing:3px;text-shadow:0 1px 6px hsla(0,0%,0%,.9)}
 body .list-table .list-item:has(.data.tags a[href$="tag=Hentai"]):hover .data.image .link::before{filter:blur(18px) brightness(.4) saturate(.7)}
-body .list-table .list-item:has(.data.tags a[href$="tag=Hentai"]) .data.image .link::after{filter:blur(18px) brightness(.7) saturate(.8);clip-path:inset(0 round var(--cardR))}
+/* side cover: MAL's own <img> is moved to exactly where the side cover sits (same box, slide and timing, one step
+   below it), and the side cover itself becomes a frosted pane over it: backdrop-filter blur + 18+ badge. A backdrop
+   blur respects the rounded box, so the edge stays crisp and the cover-coloured rim + glow (box-shadow) survive —
+   a plain filter would smear the edge and needed a clip that cut the glow off. Peek: no blur, HD cover. */
+body .list-table .list-item:has(.data.tags a[href$="tag=Hentai"]) .data.image .link img{
+  position:absolute!important;top:0;left:100%!important;right:auto;margin:0 0 0 12px;width:208px!important;height:297px!important;
+  max-width:none;object-fit:cover;border-radius:var(--cardR)!important;clip-path:none;filter:none!important;z-index:159;
+  pointer-events:none;visibility:visible!important;opacity:0;transform:translateX(-56px) scale(.96);transform-origin:center;
+  transition:opacity .55s ease-out .05s,transform .8s cubic-bezier(.25,.6,.3,1)!important}
+body .list-table>tbody.list-item:has(.data.tags a[href$="tag=Hentai"]):hover .data.image .link img{opacity:1;transform:translateX(0) scale(1)}
+body .list-table .list-item:has(.data.tags a[href$="tag=Hentai"]) .data.image .link::after{
+  background:var(--censorBadge) center/96px no-repeat,linear-gradient(hsla(var(--bg),.22),hsla(var(--bg),.22)) !important;
+  -webkit-backdrop-filter:blur(18px) saturate(.8);backdrop-filter:blur(18px) saturate(.8)}
 /* peek tab: the score cell sits at the card's bottom-left (12px in, 278px down), so offsets are from there:
    left -24px = 12px outside the card edge (clear of the info icons), top -128px = card centre */
 body .list-table .list-item:has(.data.tags a[href$="tag=Hentai"]) .data.score::before{
@@ -888,7 +903,8 @@ body .list-table .list-item:has(.data.tags a[href$="tag=Hentai"]) .data.score::b
 body .list-table .list-item:has(.data.tags a[href$="tag=Hentai"]):hover .data.score::before{opacity:1;pointer-events:auto}
 body .list-table .list-item:has(.data.tags a[href$="tag=Hentai"]) .data.score:hover::before{border-color:hsl(var(--accent))}
 body .list-table .list-item:has(.data.tags a[href$="tag=Hentai"]) .data.score:active::before{content:"\f06e  PEEKING";background:hsl(var(--accent));color:hsl(var(--bg))}
-body .list-table .list-item:has(.data.tags a[href$="tag=Hentai"]):has(.data.score:active) .data.image .link::after{filter:none}
+body .list-table .list-item:has(.data.tags a[href$="tag=Hentai"]):has(.data.score:active) .data.image .link::after{
+  background:var(--pvCover) center/cover no-repeat !important;-webkit-backdrop-filter:none;backdrop-filter:none}
 /* special tags: gold trophy badge for Award-winning (top-right; on favourite cards stacked under the ribbon; hidden
    on hover like it). The badge is drawn by MAL's empty, hidden status cell (not by the
    tag link), so "Award-winning" still shows by name in the hover tag list, with a gold trophy icon. */
