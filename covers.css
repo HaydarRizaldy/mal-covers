@@ -859,20 +859,32 @@ body .list-item:hover .data.image .link::before{filter:blur(7px) brightness(.5) 
 body .list-item:hover .data.title{z-index:6!important;opacity:1!important;visibility:visible}
 body .list-item:hover .data.title .link{position:relative;z-index:7}
 /* explicit (H-tagged) cards: blurred everywhere on the list page. Resting: a strong backdrop blur under an eye-off 18+
-   badge and "EXPLICIT CONTENT / HOLD TO PEEK". Hover: the details sit on a heavily blurred, darkened cover and the side
-   cover is blurred too (clip-path keeps its rounded edge crisp). Peek: press and hold anywhere on the card's details
-   (not a link, so releasing doesn't navigate) and the side cover un-blurs. Overrides the theme's "Hide Hentai Covers"
+   badge and "EXPLICIT CONTENT". Hover: the details sit on a heavily blurred, darkened cover and the side cover is
+   blurred too (clip-path keeps its rounded edge crisp). Peek: a vertical "HOLD TO PEEK" tab straddles the hovered
+   card's left edge (the score cell's free ::before; the cell isn't a link, so releasing never navigates); while it is
+   held the side cover un-blurs. Overrides the theme's "Hide Hentai Covers"
    block with more specific selectors, so it also works while MAL still serves the old paste. */
 :root{--censorBadge:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 96 96'%3E%3Ccircle cx='48' cy='48' r='45' fill='%23131120' fill-opacity='.78' stroke='%23b7b5d9' stroke-opacity='.55' stroke-width='1.5'/%3E%3Cg transform='translate(32 18) scale(1.33)' fill='none' stroke='%23d9d8ec' stroke-width='1.6' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='M17.94 17.94A10.07 10.07 0 0 1 12 20c-7 0-11-8-11-8a18.45 18.45 0 0 1 5.06-5.94M9.9 4.24A9.12 9.12 0 0 1 12 4c7 0 11 8 11 8a18.5 18.5 0 0 1-2.16 3.19m-6.72-1.07a3 3 0 1 1-4.24-4.24'/%3E%3Cpath d='M1 1l22 22'/%3E%3C/g%3E%3Ctext x='48' y='72' text-anchor='middle' font-family='Arial,sans-serif' font-weight='700' font-size='17' fill='%23d9d8ec'%3E18+%3C/text%3E%3C/svg%3E")}
 body .list-table .list-item:has(.data.tags a[href$="tag=Hentai"]) .list-table-data::before{
-  content:"EXPLICIT CONTENT\A HOLD TO PEEK";white-space:pre;box-sizing:border-box;width:210px;height:300px;padding-top:180px;border-radius:var(--cardR);
+  content:"EXPLICIT CONTENT";box-sizing:border-box;width:210px;height:300px;padding-top:184px;border-radius:var(--cardR);
   background:var(--censorBadge) center 78px/92px no-repeat,radial-gradient(ellipse at 50% 42%,hsla(var(--bg),.3),hsla(var(--bg),.8) 78%);
   -webkit-backdrop-filter:blur(18px) saturate(.7);backdrop-filter:blur(18px) saturate(.7);box-shadow:inset 0 0 0 1px hsla(var(--accent),.16);
   color:hsl(var(--textProminent));font:700 11.5px/20px var(--font);letter-spacing:3px;text-shadow:0 1px 6px hsla(0,0%,0%,.9)}
 body .list-table .list-item:has(.data.tags a[href$="tag=Hentai"]):hover .data.image .link::before{filter:blur(18px) brightness(.4) saturate(.7)}
 body .list-table .list-item:has(.data.tags a[href$="tag=Hentai"]) .data.image .link::after{filter:blur(18px) brightness(.7) saturate(.8);clip-path:inset(0 round var(--cardR))}
-body .list-table .list-item:has(.data.tags a[href$="tag=Hentai"]):active .data.image .link::after{filter:none}
-body .list-table .list-item:has(.data.tags a[href$="tag=Hentai"]):hover{cursor:zoom-in}
+/* peek tab: the score cell sits at the card's bottom-left (12px in, 278px down), so offsets are from there:
+   left -24px = 12px outside the card edge (clear of the info icons), top -128px = card centre */
+body .list-table .list-item:has(.data.tags a[href$="tag=Hentai"]) .data.score::before{
+  content:"\f070  HOLD TO PEEK";position:absolute;left:-24px;top:-128px;z-index:12;box-sizing:border-box;
+  padding:12px 0;width:20px;writing-mode:vertical-rl;transform:translateY(-50%) rotate(180deg);
+  background:hsla(var(--bgAlt),.94);border:1px solid hsla(var(--accent),.45);border-radius:8px;
+  box-shadow:0 4px 14px hsla(0,0%,0%,.5);color:hsl(var(--textProminent));font:700 10.5px/18px var(--font);
+  letter-spacing:2px;white-space:nowrap;text-align:center;text-shadow:none;cursor:zoom-in;
+  opacity:0;pointer-events:none;transition:opacity calc(var(--timeItem) * 1.5) var(--bezierFast),background .15s,color .15s}
+body .list-table .list-item:has(.data.tags a[href$="tag=Hentai"]):hover .data.score::before{opacity:1;pointer-events:auto}
+body .list-table .list-item:has(.data.tags a[href$="tag=Hentai"]) .data.score:hover::before{border-color:hsl(var(--accent))}
+body .list-table .list-item:has(.data.tags a[href$="tag=Hentai"]) .data.score:active::before{content:"\f06e  PEEKING";background:hsl(var(--accent));color:hsl(var(--bg))}
+body .list-table .list-item:has(.data.tags a[href$="tag=Hentai"]):has(.data.score:active) .data.image .link::after{filter:none}
 /* special tags: gold trophy badge for Award-winning (top-right; on favourite cards stacked under the ribbon; hidden
    on hover like it). The badge is drawn by MAL's empty, hidden status cell (not by the
    tag link), so "Award-winning" still shows by name in the hover tag list, with a gold trophy icon. */
