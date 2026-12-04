@@ -601,8 +601,11 @@ body .data.image .link::before{background:linear-gradient(to right,hsla(var(--st
 body .data.mal_score::before{content:var(--diff,"") "MAL: ";color:hsl(var(--diffColor,var(--text)));white-space:pre-line}
 /* PLANNED tab: show MAL score + season on the card face instead of the word "Planned" */
 [data-query*='"status":6'] .list-item .data.score{display:none}
-[data-query*='"status":6'] .list-item .data.mal_score,.anime[data-query*='"status":6'] .list-item .data.season{position:absolute;left:12px;z-index:10;max-width:calc(100% - 70px);margin:0;opacity:1;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
-[data-query*='"status":6'] .list-item .data.mal_score{bottom:12px}
+body[data-query*='"status":6'] .list-table .list-item .data.mal_score,.anime[data-query*='"status":6'] .list-item .data.season{position:absolute;left:12px;z-index:10;max-width:calc(100% - 70px);margin:0;opacity:1;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+/* body + .list-table: the theme's info-cell rule (.data:not(.status, .image, .type:not(...), ...), position:relative)
+   has the same specificity as a plain [data-query] .list-item .data.mal_score and comes later, so it kept the score in
+   the info column (on the card face at rest, on top of the rating row on hover) */
+body[data-query*='"status":6'] .list-table .list-item .data.mal_score{bottom:12px}
 .anime[data-query*='"status":6'] .list-item .data.season{bottom:29px}
 .anime[data-query*='"status":6'] .list-item .data.title{padding-bottom:44px !important}
 /* both stats lines (top + footer) show the SAME generated line: "Scores 1-10 [chart]  TV: ..., Episodes: ..."
