@@ -20,6 +20,7 @@ def test_preview_data_is_attached_to_direct_cover_rules():
 def test_theme_has_no_catbox_dependencies():
     theme = (ROOT / "theme.css").read_text(encoding="utf-8")
     assert "catbox.moe" not in theme.lower()
+    assert "imgur.com" not in theme.lower()  # visitor images live in assets/ (MAL no longer proxies them)
 
 
 def test_atomic_writer_replaces_complete_output(tmp_path):
