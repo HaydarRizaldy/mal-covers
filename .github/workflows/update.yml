@@ -22,15 +22,16 @@ jobs:
       - uses: actions/setup-python@v5
         with:
           python-version: "3.12"
+      - run: pip install --quiet pillow   # per-cover glow colours (only new covers are fetched; cached in colors.json)
       - run: python generate.py _HyZer covers.css
       - name: Commit if changed
         run: |
-          if git diff --quiet -- covers.css && git ls-files --error-unmatch covers.css >/dev/null 2>&1; then
-            echo "covers.css unchanged"; exit 0
+          if git diff --quiet -- covers.css colors.json && git ls-files --error-unmatch covers.css colors.json >/dev/null 2>&1; then
+            echo "covers.css and colors.json unchanged"; exit 0
           fi
           git config user.name "github-actions[bot]"
           git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
-          git add covers.css
+          git add covers.css colors.json
           git commit -m "Update covers"
           git push
       # GitHub disables scheduled workflows after 60 days without repo activity.

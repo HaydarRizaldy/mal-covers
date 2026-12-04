@@ -8,9 +8,11 @@ extras (see EXTRA_CSS) and a few per-entry / per-list values that CSS can't comp
 Note on the cascade: this file is @imported at the top of the MAL custom CSS, so on equal
 specificity the theme wins. Overrides here therefore use a slightly more specific selector.
 
-Usage: python generate.py [username] [output]   (stdlib only)
+Usage: python generate.py [username] [output]   (stdlib only; Pillow, if installed, adds per-cover glow colours)
 """
+import colorsys
 import html
+import io
 import json
 import os
 import re
@@ -19,6 +21,7 @@ import tempfile
 import time
 import urllib.parse
 import urllib.request
+from concurrent.futures import ThreadPoolExecutor
 from datetime import datetime, timezone
 
 USER = sys.argv[1] if len(sys.argv) > 1 else "_HyZer"
@@ -289,15 +292,17 @@ body .list-item{transform:none}
 body .list-item .data.image{content-visibility:visible}
 body .list-item:hover{content-visibility:visible;contain:none;z-index:170;transform:scale(1.02)}
 body .list-item:hover .data.image{content-visibility:visible;overflow:visible;z-index:1;background-clip:padding-box}
+/* glow in the cover's own dominant colour (--pvGlow, computed at build time; accent when the cover is grey) */
+body .list-item:hover .data.image .link{box-shadow:0 0 0 1px hsla(var(--pvGlow,var(--accent)),.6),0 0 18px 3px hsla(var(--pvGlow,var(--accent)),.45)}
 body .list-item .data.image .link::after{
   /* beside the card, top edges level; the side is chosen below by column */
   content:"";position:absolute;left:100% !important;right:auto;top:0;box-sizing:border-box;
   margin-left:12px;margin-right:0;width:208px !important;height:297px !important;border-radius:10px;
   background:var(--pvCover,none) center/cover no-repeat !important;
-  box-shadow:0 14px 34px hsla(0,0%,0%,.6),0 0 0 1px hsla(0,0%,100%,.10);
-  z-index:160;pointer-events:none;opacity:0;transform:translateX(-16px) scale(.985);transform-origin:center;
+  box-shadow:0 14px 34px hsla(0,0%,0%,.6),0 0 0 1px hsla(var(--pvGlow,var(--accent)),.6),0 0 18px 3px hsla(var(--pvGlow,var(--accent)),.45);
+  z-index:160;pointer-events:none;opacity:0;transform:translateX(-56px) scale(.96);transform-origin:center;
   will-change:opacity,transform;
-  transition:opacity .58s ease-out,transform .58s cubic-bezier(.22,1,.36,1) !important
+  transition:opacity .55s ease-out .05s,transform .8s cubic-bezier(.25,.6,.3,1) !important
 }
 /* cards in the right half of a row get the cover on their left (generated from GRID_COLUMNS below) */
 /*@side-covers*/
@@ -324,14 +329,13 @@ body .list-item:hover .data.image .link::before{filter:blur(7px) brightness(.5) 
 body .list-item:hover .data.title{z-index:6!important;opacity:1!important;visibility:visible}
 body .list-item:hover .data.title .link{position:relative;z-index:7}
 /* special tags: gold trophy badge for Award-winning (top-right; on favourite cards stacked under the ribbon; hidden
-   on hover like it), soft rose glow around Heart-touching cards. The badge is drawn by MAL's empty, hidden status cell (not by the
+   on hover like it). The badge is drawn by MAL's empty, hidden status cell (not by the
    tag link), so "Award-winning" still shows by name in the hover tag list, with a gold trophy icon. */
 body .list-item:has(.data.tags a[href$="tag=Award-winning"]) .data.status{display:block;position:absolute;z-index:11;top:42px;right:16px;width:24px;height:24px;padding:0;background:hsla(var(--bg),.8);border:1px solid hsla(48,95%,55%,.85);border-radius:50%;box-shadow:0 0 8px hsla(48,95%,55%,.45);opacity:1;pointer-events:none;transition:opacity calc(var(--timeItem) * 1.5) var(--bezierFast)}
 body .list-item:has(.data.tags a[href$="tag=Award-winning"]) .data.status::before{content:"\\f091";display:block;color:hsl(48,95%,58%);font:12px/22px "FontAwesome 4";text-align:center;text-shadow:none}
 body .list-item:not(:has(a[href*="=Favourite"])):has(.data.tags a[href$="tag=Award-winning"]) .data.status{top:6px}
 body .list-item:is(:hover,:focus-within):has(.data.tags a[href$="tag=Award-winning"]) .data.status{opacity:0}
 body .data.tags span a[href$="tag=Award-winning"]::after{content:"\\f091";color:hsl(48,95%,58%)}
-body .list-item:has(.data.tags a[href$="tag=Heart-touching"]) .data.image{box-shadow:0 0 0 1px hsla(345,85%,72%,.55),0 0 16px 2px hsla(345,85%,66%,.4)}
 /* hover info: tighter tag rows (19px -> 16px) so up to 11 tags clear the title */
 body .data.tags span a{margin-bottom:1px}
 /* hover info: once a card has tags (which now carry the genres), hide MAL's duplicate genre line */
@@ -388,7 +392,7 @@ def side_cover_rules():
         cond = f"({lo}px <= width < {hi}px)" if lo and hi else f"(width < {hi}px)" if hi else f"(width >= {lo}px)"
         picks = ",".join(f":nth-child({n}n+{c + 1})" for c in range(n // 2 + n % 2 + 1, n + 1))
         out.append(f"@media {cond}{{body .list-table>tbody.list-item:is({picks}) .data.image .link::after"
-                   "{left:auto!important;right:100%;margin-left:0;margin-right:12px;transform:translateX(16px) scale(.985)}}")
+                   "{left:auto!important;right:100%;margin-left:0;margin-right:12px;transform:translateX(56px) scale(.96)}}")
     return "\n".join(out)
 
 
@@ -405,6 +409,81 @@ def get(url, as_json=False):
                 raise
             print(f"retry {url}: {e}", file=sys.stderr)
             time.sleep(5 * (attempt + 1))
+
+
+GLOW_CACHE = os.path.join(os.path.dirname(os.path.abspath(__file__)), "colors.json")
+try:
+    _glow = json.load(open(GLOW_CACHE, encoding="utf-8"))
+except (OSError, ValueError):
+    _glow = {}
+_glow_dirty = False
+
+
+def cover_colour(data):
+    """Dominant vivid hue and saturation of a cover ("hue,sat"), or "" when the cover is
+    mostly grey/dark (CSS then falls back to the accent). Hue bins weighted by saturation*value, so a small but
+    vivid area beats a big dull one."""
+    from PIL import Image
+    im = Image.open(io.BytesIO(data)).convert("RGB").resize((40, 56))
+    bins = [0.0] * 24
+    px = []
+    for r, g, b in im.getdata():
+        h, sat, v = colorsys.rgb_to_hsv(r / 255, g / 255, b / 255)
+        if sat < 0.25 or v < 0.25:
+            continue
+        w = sat * v
+        bins[int(h * 24) % 24] += w
+        px.append((h, sat, w))
+    if sum(bins) < 40 * 56 * 0.03:
+        return ""
+    best = max(range(24), key=lambda i: bins[i - 1] + 2 * bins[i] + bins[(i + 1) % 24])
+    near = [(h, sat, w) for h, sat, w in px if min(abs(h * 24 - best - 0.5), 24 - abs(h * 24 - best - 0.5)) <= 1.5]
+    import math
+    x = sum(w * math.cos(2 * math.pi * h) for h, _, w in near)
+    y = sum(w * math.sin(2 * math.pi * h) for h, _, w in near)
+    hue = (math.degrees(math.atan2(y, x)) + 360) % 360
+    sat = sum(w * s_ for _, s_, w in near) / sum(w for _, _, w in near)
+    return f"{hue:.0f},{sat * 100:.0f}"  # raw hue,saturation; tuned for the theme in glow_hsl()
+
+
+def prefetch_glows(urls):
+    """Fill the colour cache for covers not seen before (only new covers are downloaded on daily runs)."""
+    global _glow_dirty
+    todo = [u for u in dict.fromkeys(urls) if u and glow_key(u) not in _glow]
+    if not todo:
+        return
+    try:
+        import PIL  # noqa: F401
+    except ImportError:
+        print(f"Pillow not installed: {len(todo)} covers left without a glow colour", file=sys.stderr)
+        return
+
+    def one(u):
+        for attempt in range(3):
+            try:
+                with urllib.request.urlopen(urllib.request.Request(u, headers=UA), timeout=30) as r:
+                    return u, cover_colour(r.read())
+            except Exception as e:
+                if attempt == 2:
+                    print(f"glow skipped {u}: {e}", file=sys.stderr)
+                    return u, None
+                time.sleep(2 * (attempt + 1))
+    with ThreadPoolExecutor(6) as ex:
+        for u, col in ex.map(one, todo):
+            if col is not None:
+                _glow[glow_key(u)] = col
+                _glow_dirty = True
+
+
+def glow_hsl(raw):
+    """Cached raw "hue,sat" -> HSL triplet: saturation lifted and lightness fixed so every glow reads on the dark bg."""
+    hue, sat = raw.split(",")
+    return f"{hue},{min(95, max(70, float(sat) + 20)):.0f}%,64%"
+
+
+def glow_key(url):
+    m = re.search(r"/images/((?:anime|manga)/\d+/\d+)", url)
+    return m[1] if m else url
 
 
 def entries(kind):
@@ -513,6 +592,7 @@ def main():
     cutoff = max(time.time() - UPDATED_DAYS * 86400, UPDATED_NOT_BEFORE)
     for kind in ("anime", "manga"):
         items = entries(kind)
+        prefetch_glows([hd(it.get(f"{kind}_image_path")) for it in items])
         for it in sorted(items, key=lambda i: i[f"{kind}_id"]):
             link = f'.data.image a[href^="/{kind}/{it[kind + "_id"]}/"]'
             url = hd(it.get(f"{kind}_image_path"))
@@ -521,6 +601,8 @@ def main():
             #  - on the MAL-score cell via the tag cell's unique id (#tags-<id> precedes it; anime only, manga has neither)
             #  - only the few rare values that must reach cells before the tags (UPDATED, HIDDEN GEM, airing) keep :has()
             link_props = [f"--pvCover:url({url})"] if url else []
+            if url and _glow.get(glow_key(url)):
+                link_props.append(f"--pvGlow:{glow_hsl(_glow[glow_key(url)])}")
             done_n = it.get("num_watched_episodes" if kind == "anime" else "num_read_chapters") or 0
             total_n = it.get("anime_num_episodes" if kind == "anime" else "manga_num_chapters") or 0
             if it.get("status") in (1, 3) and total_n:
@@ -592,6 +674,8 @@ def main():
         print("no change", file=sys.stderr)
         return
     write_atomic(OUT, css)
+    if _glow_dirty:
+        write_atomic(GLOW_CACHE, json.dumps(dict(sorted(_glow.items())), indent=0) + "\n")
     print(f"wrote {OUT}: {len(rules)} covers, {len(per_entry)} per-entry rules, {len(css)} bytes", file=sys.stderr)
 
 

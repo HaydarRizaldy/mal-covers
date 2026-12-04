@@ -4,6 +4,8 @@ import sys
 
 ROOT = Path(__file__).parents[1]
 sys.path.insert(0, str(ROOT))
+import pytest
+import generate
 from generate import write_atomic
 
 SOURCE = (ROOT / "generate.py").read_text(encoding="utf-8")
@@ -53,3 +55,18 @@ def test_side_cover_rules_cover_every_column_range():
         assert [int(b) - 1 for b in flipped] == list(range(n // 2 + n % 2 + 1, n + 1))
     # ranges are contiguous, so every width has exactly one rule
     assert all(GRID_COLUMNS[i][1] == GRID_COLUMNS[i + 1][0] for i in range(len(GRID_COLUMNS) - 1))
+
+
+def test_cover_colour_picks_the_vivid_hue_and_glow_hsl_tunes_it():
+    pytest.importorskip("PIL")
+    import io as _io
+    from PIL import Image
+    im = Image.new("RGB", (40, 56), (40, 40, 40))  # mostly dark grey ...
+    im.paste((30, 90, 230), (0, 0, 40, 14))          # ... with a vivid blue band
+    buf = _io.BytesIO(); im.save(buf, "PNG")
+    raw = generate.cover_colour(buf.getvalue())
+    hue = int(raw.split(",")[0])
+    assert 215 <= hue <= 230
+    assert generate.glow_hsl(raw).endswith("%,64%")
+    grey = _io.BytesIO(); Image.new("RGB", (40, 56), (90, 90, 90)).save(grey, "PNG")
+    assert generate.cover_colour(grey.getvalue()) == ""
