@@ -260,12 +260,12 @@ body[data-query*='"status":3'] #status-menu .status-button.onhold::after,
 body[data-query*='"status":4'] #status-menu .status-button.dropped::after,
 body[data-query*='"status":6'] #status-menu .status-button.plantowatch::after,
 body[data-query*='"status":6'] #status-menu .status-button.plantoread::after{
-content:"\f077";position:fixed;left:auto;right:22px;bottom:22px;z-index:160;display:grid;place-items:center;box-sizing:border-box;
+content:"\\f077";position:fixed;left:auto;right:22px;bottom:22px;z-index:160;display:grid;place-items:center;box-sizing:border-box;
 width:42px;height:42px;border:1px solid hsla(var(--accent),.45);border-radius:50%;
 background:hsla(var(--bgAlt),.85);color:hsl(var(--accent));box-shadow:0 6px 20px hsla(0,0%,0%,.45);
 font:14px/1 "FontAwesome 4";text-shadow:none;text-decoration:none;opacity:.88;
 transition:transform var(--timeButton) var(--bezierFast),box-shadow var(--timeButton) var(--bezierFast),opacity var(--timeButton) var(--bezierFast)}
-body[data-query] #status-menu .status-button::after:hover{opacity:1;transform:translateY(-3px);box-shadow:0 9px 26px hsla(0,0%,0%,.55)}}
+body[data-query] #status-menu .status-button:hover::after{opacity:1;transform:translateY(-3px);box-shadow:0 9px 26px hsla(0,0%,0%,.55)}}
 /* hover focus: a separate sharp cover card at its original size floats BESIDE the hovered card, the hovered card's
    own cover blurs into a backdrop for its readable details, and the rest dims. The preview is attached to the
    direct image link, so generated per-entry data uses the same href selector as the cover itself instead of
@@ -289,45 +289,8 @@ body .list-item .data.image .link::after{
   will-change:opacity,transform;
   transition:opacity .58s ease-out,transform .58s cubic-bezier(.22,1,.36,1) !important
 }
-/* cards in the right half of a row get the cover on their left; the header tbody is child 1, so indices shift.
-   Column counts follow the grid breakpoints (6/5/4/2). */
-body .list-table>tbody.list-item:nth-child(6n+5) .data.image .link::after,
-body .list-table>tbody.list-item:nth-child(6n+6) .data.image .link::after,
-body .list-table>tbody.list-item:nth-child(6n+7) .data.image .link::after{
-  left:auto;right:100%;margin-left:0;margin-right:12px;transform:translateX(16px) scale(.985)}
-/* wider layouts (e.g. a zoomed-out browser) show 7 or 8 columns */
-@media (min-width:1501px){
-  body .list-table>tbody.list-item:nth-child(6n+5) .data.image .link::after,
-  body .list-table>tbody.list-item:nth-child(6n+6) .data.image .link::after,
-  body .list-table>tbody.list-item:nth-child(6n+7) .data.image .link::after{left:100%;margin-left:12px;margin-right:0}
-  body .list-table>tbody.list-item:nth-child(7n+6) .data.image .link::after,
-  body .list-table>tbody.list-item:nth-child(7n+7) .data.image .link::after,
-  body .list-table>tbody.list-item:nth-child(7n+8) .data.image .link::after{left:auto;right:100%;margin-left:0;margin-right:12px}}
-@media (min-width:1701px){
-  body .list-table>tbody.list-item:nth-child(7n+6) .data.image .link::after,
-  body .list-table>tbody.list-item:nth-child(7n+7) .data.image .link::after,
-  body .list-table>tbody.list-item:nth-child(7n+8) .data.image .link::after{left:100%;margin-left:12px;margin-right:0}
-  body .list-table>tbody.list-item:nth-child(8n+6) .data.image .link::after,
-  body .list-table>tbody.list-item:nth-child(8n+7) .data.image .link::after,
-  body .list-table>tbody.list-item:nth-child(8n+8) .data.image .link::after,
-  body .list-table>tbody.list-item:nth-child(8n+9) .data.image .link::after{left:auto;right:100%;margin-left:0;margin-right:12px}}
-@media (max-width:1372px){
-  body .list-table>tbody.list-item:nth-child(6n+5) .data.image .link::after,
-  body .list-table>tbody.list-item:nth-child(6n+6) .data.image .link::after,
-  body .list-table>tbody.list-item:nth-child(6n+7) .data.image .link::after{left:100%;margin-left:12px;margin-right:0;transform:translateX(-16px) scale(.985)}
-  body .list-table>tbody.list-item:nth-child(5n+4) .data.image .link::after,
-  body .list-table>tbody.list-item:nth-child(5n+5) .data.image .link::after,
-  body .list-table>tbody.list-item:nth-child(5n+6) .data.image .link::after{left:auto;right:100%;margin-left:0;margin-right:12px;transform:translateX(16px) scale(.985)}}
-@media (max-width:1150px){
-  body .list-table>tbody.list-item:nth-child(5n+4) .data.image .link::after,
-  body .list-table>tbody.list-item:nth-child(5n+5) .data.image .link::after,
-  body .list-table>tbody.list-item:nth-child(5n+6) .data.image .link::after{left:100%;margin-left:12px;margin-right:0;transform:translateX(-16px) scale(.985)}
-  body .list-table>tbody.list-item:nth-child(4n+4) .data.image .link::after,
-  body .list-table>tbody.list-item:nth-child(4n+5) .data.image .link::after{left:auto;right:100%;margin-left:0;margin-right:12px;transform:translateX(16px) scale(.985)}}
-@media (max-width:926px){
-  body .list-table>tbody.list-item:nth-child(4n+4) .data.image .link::after,
-  body .list-table>tbody.list-item:nth-child(4n+5) .data.image .link::after{left:100%;margin-left:12px;margin-right:0;transform:translateX(-16px) scale(.985)}
-  body .list-table>tbody.list-item:nth-child(2n+3) .data.image .link::after{left:auto;right:100%;margin-left:0;margin-right:12px;transform:translateX(16px) scale(.985)}}
+/* cards in the right half of a row get the cover on their left (generated from GRID_COLUMNS below) */
+/*@side-covers*/
 /* the dim lives on a stable element, not inside the card, so it fades in and out reliably. The hovered card
    is raised above it by z-index:200 — no changes to its cells, so Brink's layout stays intact. */
 .list-block::after{content:"";position:fixed;inset:0;z-index:150;pointer-events:none;
@@ -391,6 +354,27 @@ body #status-menu .search-container{animation:hz-dock-search-x linear both,hz-do
 @keyframes hz-dock-search-x{to{left:calc(100% - 8px - min(143px,calc((100vw - min(560px,100vw - 310px)) / 2 - 16px)));width:min(143px,calc((100vw - min(560px,100vw - 310px)) / 2 - 16px))}}
 @keyframes hz-dock-search-y{to{top:22px}}}"""
 
+
+
+# Columns of the card grid by viewport width, measured on the live page (cards are fixed-width flex items, so
+# the count follows the width; the 6->7 and 7->8 steps don't line up with any theme breakpoint).
+GRID_COLUMNS = [(None, 927, 3), (927, 1151, 4), (1151, 1374, 5), (1374, 1598, 6), (1598, 1821, 7), (1821, None, 8)]
+
+
+def side_cover_rules():
+    """Hover cover goes on the LEFT for cards in the right half of their row (the middle column of an odd row
+    keeps the right side, where one column of room is enough). The header tbody is child 1, so card i is
+    child i + 1."""
+    out = []
+    for lo, hi, n in GRID_COLUMNS:
+        cond = f"({lo}px <= width < {hi}px)" if lo and hi else f"(width < {hi}px)" if hi else f"(width >= {lo}px)"
+        picks = ",".join(f":nth-child({n}n+{c + 1})" for c in range(n // 2 + n % 2 + 1, n + 1))
+        out.append(f"@media {cond}{{body .list-table>tbody.list-item:is({picks}) .data.image .link::after"
+                   "{left:auto!important;right:100%;margin-left:0;margin-right:12px;transform:translateX(16px) scale(.985)}}")
+    return "\n".join(out)
+
+
+EXTRA_CSS = EXTRA_CSS.replace("/*@side-covers*/", side_cover_rules())
 
 def get(url, as_json=False):
     req = urllib.request.Request(url, headers=UA)
@@ -500,6 +484,8 @@ def validate_css(css, cover_count):
         raise RuntimeError(f"generated CSS is missing required markers: {missing}")
     if "None" in css or css.count("{") != css.count("}"):
         raise RuntimeError("generated CSS failed basic integrity checks")
+    if any(ord(c) < 32 and c not in "\n\t" for c in css):
+        raise RuntimeError("generated CSS contains control characters (a bare \\f-style escape in the source?)")
     if cover_count <= 0:
         raise RuntimeError("generated CSS contains no cover rules")
 

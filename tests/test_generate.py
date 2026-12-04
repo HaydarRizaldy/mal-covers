@@ -1,4 +1,5 @@
 from pathlib import Path
+import re
 import sys
 
 ROOT = Path(__file__).parents[1]
@@ -27,3 +28,28 @@ def test_atomic_writer_replaces_complete_output(tmp_path):
 
     assert target.read_text(encoding="utf-8") == "new css"
     assert not list(tmp_path.glob("*.tmp"))
+
+
+def test_extra_css_has_no_control_characters():
+    # a bare "\f" in the Python source becomes a form feed and silently breaks the CSS string it sits in
+    from generate import EXTRA_CSS
+    bad = sorted({hex(ord(c)) for c in EXTRA_CSS if ord(c) < 32 and c not in "\n\t"})
+    assert not bad, f"control characters in EXTRA_CSS: {bad}"
+
+
+def test_no_pseudo_class_after_pseudo_element():
+    # "::after:hover" is invalid CSS, so browsers drop the whole rule; it must be ":hover::after"
+    from generate import EXTRA_CSS
+    assert not re.search(r"::(?:before|after)[\w-]*:(?:hover|focus|active)", EXTRA_CSS)
+
+
+def test_side_cover_rules_cover_every_column_range():
+    from generate import GRID_COLUMNS, side_cover_rules
+    rules = side_cover_rules().splitlines()
+    assert len(rules) == len(GRID_COLUMNS)
+    for (lo, hi, n), rule in zip(GRID_COLUMNS, rules):
+        flipped = re.findall(rf":nth-child\({n}n\+(\d+)\)", rule)
+        # the right half of the row (columns past the middle) gets the cover on the left
+        assert [int(b) - 1 for b in flipped] == list(range(n // 2 + n % 2 + 1, n + 1))
+    # ranges are contiguous, so every width has exactly one rule
+    assert all(GRID_COLUMNS[i][1] == GRID_COLUMNS[i + 1][0] for i in range(len(GRID_COLUMNS) - 1))

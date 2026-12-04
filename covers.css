@@ -1,6 +1,6 @@
 @charset "UTF-8";
 @import url("https://fonts.googleapis.com/css2?family=Dela+Gothic+One&display=swap&text=_HyZer");
-/* Sharper covers + theme extras for MAL user _HyZer - 576 covers, built 2026-12-03 by github.com/HaydarRizaldy/mal-covers */
+/* Sharper covers + theme extras for MAL user _HyZer - 576 covers, built 2026-12-04 by github.com/HaydarRizaldy/mal-covers */
 .data.image a[href^="/anime/57/"]{--pvCover:url(https://cdn.myanimelist.net/r/320x452/images/anime/11/11636.webp)}
 .data.image a[href^="/anime/199/"]{--pvCover:url(https://cdn.myanimelist.net/r/320x452/images/anime/6/79597.webp)}
 .data.image a[href^="/anime/226/"]{--pvCover:url(https://cdn.myanimelist.net/r/320x452/images/anime/1780/121555.webp)}
@@ -778,12 +778,12 @@ body[data-query*='"status":3'] #status-menu .status-button.onhold::after,
 body[data-query*='"status":4'] #status-menu .status-button.dropped::after,
 body[data-query*='"status":6'] #status-menu .status-button.plantowatch::after,
 body[data-query*='"status":6'] #status-menu .status-button.plantoread::after{
-content:"077";position:fixed;left:auto;right:22px;bottom:22px;z-index:160;display:grid;place-items:center;box-sizing:border-box;
+content:"\f077";position:fixed;left:auto;right:22px;bottom:22px;z-index:160;display:grid;place-items:center;box-sizing:border-box;
 width:42px;height:42px;border:1px solid hsla(var(--accent),.45);border-radius:50%;
 background:hsla(var(--bgAlt),.85);color:hsl(var(--accent));box-shadow:0 6px 20px hsla(0,0%,0%,.45);
 font:14px/1 "FontAwesome 4";text-shadow:none;text-decoration:none;opacity:.88;
 transition:transform var(--timeButton) var(--bezierFast),box-shadow var(--timeButton) var(--bezierFast),opacity var(--timeButton) var(--bezierFast)}
-body[data-query] #status-menu .status-button::after:hover{opacity:1;transform:translateY(-3px);box-shadow:0 9px 26px hsla(0,0%,0%,.55)}}
+body[data-query] #status-menu .status-button:hover::after{opacity:1;transform:translateY(-3px);box-shadow:0 9px 26px hsla(0,0%,0%,.55)}}
 /* hover focus: a separate sharp cover card at its original size floats BESIDE the hovered card, the hovered card's
    own cover blurs into a backdrop for its readable details, and the rest dims. The preview is attached to the
    direct image link, so generated per-entry data uses the same href selector as the cover itself instead of
@@ -807,45 +807,13 @@ body .list-item .data.image .link::after{
   will-change:opacity,transform;
   transition:opacity .58s ease-out,transform .58s cubic-bezier(.22,1,.36,1) !important
 }
-/* cards in the right half of a row get the cover on their left; the header tbody is child 1, so indices shift.
-   Column counts follow the grid breakpoints (6/5/4/2). */
-body .list-table>tbody.list-item:nth-child(6n+5) .data.image .link::after,
-body .list-table>tbody.list-item:nth-child(6n+6) .data.image .link::after,
-body .list-table>tbody.list-item:nth-child(6n+7) .data.image .link::after{
-  left:auto;right:100%;margin-left:0;margin-right:12px;transform:translateX(16px) scale(.985)}
-/* wider layouts (e.g. a zoomed-out browser) show 7 or 8 columns */
-@media (min-width:1501px){
-  body .list-table>tbody.list-item:nth-child(6n+5) .data.image .link::after,
-  body .list-table>tbody.list-item:nth-child(6n+6) .data.image .link::after,
-  body .list-table>tbody.list-item:nth-child(6n+7) .data.image .link::after{left:100%;margin-left:12px;margin-right:0}
-  body .list-table>tbody.list-item:nth-child(7n+6) .data.image .link::after,
-  body .list-table>tbody.list-item:nth-child(7n+7) .data.image .link::after,
-  body .list-table>tbody.list-item:nth-child(7n+8) .data.image .link::after{left:auto;right:100%;margin-left:0;margin-right:12px}}
-@media (min-width:1701px){
-  body .list-table>tbody.list-item:nth-child(7n+6) .data.image .link::after,
-  body .list-table>tbody.list-item:nth-child(7n+7) .data.image .link::after,
-  body .list-table>tbody.list-item:nth-child(7n+8) .data.image .link::after{left:100%;margin-left:12px;margin-right:0}
-  body .list-table>tbody.list-item:nth-child(8n+6) .data.image .link::after,
-  body .list-table>tbody.list-item:nth-child(8n+7) .data.image .link::after,
-  body .list-table>tbody.list-item:nth-child(8n+8) .data.image .link::after,
-  body .list-table>tbody.list-item:nth-child(8n+9) .data.image .link::after{left:auto;right:100%;margin-left:0;margin-right:12px}}
-@media (max-width:1372px){
-  body .list-table>tbody.list-item:nth-child(6n+5) .data.image .link::after,
-  body .list-table>tbody.list-item:nth-child(6n+6) .data.image .link::after,
-  body .list-table>tbody.list-item:nth-child(6n+7) .data.image .link::after{left:100%;margin-left:12px;margin-right:0;transform:translateX(-16px) scale(.985)}
-  body .list-table>tbody.list-item:nth-child(5n+4) .data.image .link::after,
-  body .list-table>tbody.list-item:nth-child(5n+5) .data.image .link::after,
-  body .list-table>tbody.list-item:nth-child(5n+6) .data.image .link::after{left:auto;right:100%;margin-left:0;margin-right:12px;transform:translateX(16px) scale(.985)}}
-@media (max-width:1150px){
-  body .list-table>tbody.list-item:nth-child(5n+4) .data.image .link::after,
-  body .list-table>tbody.list-item:nth-child(5n+5) .data.image .link::after,
-  body .list-table>tbody.list-item:nth-child(5n+6) .data.image .link::after{left:100%;margin-left:12px;margin-right:0;transform:translateX(-16px) scale(.985)}
-  body .list-table>tbody.list-item:nth-child(4n+4) .data.image .link::after,
-  body .list-table>tbody.list-item:nth-child(4n+5) .data.image .link::after{left:auto;right:100%;margin-left:0;margin-right:12px;transform:translateX(16px) scale(.985)}}
-@media (max-width:926px){
-  body .list-table>tbody.list-item:nth-child(4n+4) .data.image .link::after,
-  body .list-table>tbody.list-item:nth-child(4n+5) .data.image .link::after{left:100%;margin-left:12px;margin-right:0;transform:translateX(-16px) scale(.985)}
-  body .list-table>tbody.list-item:nth-child(2n+3) .data.image .link::after{left:auto;right:100%;margin-left:0;margin-right:12px;transform:translateX(16px) scale(.985)}}
+/* cards in the right half of a row get the cover on their left (generated from GRID_COLUMNS below) */
+@media (width < 927px){body .list-table>tbody.list-item:is(:nth-child(3n+4)) .data.image .link::after{left:auto!important;right:100%;margin-left:0;margin-right:12px;transform:translateX(16px) scale(.985)}}
+@media (927px <= width < 1151px){body .list-table>tbody.list-item:is(:nth-child(4n+4),:nth-child(4n+5)) .data.image .link::after{left:auto!important;right:100%;margin-left:0;margin-right:12px;transform:translateX(16px) scale(.985)}}
+@media (1151px <= width < 1374px){body .list-table>tbody.list-item:is(:nth-child(5n+5),:nth-child(5n+6)) .data.image .link::after{left:auto!important;right:100%;margin-left:0;margin-right:12px;transform:translateX(16px) scale(.985)}}
+@media (1374px <= width < 1598px){body .list-table>tbody.list-item:is(:nth-child(6n+5),:nth-child(6n+6),:nth-child(6n+7)) .data.image .link::after{left:auto!important;right:100%;margin-left:0;margin-right:12px;transform:translateX(16px) scale(.985)}}
+@media (1598px <= width < 1821px){body .list-table>tbody.list-item:is(:nth-child(7n+6),:nth-child(7n+7),:nth-child(7n+8)) .data.image .link::after{left:auto!important;right:100%;margin-left:0;margin-right:12px;transform:translateX(16px) scale(.985)}}
+@media (width >= 1821px){body .list-table>tbody.list-item:is(:nth-child(8n+6),:nth-child(8n+7),:nth-child(8n+8),:nth-child(8n+9)) .data.image .link::after{left:auto!important;right:100%;margin-left:0;margin-right:12px;transform:translateX(16px) scale(.985)}}
 /* the dim lives on a stable element, not inside the card, so it fades in and out reliably. The hovered card
    is raised above it by z-index:200 — no changes to its cells, so Brink's layout stays intact. */
 .list-block::after{content:"";position:fixed;inset:0;z-index:150;pointer-events:none;
@@ -925,8 +893,8 @@ body .data.tags span a[href$="tag=Sci-Fi"]::after{content:"\f1db";color:#d55181}
 body .data.tags span a[href$="tag=Friendship"]::after{content:"\f1db";color:#008300}
 body .data.tags span a[href$="tag=Slice+of+Life"]::after{content:"\f1db";color:#9085e9}
 body .data.tags span a[href$="tag=Gore"]::after{content:"\f1db";color:#e66767}
-body.anime{--scoreChart:url("data:image/svg+xml,%3Csvg xmlns=%22http://www.w3.org/2000/svg%22 width=%22100%22 height=%2214%22 viewBox=%220 0 100 14%22%3E%3Cg fill=%22hsl%28243,32%25,78%25%29%22%3E%3Crect x=%220%22 y=%2213%22 width=%228%22 height=%221%22 rx=%221.5%22/%3E%3Crect x=%2210%22 y=%2213%22 width=%228%22 height=%221%22 rx=%221.5%22/%3E%3Crect x=%2220%22 y=%2213%22 width=%228%22 height=%221%22 rx=%221.5%22/%3E%3Crect x=%2230%22 y=%2213%22 width=%228%22 height=%221%22 rx=%221.5%22/%3E%3Crect x=%2240%22 y=%2211%22 width=%228%22 height=%223%22 rx=%221.5%22/%3E%3Crect x=%2250%22 y=%228%22 width=%228%22 height=%226%22 rx=%221.5%22/%3E%3Crect x=%2260%22 y=%221%22 width=%228%22 height=%2213%22 rx=%221.5%22/%3E%3Crect x=%2270%22 y=%225%22 width=%228%22 height=%229%22 rx=%221.5%22/%3E%3Crect x=%2280%22 y=%229%22 width=%228%22 height=%225%22 rx=%221.5%22/%3E%3Crect x=%2290%22 y=%226%22 width=%228%22 height=%228%22 rx=%221.5%22/%3E%3C/g%3E%3C/svg%3E");--chartLabel:"Scores 1\2013 10";--statsText:"TV: 415, OVA: 29, Movies: 52, Specials: 20, Episodes: 2464, Days: 40.98, Mean Score: 7.6, Score Deviation: 0.07";--bannerName:"_HyZer";--bannerQuote:"“If you win, you live. If you lose, you die. If you don't fight, you can't win!”" "\A " "— Eren Yeager, Attack on Titan"}
-body.manga{--chartLabel:none;--bannerName:"_HyZer";--bannerQuote:"“If you win, you live. If you lose, you die. If you don't fight, you can't win!”" "\A " "— Eren Yeager, Attack on Titan"}
+body.anime{--scoreChart:url("data:image/svg+xml,%3Csvg xmlns=%22http://www.w3.org/2000/svg%22 width=%22100%22 height=%2214%22 viewBox=%220 0 100 14%22%3E%3Cg fill=%22hsl%28243,32%25,78%25%29%22%3E%3Crect x=%220%22 y=%2213%22 width=%228%22 height=%221%22 rx=%221.5%22/%3E%3Crect x=%2210%22 y=%2213%22 width=%228%22 height=%221%22 rx=%221.5%22/%3E%3Crect x=%2220%22 y=%2213%22 width=%228%22 height=%221%22 rx=%221.5%22/%3E%3Crect x=%2230%22 y=%2213%22 width=%228%22 height=%221%22 rx=%221.5%22/%3E%3Crect x=%2240%22 y=%2211%22 width=%228%22 height=%223%22 rx=%221.5%22/%3E%3Crect x=%2250%22 y=%228%22 width=%228%22 height=%226%22 rx=%221.5%22/%3E%3Crect x=%2260%22 y=%221%22 width=%228%22 height=%2213%22 rx=%221.5%22/%3E%3Crect x=%2270%22 y=%225%22 width=%228%22 height=%229%22 rx=%221.5%22/%3E%3Crect x=%2280%22 y=%229%22 width=%228%22 height=%225%22 rx=%221.5%22/%3E%3Crect x=%2290%22 y=%226%22 width=%228%22 height=%228%22 rx=%221.5%22/%3E%3C/g%3E%3C/svg%3E");--chartLabel:"Scores 1\2013 10";--statsText:"TV: 415, OVA: 29, Movies: 52, Specials: 20, Episodes: 2464, Days: 40.98, Mean Score: 7.6, Score Deviation: 0.07";--bannerName:"_HyZer";--bannerQuote:"“Whatever you lose, you'll find it again. But what you throw away you'll never get back.”" "\A " "— Kenshin Himura, Rurouni Kenshin"}
+body.manga{--chartLabel:none;--bannerName:"_HyZer";--bannerQuote:"“Whatever you lose, you'll find it again. But what you throw away you'll never get back.”" "\A " "— Kenshin Himura, Rurouni Kenshin"}
 body.anime #tags-199~.data.mal_score{--diff:"+0.2 above\A ";--diffColor:var(--current)}
 body.anime #tags-245~.data.mal_score{--diff:"\2212 1.7 below\A ";--diffColor:var(--dropped)}
 body.anime #tags-431~.data.mal_score{--diff:"\2212 0.7 below\A ";--diffColor:var(--dropped)}
