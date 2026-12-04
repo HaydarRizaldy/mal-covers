@@ -298,11 +298,11 @@ body .list-item .data.image .link::after{
   /* beside the card, top edges level; the side is chosen below by column */
   content:"";position:absolute;left:100% !important;right:auto;top:0;box-sizing:border-box;
   margin-left:12px;margin-right:0;width:208px !important;height:297px !important;border-radius:10px;
-  background:var(--pvBadge,none) center/96px no-repeat,var(--pvCover,none) center/cover no-repeat !important;
+  background:var(--pvCover,none) center/cover no-repeat !important;
   box-shadow:0 14px 34px hsla(0,0%,0%,.6),0 0 0 1px hsla(var(--pvGlow,var(--accent)),.6),0 0 18px 3px hsla(var(--pvGlow,var(--accent)),.45);
   z-index:160;pointer-events:none;opacity:0;transform:translateX(-56px) scale(.96);transform-origin:center;
   will-change:opacity,transform;
-  transition:opacity .55s ease-out .05s,transform .8s cubic-bezier(.25,.6,.3,1) !important
+  transition:opacity .55s ease-out .05s,transform .8s cubic-bezier(.25,.6,.3,1),filter .35s ease-out !important
 }
 /* cards in the right half of a row get the cover on their left (generated from GRID_COLUMNS below) */
 /*@side-covers*/
@@ -328,18 +328,21 @@ body .list-item:hover .data.image .link::before{filter:blur(7px) brightness(.5) 
    anime title remains above the image backdrop, while the floating cover stays beside the card. */
 body .list-item:hover .data.title{z-index:6!important;opacity:1!important;visibility:visible}
 body .list-item:hover .data.title .link{position:relative;z-index:7}
-/* explicit (H-tagged) cards: the cover itself is a 16x23 mosaic (set per entry by the generator), so the overlay no
-   longer needs a heavy blur. It becomes a clean label: eye-off + 18+ badge and EXPLICIT CONTENT over a soft vignette.
-   On hover the theme fades it out; the details then sit on a blurred mosaic and the side cover shows the mosaic with
-   the same badge. Overrides the theme's "Hide Hentai Covers" block (more specific selector, works with the old paste). */
+/* explicit (H-tagged) cards: blurred everywhere on the list page. Resting: a strong backdrop blur under an eye-off 18+
+   badge and "EXPLICIT CONTENT / HOLD TO PEEK". Hover: the details sit on a heavily blurred, darkened cover and the side
+   cover is blurred too (clip-path keeps its rounded edge crisp). Peek: press and hold anywhere on the card's details
+   (not a link, so releasing doesn't navigate) and the side cover un-blurs. Overrides the theme's "Hide Hentai Covers"
+   block with more specific selectors, so it also works while MAL still serves the old paste. */
 :root{--censorBadge:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 96 96'%3E%3Ccircle cx='48' cy='48' r='45' fill='%23131120' fill-opacity='.78' stroke='%23b7b5d9' stroke-opacity='.55' stroke-width='1.5'/%3E%3Cg transform='translate(32 18) scale(1.33)' fill='none' stroke='%23d9d8ec' stroke-width='1.6' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='M17.94 17.94A10.07 10.07 0 0 1 12 20c-7 0-11-8-11-8a18.45 18.45 0 0 1 5.06-5.94M9.9 4.24A9.12 9.12 0 0 1 12 4c7 0 11 8 11 8a18.5 18.5 0 0 1-2.16 3.19m-6.72-1.07a3 3 0 1 1-4.24-4.24'/%3E%3Cpath d='M1 1l22 22'/%3E%3C/g%3E%3Ctext x='48' y='72' text-anchor='middle' font-family='Arial,sans-serif' font-weight='700' font-size='17' fill='%23d9d8ec'%3E18+%3C/text%3E%3C/svg%3E")}
 body .list-table .list-item:has(.data.tags a[href$="tag=Hentai"]) .list-table-data::before{
-  content:"EXPLICIT CONTENT";box-sizing:border-box;width:210px;height:300px;padding-top:184px;border-radius:var(--cardR);
-  background:var(--censorBadge) center 82px/92px no-repeat,radial-gradient(ellipse at 50% 42%,hsla(var(--bg),.25),hsla(var(--bg),.82) 78%);
-  -webkit-backdrop-filter:none;backdrop-filter:none;box-shadow:inset 0 0 0 1px hsla(var(--accent),.16);
+  content:"EXPLICIT CONTENT\A HOLD TO PEEK";white-space:pre;box-sizing:border-box;width:210px;height:300px;padding-top:180px;border-radius:var(--cardR);
+  background:var(--censorBadge) center 78px/92px no-repeat,radial-gradient(ellipse at 50% 42%,hsla(var(--bg),.3),hsla(var(--bg),.8) 78%);
+  -webkit-backdrop-filter:blur(18px) saturate(.7);backdrop-filter:blur(18px) saturate(.7);box-shadow:inset 0 0 0 1px hsla(var(--accent),.16);
   color:hsl(var(--textProminent));font:700 11.5px/20px var(--font);letter-spacing:3px;text-shadow:0 1px 6px hsla(0,0%,0%,.9)}
-/* the hover backdrop of a mosaic stays a mosaic, just softer and darker */
-body .list-table .list-item:has(.data.tags a[href$="tag=Hentai"]):hover .data.image .link::before{filter:blur(10px) brightness(.42) saturate(.7)}
+body .list-table .list-item:has(.data.tags a[href$="tag=Hentai"]):hover .data.image .link::before{filter:blur(18px) brightness(.4) saturate(.7)}
+body .list-table .list-item:has(.data.tags a[href$="tag=Hentai"]) .data.image .link::after{filter:blur(18px) brightness(.7) saturate(.8);clip-path:inset(0 round var(--cardR))}
+body .list-table .list-item:has(.data.tags a[href$="tag=Hentai"]):active .data.image .link::after{filter:none}
+body .list-table .list-item:has(.data.tags a[href$="tag=Hentai"]):hover{cursor:zoom-in}
 /* special tags: gold trophy badge for Award-winning (top-right; on favourite cards stacked under the ribbon; hidden
    on hover like it). The badge is drawn by MAL's empty, hidden status cell (not by the
    tag link), so "Award-winning" still shows by name in the hover tag list, with a gold trophy icon. */
@@ -522,12 +525,6 @@ def hd(path):
     return base + (".webp" if SIZE else "l.webp")
 
 
-def mosaic(path):
-    """16x23 version of a cover: scaled up with image-rendering:pixelated it becomes a mosaic censor (~400 bytes)."""
-    m = re.search(r"/images/(anime|manga)/(\d+)/(\d+)\.(?:jpg|jpeg|png|webp)", path or "")
-    return f"https://cdn.myanimelist.net/r/16x23/images/{m[1]}/{m[2]}/{m[3]}.webp" if m else None
-
-
 EXPLICIT_TAG = "Hentai"  # entries with this tag never show a sharp cover on the list page
 
 
@@ -624,10 +621,7 @@ def main():
             link_props = [f"--pvCover:url({url})"] if url else []
             explicit = EXPLICIT_TAG.lower() in [t.strip().lower() for t in str(it.get("tags") or "").split(",")]
             if explicit and url:
-                # censored: every place that shows this cover (card, hover backdrop, side cover) gets the mosaic,
-                # and MAL's own <img> is hidden. image-rendering is inherited by the link's pseudo-elements.
-                link_props = [f"--pvCover:url({mosaic(it.get(f'{kind}_image_path'))})", "image-rendering:pixelated",
-                              "--pvBadge:var(--censorBadge)"]
+                # censored by blur in CSS (generic :has rules on the tag); MAL's own unblurred <img> is hidden
                 rules.append(f"{link} img{{visibility:hidden}}")
             if url and _glow.get(glow_key(url)):
                 link_props.append(f"--pvGlow:{glow_hsl(_glow[glow_key(url)])}")
