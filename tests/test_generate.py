@@ -52,8 +52,10 @@ def test_side_cover_rules_cover_every_column_range():
     assert len(rules) == len(GRID_COLUMNS)
     for (lo, hi, n), rule in zip(GRID_COLUMNS, rules):
         flipped = re.findall(rf":nth-child\({n}n\+(\d+)\)", rule)
-        # the right half of the row (columns past the middle) gets the cover on the left
-        assert [int(b) - 1 for b in flipped] == list(range(n // 2 + n % 2 + 1, n + 1))
+        # the right half of the row (columns past the middle) gets the cover on the left; the same columns are
+        # listed twice: the side cover itself and, on explicit cards, MAL's <img> layer behind its frosted pane
+        assert [int(b) - 1 for b in flipped] == list(range(n // 2 + n % 2 + 1, n + 1)) * 2
+        assert ".link::after" in rule and ".link img" in rule
     # ranges are contiguous, so every width has exactly one rule
     assert all(GRID_COLUMNS[i][1] == GRID_COLUMNS[i + 1][0] for i in range(len(GRID_COLUMNS) - 1))
 
