@@ -330,11 +330,24 @@ body .list-table .list-item .data.title{border-radius:0 0 var(--cardR) var(--car
 body .list-item:hover .data.image .link::before{filter:blur(7px) brightness(.5) saturate(.8)}
 /* The theme deliberately leaves .data.title at z-index:auto for its notes panel. Raise it on hover so the
    anime title remains above the image backdrop, while the floating cover stays beside the card. */
-body .list-item:hover .data.title{z-index:6!important;opacity:1!important;visibility:visible}
+body .list-item:hover .data.title{z-index:12!important;opacity:1!important;visibility:visible}
+/* z 12 (not 6) so the NOTES panel inside the title cell layers above the tags column (z 10); the score/progress
+   cells that sit inside the title's area stay on top of it */
+body .list-item:hover :is(.data.score,.data.progress){z-index:14}
+/* NOTES toggles like MORE: while the panel is open, an invisible close target (the #number cell's ::after) sits
+   exactly over the NOTES label, latched with the same day-long visibility delay as the panel. Pressing it is a
+   press elsewhere on the card, which the theme already treats as "close". Label measured at (66.5, 8) in the card;
+   the number cell is at (12, 13), so the target is offset (54.5, -5). */
+body .list-table .list-item:hover .data.number{z-index:15}
+body .list-table .list-item .data.number::after{content:"";position:absolute;left:54.5px;top:-5px;width:50px;height:24px;
+  cursor:pointer;pointer-events:auto;visibility:hidden;transition:none}
+body .list-table .list-item:hover .data.number::after{visibility:collapse;transition:visibility 0s 86400s}
+body .list-table .list-item:hover:has(.notes:active) .data.number::after{visibility:visible;transition:none}
+body .list-table .list-item:hover .list-table-data:active:not(:has(.notes:active)) .data.number::after{visibility:collapse;transition:none}
 body .list-item:hover .data.title .link{position:relative;z-index:7}
 /* explicit (H-tagged) cards: blurred everywhere on the list page. Resting: a strong backdrop blur under an eye-off 18+
    badge and "EXPLICIT CONTENT". Hover: the details sit on a heavily blurred, darkened cover and the side cover is
-   blurred too (clip-path keeps its rounded edge crisp). Peek: a vertical "HOLD TO PEEK" tab straddles the hovered
+   blurred too (a frosted backdrop-filter pane over MAL's own <img>, so its edge, rim and glow stay crisp). Peek: a vertical "HOLD TO PEEK" tab straddles the hovered
    card's left edge (the score cell's free ::before; the cell isn't a link, so releasing never navigates); while it is
    held the side cover un-blurs. Overrides the theme's "Hide Hentai Covers"
    block with more specific selectors, so it also works while MAL still serves the old paste. */
@@ -345,7 +358,19 @@ body .list-table .list-item:has(.data.tags a[href$="tag=Hentai"]) .list-table-da
   -webkit-backdrop-filter:blur(18px) saturate(.7);backdrop-filter:blur(18px) saturate(.7);box-shadow:inset 0 0 0 1px hsla(var(--accent),.16);
   color:hsl(var(--textProminent));font:700 11.5px/20px var(--font);letter-spacing:3px;text-shadow:0 1px 6px hsla(0,0%,0%,.9)}
 body .list-table .list-item:has(.data.tags a[href$="tag=Hentai"]):hover .data.image .link::before{filter:blur(18px) brightness(.4) saturate(.7)}
-body .list-table .list-item:has(.data.tags a[href$="tag=Hentai"]) .data.image .link::after{filter:blur(18px) brightness(.7) saturate(.8);clip-path:inset(0 round var(--cardR))}
+/* side cover: MAL's own <img> is moved to exactly where the side cover sits (same box, slide and timing, one step
+   below it), and the side cover itself becomes a frosted pane over it: backdrop-filter blur + 18+ badge. A backdrop
+   blur respects the rounded box, so the edge stays crisp and the cover-coloured rim + glow (box-shadow) survive —
+   a plain filter would smear the edge and needed a clip that cut the glow off. Peek: no blur, HD cover. */
+body .list-table .list-item:has(.data.tags a[href$="tag=Hentai"]) .data.image .link img{
+  position:absolute!important;top:0;left:100%!important;right:auto;margin:0 0 0 12px;width:208px!important;height:297px!important;
+  max-width:none;object-fit:cover;border-radius:var(--cardR)!important;clip-path:none;filter:none!important;z-index:159;
+  pointer-events:none;visibility:visible!important;opacity:0;transform:translateX(-56px) scale(.96);transform-origin:center;
+  transition:opacity .55s ease-out .05s,transform .8s cubic-bezier(.25,.6,.3,1)!important}
+body .list-table>tbody.list-item:has(.data.tags a[href$="tag=Hentai"]):hover .data.image .link img{opacity:1;transform:translateX(0) scale(1)}
+body .list-table .list-item:has(.data.tags a[href$="tag=Hentai"]) .data.image .link::after{
+  background:var(--censorBadge) center/96px no-repeat,linear-gradient(hsla(var(--bg),.22),hsla(var(--bg),.22)) !important;
+  -webkit-backdrop-filter:blur(18px) saturate(.8);backdrop-filter:blur(18px) saturate(.8)}
 /* peek tab: the score cell sits at the card's bottom-left (12px in, 278px down), so offsets are from there:
    left -24px = 12px outside the card edge (clear of the info icons), top -128px = card centre */
 body .list-table .list-item:has(.data.tags a[href$="tag=Hentai"]) .data.score::before{
@@ -358,7 +383,8 @@ body .list-table .list-item:has(.data.tags a[href$="tag=Hentai"]) .data.score::b
 body .list-table .list-item:has(.data.tags a[href$="tag=Hentai"]):hover .data.score::before{opacity:1;pointer-events:auto}
 body .list-table .list-item:has(.data.tags a[href$="tag=Hentai"]) .data.score:hover::before{border-color:hsl(var(--accent))}
 body .list-table .list-item:has(.data.tags a[href$="tag=Hentai"]) .data.score:active::before{content:"\\f06e  PEEKING";background:hsl(var(--accent));color:hsl(var(--bg))}
-body .list-table .list-item:has(.data.tags a[href$="tag=Hentai"]):has(.data.score:active) .data.image .link::after{filter:none}
+body .list-table .list-item:has(.data.tags a[href$="tag=Hentai"]):has(.data.score:active) .data.image .link::after{
+  background:var(--pvCover) center/cover no-repeat !important;-webkit-backdrop-filter:none;backdrop-filter:none}
 /* special tags: gold trophy badge for Award-winning (top-right; on favourite cards stacked under the ribbon; hidden
    on hover like it). The badge is drawn by MAL's empty, hidden status cell (not by the
    tag link), so "Award-winning" still shows by name in the hover tag list, with a gold trophy icon. */
@@ -423,7 +449,9 @@ def side_cover_rules():
         cond = f"({lo}px <= width < {hi}px)" if lo and hi else f"(width < {hi}px)" if hi else f"(width >= {lo}px)"
         picks = ",".join(f":nth-child({n}n+{c + 1})" for c in range(n // 2 + n % 2 + 1, n + 1))
         out.append(f"@media {cond}{{body .list-table>tbody.list-item:is({picks}) .data.image .link::after"
-                   "{left:auto!important;right:100%;margin-left:0;margin-right:12px;transform:translateX(56px) scale(.96)}}")
+                   "{left:auto!important;right:100%;margin-left:0;margin-right:12px;transform:translateX(56px) scale(.96)}"
+                   f"body .list-table>tbody.list-item:is({picks}):has(.data.tags a[href$=\"tag=Hentai\"]) .data.image .link img"
+                   "{left:auto!important;right:100%;margin:0 12px 0 0;transform:translateX(56px) scale(.96)}}")
     return "\n".join(out)
 
 
@@ -637,8 +665,9 @@ def main():
             link_props = [f"--pvCover:url({url})"] if url else []
             explicit = EXPLICIT_TAG.lower() in [t.strip().lower() for t in str(it.get("tags") or "").split(",")]
             if explicit and url:
-                # censored by blur in CSS (generic :has rules on the tag); MAL's own unblurred <img> is hidden
-                rules.append(f"{link} img{{visibility:hidden}}")
+                # censored by blur in CSS (generic :has rules on the tag): MAL's own <img> moves behind the side
+                # cover, which blurs it with backdrop-filter (crisp rounded edge, rim and glow kept)
+                pass
             if url and _glow.get(glow_key(url)):
                 link_props.append(f"--pvGlow:{glow_hsl(_glow[glow_key(url)])}")
             done_n = it.get("num_watched_episodes" if kind == "anime" else "num_read_chapters") or 0
