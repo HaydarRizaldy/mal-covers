@@ -721,7 +721,11 @@ body #status-menu.fixed~.list-block .list-table .list-table-header{position:stic
 @media (max-width:926px){body #status-menu.fixed~.list-block #advanced-options-button{opacity:0;pointer-events:none}}
 /* stronger, longer faint fade behind the sticky bar: drawn inside the list's layer (under the slider, over the cards) instead of
    Brink's faint gradient on #status-menu, which painted over the slider */
-body .list-unit::before{content:"";position:fixed;top:0;left:0;right:0;z-index:29;height:120px;background:linear-gradient(to bottom,hsla(var(--bg),.9) 0,hsla(var(--bg),.7) 35%,hsla(var(--bg),.35) 65%,hsla(var(--bg),0) 100%);opacity:0;pointer-events:none;transition:opacity var(--timeMenu) var(--bezierFast)}
+/* header band: solid behind the tab row, short fade below; it sits above hovered cards (170) and the hover dim (150),
+   with the in-list controls (stats/flags/Filters 181, Order 182) above it, so cards always slide BEHIND the header */
+body .list-unit::before{content:"";position:fixed;top:0;left:0;right:0;z-index:180;height:92px;background:linear-gradient(to bottom,hsl(var(--bg)) 0,hsl(var(--bg)) 58px,hsla(var(--bg),.75) 70px,hsla(var(--bg),0) 100%);opacity:0;pointer-events:none;transition:opacity var(--timeMenu) var(--bezierFast)}
+body .list-block .list-unit .list-status-title{z-index:181}
+body .list-block .list-table>tbody:first-of-type{z-index:182}
 body #status-menu.fixed~.list-block .list-unit::before{opacity:1}
 body #status-menu.fixed::after{opacity:0}
 /* search box stays in the sticky tab bar when scrolled (Brink fades it out), level with the tabs */
@@ -784,6 +788,12 @@ background:hsla(var(--bgAlt),.85);color:hsl(var(--accent));box-shadow:0 6px 20px
 font:14px/1 "FontAwesome 4";text-shadow:none;text-decoration:none;opacity:.88;
 transition:transform var(--timeButton) var(--bezierFast),box-shadow var(--timeButton) var(--bezierFast),opacity var(--timeButton) var(--bezierFast)}
 body[data-query] #status-menu .status-button:hover::after{opacity:1;transform:translateY(-3px);box-shadow:0 9px 26px hsla(0,0%,0%,.55)}}
+/* ...and it scrolls instead of reloading: while the active tab is pressed the root becomes a mandatory snap
+   container whose only snap area is the banner, so the browser re-snaps to the top. The button also stops taking
+   the pointer while pressed, so the release lands on something else and no click (= no navigation) fires. */
+#cover-image-container{scroll-snap-align:start;scroll-margin-top:100px}
+html:has(#status-menu .status-button.on:active){scroll-snap-type:y mandatory}
+body[data-query] #status-menu .status-button.on:active::after{pointer-events:none}
 /* hover focus: a separate sharp cover card at its original size floats BESIDE the hovered card, the hovered card's
    own cover blurs into a backdrop for its readable details, and the rest dims. The preview is attached to the
    direct image link, so generated per-entry data uses the same href selector as the cover itself instead of
@@ -795,8 +805,8 @@ body .list-item{transform:none}
 /* Keep the image cell paintable before hover; otherwise content-visibility:auto can make the pseudo-cover
    appear only after it has already reached its final opacity/position, which looks like an instant pop. */
 body .list-item .data.image{content-visibility:visible}
-body .list-item:hover{content-visibility:visible;contain:none;z-index:200;transform:scale(1.02)}
-body .list-item:hover .data.image{content-visibility:visible;overflow:visible;z-index:1;border-radius:10px!important;background-clip:padding-box}
+body .list-item:hover{content-visibility:visible;contain:none;z-index:170;transform:scale(1.02)}
+body .list-item:hover .data.image{content-visibility:visible;overflow:visible;z-index:1;background-clip:padding-box}
 body .list-item .data.image .link::after{
   /* beside the card, top edges level; the side is chosen below by column */
   content:"";position:absolute;left:100% !important;right:auto;top:0;box-sizing:border-box;
@@ -815,14 +825,22 @@ body .list-item .data.image .link::after{
 @media (1598px <= width < 1821px){body .list-table>tbody.list-item:is(:nth-child(7n+6),:nth-child(7n+7),:nth-child(7n+8)) .data.image .link::after{left:auto!important;right:100%;margin-left:0;margin-right:12px;transform:translateX(16px) scale(.985)}}
 @media (width >= 1821px){body .list-table>tbody.list-item:is(:nth-child(8n+6),:nth-child(8n+7),:nth-child(8n+8),:nth-child(8n+9)) .data.image .link::after{left:auto!important;right:100%;margin-left:0;margin-right:12px;transform:translateX(16px) scale(.985)}}
 /* the dim lives on a stable element, not inside the card, so it fades in and out reliably. The hovered card
-   is raised above it by z-index:200 — no changes to its cells, so Brink's layout stays intact. */
+   is raised above it by z-index:170 (still under the header band) — no changes to its cells, so Brink's layout stays intact. */
 .list-block::after{content:"";position:fixed;inset:0;z-index:150;pointer-events:none;
   background:hsla(var(--bg),.62);opacity:0;transition:opacity .24s var(--ease)}
 body:has(.list-item:hover) .list-block::after{opacity:1}
 body .list-table>tbody.list-item:hover .data.image .link::after{opacity:1;transform:translateX(0) scale(1)}
 /* the hovered card's cover becomes a blurred backdrop; its details stay sharp and readable */
-body .list-item:hover .data.image .link{filter:none;background-image:none!important;border-radius:10px}
-body .list-item:hover .data.image .link::before{border-radius:10px;clip-path:inset(0 round 10px)}
+body .list-item:hover .data.image .link{filter:none;background-image:none!important}
+/* rounded cards, resting and hovered: one radius for the cell, MAL's own <img> (unclipped while hovered, it was the
+   square edge), the cover layer and the floating side cover. The link itself is not clipped — that would cut off
+   its ::after side cover. */
+:root{--cardR:12px}
+body .list-table .list-item .data.image,body .list-table .list-item:hover .data.image{border-radius:var(--cardR)!important}
+body .list-table .list-item .data.image .link{border-radius:var(--cardR)!important}
+body .list-table .list-item .data.image img,body .list-table .list-item .data.image .link::before{border-radius:var(--cardR)!important;clip-path:inset(0 round var(--cardR))}
+body .list-table .list-item .data.image .link::after{border-radius:var(--cardR)}
+body .list-table .list-item .data.title{border-radius:0 0 var(--cardR) var(--cardR)!important}
 body .list-item:hover .data.image .link::before{filter:blur(7px) brightness(.5) saturate(.8)}
 /* The theme deliberately leaves .data.title at z-index:auto for its notes panel. Raise it on hover so the
    anime title remains above the image backdrop, while the floating cover stays beside the card. */
