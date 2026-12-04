@@ -277,7 +277,7 @@ body[data-query] #status-menu .status-button:hover::after{opacity:1;transform:tr
    container whose only snap area is the banner, so the browser re-snaps to the top. The button also stops taking
    the pointer while pressed, so the release lands on something else and no click (= no navigation) fires. */
 #cover-image-container{scroll-snap-align:start;scroll-margin-top:100px}
-html:has(#status-menu .status-button.on:active){scroll-snap-type:y mandatory}
+html:has(#status-menu .status-button.on:active){scroll-snap-type:y mandatory;scroll-behavior:smooth}
 body[data-query] #status-menu .status-button.on:active::after{pointer-events:none}
 /* hover focus: a separate sharp cover card at its original size floats BESIDE the hovered card, the hovered card's
    own cover blurs into a backdrop for its readable details, and the rest dims. The preview is attached to the
