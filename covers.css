@@ -836,11 +836,15 @@ body .list-item .data.image .link::after{
 @media (1374px <= width < 1598px){body .list-table>tbody.list-item:is(:nth-child(6n+5),:nth-child(6n+6),:nth-child(6n+7)) .data.image .link::after{left:auto!important;right:100%;margin-left:0;margin-right:12px;transform:translateX(56px) scale(.96)}}
 @media (1598px <= width < 1821px){body .list-table>tbody.list-item:is(:nth-child(7n+6),:nth-child(7n+7),:nth-child(7n+8)) .data.image .link::after{left:auto!important;right:100%;margin-left:0;margin-right:12px;transform:translateX(56px) scale(.96)}}
 @media (width >= 1821px){body .list-table>tbody.list-item:is(:nth-child(8n+6),:nth-child(8n+7),:nth-child(8n+8),:nth-child(8n+9)) .data.image .link::after{left:auto!important;right:100%;margin-left:0;margin-right:12px;transform:translateX(56px) scale(.96)}}
-/* the dim lives on a stable element, not inside the card, so it fades in and out reliably. The hovered card
-   is raised above it by z-index:170 (still under the header band) — no changes to its cells, so Brink's layout stays intact. */
-.list-block::after{content:"";position:fixed;inset:0;z-index:150;pointer-events:none;
-  background:hsla(var(--bg),.62);opacity:0;transition:opacity .24s var(--ease)}
-body:has(.list-item:hover) .list-block::after{opacity:1}
+/* hover dim: every OTHER card fades its own overlay in, so moving between cards cross-fades (the card you leave
+   dims down while the next one brightens) instead of snapping. Un-dimming waits 200ms, so crossing the gap between
+   two cards doesn't flash the whole grid. (The old full-screen layer used an undefined var(--ease), which made its
+   transition invalid -> instant on/off "blink".) Card boxes are positioned (they take z-index on hover). The overlay
+   reaches 16px above the card so the TOP RATED tab dims too; over the gap it is bg-on-bg, i.e. invisible. */
+body .list-table>tbody.list-item::after{content:"";position:absolute;inset:-16px 0 0;z-index:60;border-radius:var(--cardR);
+  background:hsla(var(--bg),.62);pointer-events:none;opacity:0;transition:opacity .45s cubic-bezier(.4,0,.2,1) .2s}
+body:has(.list-item:hover) .list-table>tbody.list-item:not(:hover)::after{opacity:1;transition:opacity .4s cubic-bezier(.4,0,.2,1)}
+body .list-table>tbody.list-item:hover::after{opacity:0;transition:opacity .3s cubic-bezier(.4,0,.2,1)}
 body .list-table>tbody.list-item:hover .data.image .link::after{opacity:1;transform:translateX(0) scale(1)}
 /* the hovered card's cover becomes a blurred backdrop; its details stay sharp and readable */
 body .list-item:hover .data.image .link{filter:none;background-image:none!important}
