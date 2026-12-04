@@ -632,6 +632,16 @@ body .data :is(.score-8,.score-9,.score-10)::after{content:var(--topLabel,"\f005
 body .data .score-10{--rated:var(--gemRated,var(--goldRating))}
 body .data .score-9{--rated:var(--gemRated,var(--silverRating));--toggle:var(--gemToggle,var(--toggleTopRatingSilver))}
 body .data .score-8{--rated:var(--gemRated,var(--bronzeRating));--toggle:var(--gemToggle,var(--toggleTopRatingBronze))}
+/* TOP RATED / HIDDEN GEM rim: drawn on the card itself (.data.image::before, same box and corner curve) instead of the
+   theme's flat 6px-radius strip that sat above the card, so the line hugs the card's top edge and bends round its corners */
+body .list-item:has(.data.score .score-10){--cardRated:var(--gemRated,var(--goldRating));--cardTop:visible}
+body .list-item:has(.data.score .score-9){--cardRated:var(--gemRated,var(--silverRating));--cardTop:var(--gemToggle,var(--toggleTopRatingSilver))}
+body .list-item:has(.data.score .score-8){--cardRated:var(--gemRated,var(--bronzeRating));--cardTop:var(--gemToggle,var(--toggleTopRatingBronze))}
+body .data .score-label:is(.score-8,.score-9,.score-10)::before{content:none}
+/* the tab hangs from the card's top edge (level with the favourite ribbon) instead of straddling it */
+body .data .score-label:is(.score-8,.score-9,.score-10)::after{bottom:273px}
+body .list-table .list-item .data.image::before{content:"";position:absolute;inset:0;z-index:4;border-radius:var(--cardR);pointer-events:none;visibility:var(--cardTop,hidden);
+  box-shadow:inset 0 2px 0 hsla(var(--cardRated,var(--accent)),.9),inset 0 8px 8px -6px hsla(var(--cardRated,var(--accent)),.55),0 -3px 8px -4px hsl(var(--cardRated,var(--accent)))}
 /* keyboard: show a card's details while anything inside it has focus, like hover does */
 .list-item:focus-within{transform:scale(1)}
 .list-item:focus-within .data:not(.image),.list-item:focus-within .add-edit-more,.list-item:focus-within .notes,.list-item:focus-within .malicon,.list-item:focus-within .data.tags a{opacity:1}
