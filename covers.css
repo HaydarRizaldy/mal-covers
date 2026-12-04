@@ -4210,23 +4210,23 @@ div[style^="width: 300px;"] input+input {
 }
 
 [data-owner=""] {
-    --arrowUp: url(https://i.imgur.com/Cu2u9Hu.png);
-    --arrowRt: url(https://i.imgur.com/vqOtoms.png);
-    --arrowDn: url(https://i.imgur.com/0YI7VxA.png);
-    --arrowLt: url(https://i.imgur.com/BArw1oI.png)
+    --arrowUp: url(https://haydarrizaldy.github.io/mal-covers/assets/arrow-up.png);
+    --arrowRt: url(https://haydarrizaldy.github.io/mal-covers/assets/arrow-right.png);
+    --arrowDn: url(https://haydarrizaldy.github.io/mal-covers/assets/arrow-down.png);
+    --arrowLt: url(https://haydarrizaldy.github.io/mal-covers/assets/arrow-left.png)
 }
 
 [data-owner=""] .header .header-title {
-    background-image: url(https://i.imgur.com/g0WEEth.png)
+    background-image: url(https://haydarrizaldy.github.io/mal-covers/assets/header-title-visitor.png)
 }
 
 [data-owner=""] .list-menu-float:after,
 [data-owner=""] .list-container:before {
-    background-image: url(https://i.imgur.com/Ly6A4ph.png)
+    background-image: url(https://haydarrizaldy.github.io/mal-covers/assets/menu-visitor.png)
 }
 
 [data-owner=""] .list-unit .loading-space i {
-    background-image: url(https://i.imgur.com/1NLFsAe.png)
+    background-image: url(https://haydarrizaldy.github.io/mal-covers/assets/loading-visitor.png)
 }
 
 @-moz-document url-prefix() {
