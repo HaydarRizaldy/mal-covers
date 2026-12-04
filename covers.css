@@ -864,6 +864,9 @@ body .list-item:hover :is(.data.score,.data.progress){z-index:14}
    exactly over the NOTES label, latched with the same day-long visibility delay as the panel. Pressing it is a
    press elsewhere on the card, which the theme already treats as "close". Label measured at (66.5, 8) in the card;
    the number cell is at (12, 13), so the target is offset (54.5, -5). */
+/* MORE and NOTES panels use the card's corner curve (--cardR) instead of the theme's 5-6px. MORE sits flush with the
+   card's bottom edge, so all four corners match the card. */
+body .list-table .list-item .more-info,body .list-table .list-item .more-content,body .list-item .notes .text,body .list-item .notes textarea{border-radius:var(--cardR)}
 /* notes editing perf: the panel/editor are 96% opaque, so their backdrop blur was invisible but re-rendered over the
    blurred card on every keystroke and caret blink; drop it, and give the editor its own layer so its repaints don't
    touch the blurred cover underneath */
@@ -1046,6 +1049,7 @@ body.anime #tags-11499~.data.mal_score{--diff:"\2212 0.3 below\A ";--diffColor:v
 body.anime #tags-11617~.data.mal_score{--diff:"\2212 0.3 below\A ";--diffColor:var(--dropped)}
 body.anime #tags-11757~.data.mal_score{--diff:"\2212 3.2 below\A ";--diffColor:var(--dropped)}
 body.anime #tags-11827~.data.mal_score{--diff:"\2212 1.4 below\A ";--diffColor:var(--dropped)}
+.list-item:has(.data.image a[href^="/anime/11827/"]){--updated:"UPDATED"}
 body.anime #tags-11887~.data.mal_score{--diff:"+1.3 above\A ";--diffColor:var(--current)}
 body.anime #tags-12531~.data.mal_score{--diff:"+1.7 above\A ";--diffColor:var(--current)}
 body.anime #tags-13759~.data.mal_score{--diff:"+2.0 above\A ";--diffColor:var(--current)}
@@ -1221,6 +1225,7 @@ body.anime #tags-51212~.data.mal_score{--diff:"+0.5 above\A ";--diffColor:var(--
 body.anime #tags-51498~.data.mal_score{--diff:"+0.8 above\A ";--diffColor:var(--current)}
 body.anime #tags-51648~.data.mal_score{--diff:"+0.6 above\A ";--diffColor:var(--current)}
 body.anime #tags-51815~.data.mal_score{--diff:"\2212 1.5 below\A ";--diffColor:var(--dropped)}
+.list-item:has(.data.image a[href^="/anime/52034/"]){--updated:"UPDATED"}
 body.anime #tags-52173~.data.mal_score{--diff:"\2212 0.3 below\A ";--diffColor:var(--dropped)}
 body.anime #tags-52211~.data.mal_score{--diff:"+0.4 above\A ";--diffColor:var(--current)}
 body.anime #tags-52299~.data.mal_score{--diff:"\2212 0.1 below\A ";--diffColor:var(--dropped)}
@@ -1241,7 +1246,7 @@ body.anime #tags-53411~.data.mal_score{--diff:"+0.9 above\A ";--diffColor:var(--
 body.anime #tags-53434~.data.mal_score{--diff:"\2212 0.3 below\A ";--diffColor:var(--dropped)}
 body.anime #tags-53632~.data.mal_score{--diff:"+1.4 above\A ";--diffColor:var(--current)}
 body.anime #tags-53802~.data.mal_score{--diff:"+2.6 above\A ";--diffColor:var(--current)}
-.list-item:has(.data.image a[href^="/anime/53802/"]){--topLabel:"\f219  HIDDEN GEM";--gemRated:var(--accent);--gemToggle:visible}
+.list-item:has(.data.image a[href^="/anime/53802/"]){--updated:"UPDATED";--topLabel:"\f219  HIDDEN GEM";--gemRated:var(--accent);--gemToggle:visible}
 body.anime #tags-54234~.data.mal_score{--diff:"+2.8 above\A ";--diffColor:var(--current)}
 .list-item:has(.data.image a[href^="/anime/54234/"]){--topLabel:"\f219  HIDDEN GEM";--gemRated:var(--accent);--gemToggle:visible}
 body.anime #tags-54265~.data.mal_score{--diff:"\2212 1.1 below\A ";--diffColor:var(--dropped)}
