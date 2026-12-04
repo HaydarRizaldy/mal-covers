@@ -982,6 +982,10 @@ body #advanced-options .sort-widget input[type=radio]:disabled+label{opacity:.4;
 body #advanced-options .advanced-options-button a,body #advanced-options #fancybox-close{border-radius:7px}
 body #advanced-options .advanced-options-button a.btn-apply{background:hsl(var(--accent))!important;border-color:hsl(var(--accent));color:hsl(var(--bg));font-weight:700}
 body #advanced-options .advanced-options-button a.btn-apply:hover{filter:brightness(1.08);color:hsl(var(--bg))}
+/* toolbar controls (Filters, Order + its menu, flag switch, search) share the Filters popup's button look: 7px corners,
+   and the search box gets the popup fields' accent focus ring. The six status tabs keep their own style. */
+body .list-unit .list-status-title .stats a,body .list-table>tbody:first-of-type::before,body .list-unit .list-status-title .stats #show-stats-button,body #status-menu .search-container #search-box,body .list-table .list-table-header{border-radius:7px}
+body #status-menu .search-container #search-box:focus-within{box-shadow:0 0 0 3px hsla(var(--accent),.18)}
 /* MAL's own click handler slides the footer stats up/down: neutralise it */
 body .list-unit .list-stats{height:auto !important;overflow:visible !important;padding-top:0 !important;padding-bottom:0 !important;margin-top:0 !important;margin-bottom:0 !important}
 @media (max-width:926px){body .list-block{padding-top:152px;padding-bottom:80px}body .list-unit .list-status-title .text{left:calc(238px - 50vw);width:calc(100vw - 40px)}
