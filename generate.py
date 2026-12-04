@@ -344,6 +344,9 @@ body .list-item:hover :is(.data.score,.data.progress){z-index:14}
    exactly over the NOTES label, latched with the same day-long visibility delay as the panel. Pressing it is a
    press elsewhere on the card, which the theme already treats as "close". Label measured at (66.5, 8) in the card;
    the number cell is at (12, 13), so the target is offset (54.5, -5). */
+/* MORE and NOTES panels use the card's corner curve (--cardR) instead of the theme's 5-6px. MORE sits flush with the
+   card's bottom edge, so all four corners match the card. */
+body .list-table .list-item .more-info,body .list-table .list-item .more-content,body .list-item .notes .text,body .list-item .notes textarea{border-radius:var(--cardR)}
 /* notes editing perf: the panel/editor are 96% opaque, so their backdrop blur was invisible but re-rendered over the
    blurred card on every keystroke and caret blink; drop it, and give the editor its own layer so its repaints don't
    touch the blurred cover underneath */
