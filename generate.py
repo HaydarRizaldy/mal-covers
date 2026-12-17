@@ -398,15 +398,19 @@ body .list-table .list-item:has(.data.tags a[href$="tag=Hentai"]) .data.image .l
 /* peek tab: the score cell sits at the card's bottom-left (12px in, 278px down), so offsets are from there:
    left -24px = 12px outside the card edge (clear of the info icons), top -128px = card centre */
 body .list-table .list-item:has(.data.tags a[href$="tag=Hentai"]) .data.score::before{
-  content:"\\f070  HOLD TO PEEK";position:absolute;left:-24px;top:-128px;z-index:12;box-sizing:border-box;
+  content:"\\f070  HOLD TO PEEK" !important;position:absolute;left:-24px;top:-128px;z-index:12;box-sizing:border-box;
   padding:12px 0;width:20px;writing-mode:vertical-rl;transform:translateY(-50%) rotate(180deg);
   background:hsla(var(--bgAlt),.94);border:1px solid hsla(var(--accent),.45);border-radius:8px;
   box-shadow:0 4px 14px hsla(0,0%,0%,.5);color:hsl(var(--textProminent));font:700 10.5px/18px var(--font);
   letter-spacing:2px;white-space:nowrap;text-align:center;text-shadow:none;cursor:zoom-in;
   opacity:0;pointer-events:none;transition:opacity calc(var(--timeItem) * 1.5) var(--bezierFast),background .15s,color .15s}
 body .list-table .list-item:has(.data.tags a[href$="tag=Hentai"]):hover .data.score::before{opacity:1;pointer-events:auto}
+/* planned entries: the theme forces the score cell's ::before to "Planned" with !important (hence the !important above), and
+   the PLANNED tab hides the score cell; keep the cell (its text invisible) so the peek tab still exists there */
+body[data-query*='"status":6'] .list-table .list-item:has(.data.tags a[href$="tag=Hentai"]) .data.score{display:block;visibility:hidden}
+body .list-table .list-item:has(.data.tags a[href$="tag=Hentai"]) .data.score::before{visibility:visible}
 body .list-table .list-item:has(.data.tags a[href$="tag=Hentai"]) .data.score:hover::before{border-color:hsl(var(--accent))}
-body .list-table .list-item:has(.data.tags a[href$="tag=Hentai"]) .data.score:active::before{content:"\\f06e  PEEKING";background:hsl(var(--accent));color:hsl(var(--bg))}
+body .list-table .list-item:has(.data.tags a[href$="tag=Hentai"]) .data.score:active::before{content:"\\f06e  PEEKING" !important;background:hsl(var(--accent));color:hsl(var(--bg))}
 body .list-table .list-item:has(.data.tags a[href$="tag=Hentai"]):has(.data.score:active) .data.image .link::after{
   background:var(--pvCover) center/cover no-repeat !important;-webkit-backdrop-filter:none;backdrop-filter:none}
 /* special tags: gold trophy badge for Award-winning (top-right; on favourite cards stacked under the ribbon; hidden
