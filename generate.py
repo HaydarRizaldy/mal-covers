@@ -483,6 +483,16 @@ body #advanced-options .advanced-options-button a.btn-apply:hover{filter:brightn
    and the search box gets the popup fields' accent focus ring. The six status tabs keep their own style. */
 body .list-unit .list-status-title .stats a,body .list-table>tbody:first-of-type::before,body .list-unit .list-status-title .stats #show-stats-button,body #status-menu .search-container #search-box,body .list-table .list-table-header{border-radius:7px}
 body #status-menu .search-container #search-box:focus-within{box-shadow:0 0 0 3px hsla(var(--accent),.18)}
+/* one corner scale: cards 12px (--cardR), popups 14px (--popR), buttons/fields 7px (--ctlR), small chips 5px (--chipR).
+   The six status tabs keep their own look. */
+:root{--popR:14px;--ctlR:7px;--chipR:5px}
+body.ownlist #fancybox-outer,body #fancybox-inner,body #list-container~div .mal-modal-content{border-radius:var(--popR)!important}
+html body #fancybox-close,body div[style^="width: 300px;"] input,body .list-table .list-item .data.tags textarea{border-radius:var(--ctlR)}
+body .list-table .list-item:has(.data.tags a[href$="tag=Hentai"]) .data.score::before{border-radius:var(--ctlR)}
+body .list-table .list-item .data.image::after,body .data.title::before,body[data-owner="1"] .notes .text::after,body .list-item :focus-visible{border-radius:var(--chipR)}
+body .data .score-label:is(.score-8,.score-9,.score-10)::after{border-radius:0 0 var(--chipR) var(--chipR)}
+body .list-item .data.image .link::after{border-radius:var(--cardR)}
+body .list-table .list-item:has(.data.tags a[href$="tag=Hentai"]) .list-table-data::before{border-radius:var(--cardR)}
 /* MAL's own click handler slides the footer stats up/down: neutralise it */
 body .list-unit .list-stats{height:auto !important;overflow:visible !important;padding-top:0 !important;padding-bottom:0 !important;margin-top:0 !important;margin-bottom:0 !important}
 @media (max-width:926px){body .list-block{padding-top:152px;padding-bottom:80px}body .list-unit .list-status-title .text{left:calc(238px - 50vw);width:calc(100vw - 40px)}
