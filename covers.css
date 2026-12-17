@@ -847,7 +847,7 @@ body .list-item .data.image .link::after{
    two cards doesn't flash the whole grid. (The old full-screen layer used an undefined var(--ease), which made its
    transition invalid -> instant on/off "blink".) Card boxes are positioned (they take z-index on hover). The overlay
    reaches 16px above the card so the TOP RATED tab dims too; over the gap it is bg-on-bg, i.e. invisible. */
-body .list-table>tbody.list-item::after{content:"";position:absolute;inset:-16px 0 0;z-index:60;border-radius:var(--cardR);
+body .list-table>tbody.list-item::after{content:"";position:absolute;inset:-16px 0 0 -8px;z-index:60;border-radius:var(--cardR);
   background:hsla(var(--bg),.62);pointer-events:none;opacity:0;transition:opacity .45s cubic-bezier(.4,0,.2,1) .2s}
 body:has(.list-item:hover) .list-table>tbody.list-item:not(:hover)::after{opacity:1;transition:opacity .4s cubic-bezier(.4,0,.2,1)}
 body .list-table>tbody.list-item:hover::after{opacity:0;transition:opacity .3s cubic-bezier(.4,0,.2,1)}
@@ -1003,6 +1003,8 @@ body #advanced-options .advanced-options-button a.btn-apply:hover{filter:brightn
    and the search box gets the popup fields' accent focus ring. The six status tabs keep their own style. */
 body .list-unit .list-status-title .stats a,body .list-table>tbody:first-of-type::before,body .list-unit .list-status-title .stats #show-stats-button,body #status-menu .search-container #search-box,body .list-table .list-table-header{border-radius:7px}
 body #status-menu .search-container #search-box:focus-within{box-shadow:0 0 0 3px hsla(var(--accent),.18)}
+/* the dim reaches 8px left of each card (inset -8px, inside the 13.5px column gap) so the vertical status label
+   (AIRING / PUBLISHING / ON HIATUS / NOT YET AIRED, which hangs 7.5px past the card edge) dims with its card */
 /* one corner scale: cards 12px (--cardR), popups 14px (--popR), buttons/fields 7px (--ctlR), small chips 5px (--chipR).
    The six status tabs keep their own look. */
 :root{--popR:14px;--ctlR:7px;--chipR:5px}
