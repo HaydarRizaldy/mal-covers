@@ -48,14 +48,13 @@ def test_no_pseudo_class_after_pseudo_element():
 
 def test_side_cover_rules_cover_every_column_range():
     from generate import GRID_COLUMNS, side_cover_rules
-    rules = side_cover_rules().splitlines()
-    assert len(rules) == len(GRID_COLUMNS)
-    for (lo, hi, n), rule in zip(GRID_COLUMNS, rules):
-        flipped = re.findall(rf":nth-child\({n}n\+(\d+)\)", rule)
-        # the right half of the row (columns past the middle) gets the cover on the left; the same columns are
-        # listed twice: the side cover itself and, on explicit cards, MAL's <img> layer behind its frosted pane
-        assert [int(b) - 1 for b in flipped] == list(range(n // 2 + n % 2 + 1, n + 1)) * 2
-        assert ".link::after" in rule and ".link img" in rule
+    normal, favourites = side_cover_rules().split("@container style(--fav:1){")
+    for (lo, hi, n), rule, moved in zip(GRID_COLUMNS, normal.splitlines(), re.findall("@media.*", favourites), strict=True):
+        # the right half of the row (columns past the middle) gets the cover on the left
+        right_half = list(range(n // 2 + n % 2 + 1, n + 1))
+        assert [int(b) - 1 for b in re.findall(rf":nth-child\({n}n\+(\d+)\)", rule)] == right_half
+        # favourites first: the same columns, counted once in the favourites and once in the rest
+        assert [int(b) for b in re.findall(rf":nth-child\({n}n\+(\d+) of ", moved)] == right_half * 2
     # ranges are contiguous, so every width has exactly one rule
     assert all(GRID_COLUMNS[i][1] == GRID_COLUMNS[i + 1][0] for i in range(len(GRID_COLUMNS) - 1))
 
