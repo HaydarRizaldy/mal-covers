@@ -1335,7 +1335,6 @@ body.anime #tags-59457~.data.mal_score{--diff:"\2212 2.2 below\A ";--diffColor:v
 body.anime #tags-59632~.data.mal_score{--diff:"+0.7 above\A ";--diffColor:var(--current)}
 body.anime #tags-59730~.data.mal_score{--diff:"\2212 1.5 below\A ";--diffColor:var(--dropped)}
 body.anime #tags-61023~.data.mal_score{--diff:"\2212 0.7 below\A ";--diffColor:var(--dropped)}
-.list-item:has(.data.image a[href^="/anime/61578/"]){--airs:"\f017  SAT 22:30 WIB"}
 body.anime #tags-63046~.data.mal_score{--diff:"\2212 1.6 below\A ";--diffColor:var(--dropped)}
 /* English titles for the ENG/JP slider */
 .data.title a[href^="/anime/57/"]{--tEn:"Beck: Mongolian Chop Squad";--tJp:"Beck";--hasEn:1}
