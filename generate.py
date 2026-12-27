@@ -417,8 +417,8 @@ body .list-table .list-item:has(.data.tags a[href$="tag=Hentai"]) .data.score::b
   box-shadow:0 4px 14px hsla(0,0%,0%,.5);color:hsl(var(--textProminent));font:700 10.5px/18px var(--font);
   letter-spacing:2px;white-space:nowrap;text-align:center;text-shadow:none;cursor:zoom-in;
   opacity:0;pointer-events:none;transition:opacity calc(var(--timeItem) * 1.5) var(--bezierFast),background .15s,color .15s}
-/* cards with a vertical status label (PUBLISHING, NOT YET AIRED...): the tab starts below it
-   shortcut: clears labels up to 119px; "NOT YET PUBLISHED" (154px) would still touch it, no such entry on the list yet */
+/* cards with a vertical status label (PUBLISHING, NOT YET AIRED...): the tab starts below it.
+   It clears labels up to 119px; the longer "NOT YET PUBLISHED" is shrunk per entry in main() */
 body .list-table .list-item:has(.data.tags a[href$="tag=Hentai"]):has(:is(.content-status,.rewatching,.rereading):not([style*="none"])) .data.score::before{top:-81px}
 body .list-table .list-item:has(.data.tags a[href$="tag=Hentai"]):hover .data.score::before{opacity:1;pointer-events:auto}
 /* planned entries: the theme forces the score cell's ::before to "Planned" with !important (hence the !important above), and
@@ -818,6 +818,8 @@ def main():
                     props.append(f'--airs:"\\f017  {airs}"')
             if props:
                 per_entry.append(f".list-item:has({link}){{{';'.join(props)}}}")
+            if it.get("manga_publishing_status") == 3:  # the longest label: smaller, so it ends above the peek tab
+                per_entry.append(f".list-item:has({link}) .content-status{{font-size:9.5px!important;letter-spacing:.6px}}")
             # ENG/JP titles for the slider: both come from the anonymous feed, so JP stays romaji even when
             # the owner's MAL title-language setting renders the page's own title text in English
             jp = str(it.get(f"{kind}_title") or "").strip()
