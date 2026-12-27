@@ -394,6 +394,8 @@ body .list-table .list-item:has(.data.tags a[href$="tag=Hentai"]) .list-table-da
   background:var(--censorBadge) center 78px/92px no-repeat,radial-gradient(ellipse at 50% 42%,hsla(var(--bg),.3),hsla(var(--bg),.8) 78%);
   -webkit-backdrop-filter:blur(18px) saturate(.7);backdrop-filter:blur(18px) saturate(.7);box-shadow:inset 0 0 0 1px hsla(var(--accent),.16);
   color:hsl(var(--textProminent));font:700 11.5px/20px var(--font);letter-spacing:3px;text-shadow:0 1px 6px hsla(0,0%,0%,.9)}
+/* the vertical status label half-overlaps the card, so it goes above the censor layer (z 9) */
+body .list-item:has(.data.tags a[href$="tag=Hentai"]) :is(.content-status,.rewatching,.rereading){z-index:10}
 body .list-table .list-item:has(.data.tags a[href$="tag=Hentai"]):hover .data.image .link::before{filter:blur(18px) brightness(.4) saturate(.7)}
 /* side cover: MAL's own <img> is moved to exactly where the side cover sits (same box, slide and timing, one step
    below it), and the side cover itself becomes a frosted pane over it: backdrop-filter blur + 18+ badge. A backdrop
