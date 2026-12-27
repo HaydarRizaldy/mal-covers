@@ -80,7 +80,7 @@ body .data.image .link::before{background:linear-gradient(to right,hsla(var(--st
 /* dim Plan-to-watch covers in the ALL view so watched entries stand out; full colour on hover */
 .data.image{transition:filter calc(var(--timeItem)*2) var(--bezierFast)}
 /* ...but only once something is not planned: on an all-planned list (manga, for now) it would just grey out everything */
-body[data-query*='"status":7']:has(.list-item .data.status:not([class*="planto"])) .list-item:not(:hover):not(:focus-within) .data.status[class*="planto"]~.data.image{filter:saturate(.3) brightness(.62)}
+@container card not style(--open:1){body[data-query*='"status":7']:has(.list-item .data.status:not([class*="planto"])) .list-item:not(:hover) .data.status[class*="planto"]~.data.image{filter:saturate(.3) brightness(.62)}}
 /* UPDATED chip under the #number for recently changed entries */
 .data.image::after{content:var(--updated,none);position:absolute;top:33px;left:12px;z-index:2;padding:1px 6px;background:hsl(var(--accent));border-radius:3px;box-shadow:0 1px 4px hsla(0,0%,0%,50%);color:hsl(var(--bg));font:bold 9.5px/14px var(--font);letter-spacing:1px}
 /* your score vs MAL, in the hover info: "+2.6 above" / "MAL: 7.40" (per-entry --diff / --diffColor) */
@@ -129,19 +129,15 @@ body .data .score-label:is(.score-8,.score-9,.score-10)::after{bottom:273px}
 body .list-table .list-item .data.image::before{content:"";position:absolute;inset:0;z-index:4;border-radius:var(--cardR);pointer-events:none;visibility:var(--cardTop,hidden);
   box-shadow:inset 0 2px 0 hsla(var(--cardRated,var(--accent)),.9),inset 0 8px 8px -6px hsla(var(--cardRated,var(--accent)),.55),0 -3px 8px -4px hsl(var(--cardRated,var(--accent)))}
 /* keyboard: show a card's details while anything inside it has focus, like hover does */
-.list-item:focus-within{transform:scale(1)}
-.list-item:focus-within .data:not(.image),.list-item:focus-within .add-edit-more,.list-item:focus-within .notes,.list-item:focus-within .malicon,.list-item:focus-within .data.tags a{opacity:1}
-.list-item:focus-within .data.image .link{filter:none}
-.list-item:focus-within .data.image .link::before{filter:brightness(var(--imageBrightnessHov)) opacity(var(--imageBrightnessHov)) blur(var(--imageBlurHov))}
-.list-item:focus-within .data.tags span a[href*="=Favourite"]:not(:focus){opacity:0}
 .list-item :focus-visible{outline:2px solid hsl(var(--accent));outline-offset:2px;border-radius:3px}
 /* reduced motion: no card zoom, blur, slide or scroll glide; state changes stay as short fades (delays kept, so the click latches still work) */
 @media (prefers-reduced-motion:reduce){
-body .list-item,body .list-item:is(:hover,:focus-within){transform:scale(.95)}
-body .list-item:is(:hover,:focus-within) .data.image .link{filter:none}
-body .list-item:is(:hover,:focus-within) .data.image .link::before{filter:brightness(var(--imageBrightnessHov)) opacity(var(--imageBrightnessHov))}
+body .list-table>tbody.list-item{transform:none!important}
+@container card style(--open:1){body .list-item.list-item .data.image .link{filter:none}}
+@container card style(--open:1){body .list-item.list-item .data.image .link::before{filter:brightness(var(--imageBrightnessHov)) opacity(var(--imageBrightnessHov))}}
 body .more-content,body .notes .text,body .notes textarea{-webkit-backdrop-filter:none!important;backdrop-filter:none!important}
 *,*::before,*::after{transition-duration:.15s!important;animation-duration:.01ms!important;animation-iteration-count:1!important}
+body,body .list-table,body .list-table>tbody.list-item{transition-duration:0s!important} /* the click latches: a quick click would end mid-fade and be lost */
 body .list-table .list-item .data.image .link::after,body .list-table .list-item .data.image .link img{transform:none!important}
 body .list-menu-float,body .list-menu-float::after{transition:none!important}
 html,html:has(#status-menu .status-button.on:active){scroll-behavior:auto!important}}
@@ -190,8 +186,8 @@ body .data.title .link{line-height:calc(18px - 18px * var(--hasEn,0))}
 body .data.title .link::before,body .data.title .link::after{display:-webkit-box;-webkit-box-orient:vertical;-webkit-line-clamp:3;overflow:hidden}
 body .data.title .link::before{line-height:calc(18px * var(--E))}
 body .data.title .link::after{line-height:calc(18px - 18px * var(--E))}
-body .list-item:is(:hover,:focus-within) .data.title .link{max-height:none}
-body .list-item:is(:hover,:focus-within) .data.title .link::before,body .list-item:is(:hover,:focus-within) .data.title .link::after{-webkit-line-clamp:none}
+@container card style(--open:1){body .list-item.list-item .data.title .link{max-height:none}}
+@container card style(--open:1){body .list-item.list-item .data.title .link::before,body .list-item.list-item .data.title .link::after{-webkit-line-clamp:none}}
 body .data.title .link::before{content:var(--tEn,"");font-size:calc(13px * var(--E))}
 body .data.title .link::after{content:var(--tJp,"");font-size:calc(13px - 13px * var(--E))}
 body .list-unit .list-status-title .stats{display:block}
@@ -307,21 +303,55 @@ body[data-query] #status-menu .status-button:hover::after{opacity:1;transform:tr
 #cover-image-container{scroll-snap-align:start;scroll-margin-top:100px}
 html:has(#status-menu .status-button.on:active){scroll-snap-type:y mandatory;scroll-behavior:smooth}
 body[data-query] #status-menu .status-button.on:active::after{pointer-events:none}
-/* hover focus: a separate sharp cover card at its original size floats BESIDE the hovered card, the hovered card's
+/* open card: a separate sharp cover card at its original size floats BESIDE the open card, whose
    own cover blurs into a backdrop for its readable details, and the rest dims. The preview is attached to the
    direct image link, so generated per-entry data uses the same href selector as the cover itself instead of
    creating one relational :has() selector per card. Only transform/opacity animate — no visibility toggling,
    which would cut the fade-out short. --pvCover is inherited by the link pseudo-element. */
 /* Brink's permanent transform:scale(.95) is a containing block; neutralise it so the cover can sit beside the card.
    The image cell normally clips its cover, so it becomes overflow-visible only while its card is hovered. */
-body .list-item{transform:none}
 /* Keep the image cell paintable before hover; otherwise content-visibility:auto can make the pseudo-cover
    appear only after it has already reached its final opacity/position, which looks like an instant pop. */
 body .list-item .data.image{content-visibility:visible}
-body .list-item:hover{content-visibility:visible;contain:none;z-index:170;transform:scale(1.02)}
-body .list-item:hover .data.image{content-visibility:visible;overflow:visible;z-index:1;background-clip:padding-box}
+/* click to open. --open (per card) and --any (on the table: is some card open?) are latched like the flag switch: a press
+   sets them at once, and the way back to the resting value is delayed a day. Pressing a card opens it and closes the others;
+   pressing anywhere else, or the X (.data.status), closes it
+   (-1, not 0: a held transition already heads for 0, so a second 0 would not interrupt it); pressing a title or a MAL popup changes nothing.
+   Keyboard focus opens a card too. Everything that shows the details asks "@container card style(--open:1)".
+   content-visibility is latched the same way: `auto` clips the side cover, and a card cannot query its own state
+   (a card opened once keeps `visible`, which only costs its off-screen skipping). */
+@property --open{syntax:'<integer>';inherits:true;initial-value:0}
+@property --any{syntax:'<integer>';inherits:true;initial-value:0}
+body .list-table{--any:0;container-name:grid;transition:--any 0s 86400s}
+body .list-table>tbody.list-item{--open:0;container-name:card;cursor:pointer;z-index:calc(1 + 169*max(0,var(--open)));transform:scale(calc(1 + .02*max(0,var(--open))));
+  transition:transform calc(var(--timeItem)*1.6) var(--bezierSmooth),--open 0s 86400s,content-visibility 0s 86400s allow-discrete}
+body .list-table>tbody.list-item:hover{z-index:calc(2 + 168*max(0,var(--open)));transform:scale(1.02)}
+body:has(.list-item :focus-visible) .list-table>tbody.list-item:not(:has(:focus-visible)),
+:root:active:not(:has(.data.title .link:active,:where(#list-container)~:not(footer):active)) body .list-table>tbody.list-item:not(:active),
+body .list-table>tbody.list-item:has(.data.status:active){--open:-1;transition:transform calc(var(--timeItem)*1.6) var(--bezierSmooth),--open 0s}
+body .list-table>tbody.list-item:is(:active:not(:has(.data.status:active,.data.title .link:active)),:has(:focus-visible):not(:has(.data.status:active))){--open:1;content-visibility:visible;
+  transition:transform calc(var(--timeItem)*1.6) var(--bezierSmooth),--open 0s,content-visibility 0s allow-discrete}
+:root:active:not(:has(.data.title .link:active,:where(#list-container)~:not(footer):active)) body .list-table{--any:-1;transition:--any 0s}
+:root body .list-table:has(.list-item:active,.list-item :focus-visible):not(:has(.data.status:active,.data.title .link:active)){--any:1;transition:--any 0s}
+/* a closed card only takes the press that opens it, plus its title link; its details are there but invisible */
+@container card not style(--open:1){body .list-item .list-table-data *,body .list-item .more-info *{pointer-events:none!important}body .list-item .list-table-data .data.title .link{pointer-events:auto!important}}
+/* the details ignore the pointer for a moment after opening, so a double click on the cover cannot land on a tag link */
+@keyframes hz-arm{from{pointer-events:none}}
+@container card style(--open:1){body .list-item .list-table-data .data *{animation:hz-arm .35s step-end}}
+/* open: the side cover's area belongs to the card (it would otherwise press the card underneath), with an X in its corner.
+   The X is MAL's empty status cell, which the trophy badge uses while the card is closed. */
+@container card style(--open:1){
+body .list-table>tbody.list-item::before{content:"";position:absolute;top:0;left:var(--sL,100%);right:var(--sR,auto);margin:var(--sM,0 0 0 12px);width:208px;height:297px;z-index:19;cursor:default}
+body .list-table .list-item .list-table-data .data.status{display:block!important;position:absolute!important;top:8px!important;left:var(--xL,390px);right:auto!important;z-index:20!important;box-sizing:border-box;width:28px!important;height:28px!important;padding:0!important;border:1px solid hsla(var(--accent),.45)!important;border-radius:50%!important;background:hsla(var(--bg),.82)!important;box-shadow:0 2px 8px hsla(0,0%,0%,.5)!important;opacity:1!important;pointer-events:auto!important;cursor:pointer!important;transition:background .15s,scale var(--timeButton) var(--bezierFast)!important}
+body .list-table .list-item .list-table-data .data.status::before{content:"\\f00d"!important;display:block!important;color:hsl(var(--text))!important;font:14px/26px "FontAwesome 4"!important;text-align:center;text-shadow:none}
+body .list-table .list-item .list-table-data .data.status:hover{background:hsl(var(--accent))!important}
+body .list-table .list-item .list-table-data .data.status:hover::before{color:hsl(var(--bg))!important}
+body .list-table .list-item .list-table-data .data.status:active{scale:.94}}
+body .list-item:hover .data.image{overflow:visible;background-clip:padding-box}
+@container card style(--open:1){body .list-item.list-item .data.image{overflow:visible;z-index:1;background-clip:padding-box}}
 /* glow in the cover's own dominant colour (--pvGlow, computed at build time; accent when the cover is grey) */
 body .list-item:hover .data.image .link{box-shadow:0 0 0 1px hsla(var(--pvGlow,var(--accent)),.6),0 0 18px 3px hsla(var(--pvGlow,var(--accent)),.45)}
+@container card style(--open:1){body .list-item.list-item .data.image .link{box-shadow:0 0 0 1px hsla(var(--pvGlow,var(--accent)),.6),0 0 18px 3px hsla(var(--pvGlow,var(--accent)),.45)}}
 body .list-item .data.image .link::after{
   /* beside the card, top edges level; the side is chosen below by column */
   content:"";position:absolute;left:var(--sL,100%) !important;right:var(--sR,auto);top:0;box-sizing:border-box;
@@ -334,19 +364,15 @@ body .list-item .data.image .link::after{
 }
 /* cards in the right half of a row get the cover on their left (generated from GRID_COLUMNS below) */
 /*@side-covers*/
-/* hover dim: every OTHER card fades its own overlay in, so moving between cards cross-fades (the card you leave
-   dims down while the next one brightens) instead of snapping. Un-dimming waits 200ms, so crossing the gap between
-   two cards doesn't flash the whole grid. (The old full-screen layer used an undefined var(--ease), which made its
-   transition invalid -> instant on/off "blink".) Card boxes are positioned (they take z-index on hover). The overlay
-   reaches 16px above the card so the TOP RATED tab dims too; over the gap it is bg-on-bg, i.e. invisible. */
+/* dim while a card is open: every OTHER card fades its own overlay in, so switching cards cross-fades instead of snapping.
+   The overlay reaches 16px above the card so the TOP RATED tab dims too; over the gap it is bg-on-bg, i.e. invisible. */
 body .list-table>tbody.list-item::after{content:"";position:absolute;inset:-16px 0 0 -8px;z-index:60;border-radius:var(--cardR);
-  background:hsla(var(--bg),.62);pointer-events:none;opacity:0;transition:opacity .45s cubic-bezier(.4,0,.2,1) .2s}
-body:has(.list-item:hover) .list-table>tbody.list-item:not(:hover)::after{opacity:1;transition:opacity .4s cubic-bezier(.4,0,.2,1)}
-body .list-table>tbody.list-item:hover::after{opacity:0;transition:opacity .3s cubic-bezier(.4,0,.2,1)}
-/* slow entrance on hover only: leaving is quick, so old covers do not linger while moving across cards */
-body .list-table>tbody.list-item:hover .data.image .link::after{opacity:1;transform:translateX(0) scale(1);transition:opacity .55s ease-out .05s,transform .8s cubic-bezier(.25,.6,.3,1) !important}
+  background:hsla(var(--bg),.62);pointer-events:none;opacity:0;transition:opacity .3s cubic-bezier(.4,0,.2,1)}
+@container grid style(--any:1){@container card not style(--open:1){body .list-table>tbody.list-item::after{opacity:1;transition:opacity .4s cubic-bezier(.4,0,.2,1)}}}
+/* slow entrance, quick exit */
+@container card style(--open:1){body .list-table>tbody.list-item.list-item .data.image .link::after{opacity:1;transform:translateX(0) scale(1);transition:opacity .55s ease-out .05s,transform .8s cubic-bezier(.25,.6,.3,1) !important}}
 /* the hovered card's cover becomes a blurred backdrop; its details stay sharp and readable */
-body .list-item:hover .data.image .link{filter:none;background-image:none!important}
+@container card style(--open:1){body .list-item.list-item .data.image .link{filter:none;background-image:none!important}}
 /* rounded cards, resting and hovered: one radius for the cell, MAL's own <img> (unclipped while hovered, it was the
    square edge), the cover layer and the floating side cover. The link itself is not clipped — that would cut off
    its ::after side cover. */
@@ -356,13 +382,13 @@ body .list-table .list-item .data.image .link{border-radius:var(--cardR)!importa
 body .list-table .list-item .data.image img,body .list-table .list-item .data.image .link::before{border-radius:var(--cardR)!important;clip-path:inset(0 round var(--cardR))}
 body .list-table .list-item .data.image .link::after{border-radius:var(--cardR)}
 body .list-table .list-item .data.title{border-radius:0 0 var(--cardR) var(--cardR)!important}
-body .list-item:hover .data.image .link::before{filter:blur(7px) brightness(.5) saturate(.8)}
+@container card style(--open:1){body .list-item.list-item .data.image .link::before{filter:blur(7px) brightness(.5) saturate(.8)}}
 /* The theme deliberately leaves .data.title at z-index:auto for its notes panel. Raise it on hover so the
    anime title remains above the image backdrop, while the floating cover stays beside the card. */
-body .list-item:hover .data.title{z-index:12!important;opacity:1!important;visibility:visible}
+@container card style(--open:1){body .list-item.list-item .data.title{z-index:12!important;opacity:1!important;visibility:visible}}
 /* z 12 (not 6) so the NOTES panel inside the title cell layers above the tags column (z 10); the score/progress
    cells that sit inside the title's area stay on top of it */
-body .list-item:hover :is(.data.score,.data.progress){z-index:14}
+@container card style(--open:1){body .list-item.list-item :is(.data.score,.data.progress){z-index:14}}
 /* NOTES toggles like MORE: while the panel is open, an invisible close target (the #number cell's ::after) sits
    exactly over the NOTES label, latched with the same day-long visibility delay as the panel. Pressing it is a
    press elsewhere on the card, which the theme already treats as "close". Label measured at (66.5, 8) in the card;
@@ -375,13 +401,13 @@ body .list-table .list-item .more-info,body .list-table .list-item .more-content
    touch the blurred cover underneath */
 body .list-item .notes .text,body .list-item .notes textarea{-webkit-backdrop-filter:none!important;backdrop-filter:none!important}
 body .list-item .notes textarea{will-change:transform;contain:content}
-body .list-table .list-item:hover .data.number{z-index:15}
+@container card style(--open:1){body .list-table .list-item.list-item .data.number{z-index:15}}
 body .list-table .list-item .data.number::after{content:"";position:absolute;left:54.5px;top:-5px;width:50px;height:24px;
   cursor:pointer;pointer-events:auto;visibility:hidden;transition:none}
-body .list-table .list-item:hover .data.number::after{visibility:collapse;transition:visibility 0s 86400s}
-body .list-table .list-item:hover:has(.notes:active) .data.number::after{visibility:visible;transition:none}
-body .list-table .list-item:hover .list-table-data:active:not(:has(.notes:active)) .data.number::after{visibility:collapse;transition:none}
-body .list-item:hover .data.title .link{position:relative;z-index:7}
+@container card style(--open:1){body .list-table .list-item.list-item .data.number::after{visibility:collapse;transition:visibility 0s 86400s}}
+@container card style(--open:1){body .list-table .list-item.list-item:has(.notes:active) .data.number::after{visibility:visible;transition:none}}
+@container card style(--open:1){body .list-table .list-item.list-item .list-table-data:active:not(:has(.notes:active)) .data.number::after{visibility:collapse;transition:none}}
+@container card style(--open:1){body .list-item.list-item .data.title .link{position:relative;z-index:7}}
 /* explicit (H-tagged) cards: blurred everywhere on the list page. Resting: a strong backdrop blur under an eye-off 18+
    badge and "EXPLICIT CONTENT". Hover: the details sit on a heavily blurred, darkened cover and the side cover is
    blurred too (a frosted backdrop-filter pane over MAL's own <img>, so its edge, rim and glow stay crisp). Peek: a vertical "HOLD TO PEEK" tab straddles the hovered
@@ -396,7 +422,7 @@ body .list-table .list-item:has(.data.tags a[href$="tag=Hentai"]) .list-table-da
   color:hsl(var(--textProminent));font:700 11.5px/20px var(--font);letter-spacing:3px;text-shadow:0 1px 6px hsla(0,0%,0%,.9)}
 /* the vertical status label half-overlaps the card, so it goes above the censor layer (z 9) */
 body .list-item:has(.data.tags a[href$="tag=Hentai"]) :is(.content-status,.rewatching,.rereading){z-index:10}
-body .list-table .list-item:has(.data.tags a[href$="tag=Hentai"]):hover .data.image .link::before{filter:blur(18px) brightness(.4) saturate(.7)}
+@container card style(--open:1){body .list-table .list-item.list-item:has(.data.tags a[href$="tag=Hentai"]) .data.image .link::before{filter:blur(18px) brightness(.4) saturate(.7)}}
 /* side cover: MAL's own <img> is moved to exactly where the side cover sits (same box, slide and timing, one step
    below it), and the side cover itself becomes a frosted pane over it: backdrop-filter blur + 18+ badge. A backdrop
    blur respects the rounded box, so the edge stays crisp and the cover-coloured rim + glow (box-shadow) survive —
@@ -406,7 +432,7 @@ body .list-table .list-item:has(.data.tags a[href$="tag=Hentai"]) .data.image .l
   max-width:none;object-fit:cover;border-radius:var(--cardR)!important;clip-path:none;filter:none!important;z-index:159;
   pointer-events:none;visibility:visible!important;opacity:0;transform:translateX(var(--sX,-56px)) scale(.96);transform-origin:center;
   transition:opacity .2s ease-out,transform .2s ease-out!important}
-body .list-table>tbody.list-item:has(.data.tags a[href$="tag=Hentai"]):hover .data.image .link img{opacity:1;transform:translateX(0) scale(1);transition:opacity .55s ease-out .05s,transform .8s cubic-bezier(.25,.6,.3,1)!important}
+@container card style(--open:1){body .list-table>tbody.list-item.list-item:has(.data.tags a[href$="tag=Hentai"]) .data.image .link img{opacity:1;transform:translateX(0) scale(1);transition:opacity .55s ease-out .05s,transform .8s cubic-bezier(.25,.6,.3,1)!important}}
 body .list-table .list-item:has(.data.tags a[href$="tag=Hentai"]) .data.image .link::after{
   background:var(--censorBadge) center/96px no-repeat,linear-gradient(hsla(var(--bg),.22),hsla(var(--bg),.22)) !important;
   -webkit-backdrop-filter:blur(18px) saturate(.8);backdrop-filter:blur(18px) saturate(.8)}
@@ -422,7 +448,7 @@ body .list-table .list-item:has(.data.tags a[href$="tag=Hentai"]) .data.score::b
 /* cards with a vertical status label (PUBLISHING, NOT YET AIRED...): the tab starts below it.
    It clears labels up to 119px; the longer "NOT YET PUBLISHED" is shrunk per entry in main() */
 body .list-table .list-item:has(.data.tags a[href$="tag=Hentai"]):has(:is(.content-status,.rewatching,.rereading):not([style*="none"])) .data.score::before{top:-81px}
-body .list-table .list-item:has(.data.tags a[href$="tag=Hentai"]):hover .data.score::before{opacity:1;pointer-events:auto}
+@container card style(--open:1){body .list-table .list-item.list-item:has(.data.tags a[href$="tag=Hentai"]) .data.score::before{opacity:1;pointer-events:auto}}
 /* planned entries: the theme forces the score cell's ::before to "Planned" with !important (hence the !important above), and
    the PLANNED tab hides the score cell; keep the cell (its text invisible) so the peek tab still exists there */
 body[data-query*='"status":6'] .list-table .list-item:has(.data.tags a[href$="tag=Hentai"]) .data.score{display:block;visibility:hidden}
@@ -437,7 +463,6 @@ body .list-table .list-item:has(.data.tags a[href$="tag=Hentai"]):has(.data.scor
 body .list-item:has(.data.tags a[href$="tag=Award-winning"]) .data.status{display:block;position:absolute;z-index:11;top:42px;right:16px;width:24px;height:24px;padding:0;background:hsla(var(--bg),.8);border:1px solid hsla(48,95%,55%,.85);border-radius:50%;box-shadow:0 0 8px hsla(48,95%,55%,.45);opacity:1;pointer-events:none;transition:opacity calc(var(--timeItem) * 1.5) var(--bezierFast)}
 body .list-item:has(.data.tags a[href$="tag=Award-winning"]) .data.status::before{content:"\\f091";display:block;color:hsl(48,95%,58%);font:12px/22px "FontAwesome 4";text-align:center;text-shadow:none}
 body .list-item:not(:has(a[href*="=Favourite"])):has(.data.tags a[href$="tag=Award-winning"]) .data.status{top:6px}
-body .list-item:is(:hover,:focus-within):has(.data.tags a[href$="tag=Award-winning"]) .data.status{opacity:0}
 body .data.tags span a[href$="tag=Award-winning"]::after{content:"\\f091";color:hsl(48,95%,58%)}
 /* hover info: tighter tag rows (19px -> 16px) so up to 11 tags clear the title */
 body .data.tags span a{margin-bottom:1px}
@@ -447,7 +472,7 @@ body .list-item:has(.data.tags span a) .data.genre{display:none}
    A scroll-driven animation shows it only when the column really overflows (an inactive scroll timeline = no
    animation = stays at opacity 0) and fades it out as you reach the bottom. Browsers without it: no fade. */
 body .list-table-data::after{content:"";order:99;position:sticky;bottom:0;z-index:6;flex:0 0 18px;width:100%;margin-top:-18px;background:linear-gradient(to bottom,hsla(var(--bg),0),hsla(var(--bg),.85));opacity:0;visibility:hidden;pointer-events:none;animation:colfade linear both;animation-timeline:scroll(nearest block)}
-body .list-item:is(:hover,:focus-within) .list-table-data::after{visibility:visible}
+@container card style(--open:1){body .list-item.list-item .list-table-data::after{visibility:visible}}
 @keyframes colfade{from{opacity:1}to{opacity:0}}
 /* keyboard focus ring on the language switch, like the cards */
 body .list-unit .list-status-title .stats #show-stats-button:focus-visible{outline:2px solid hsl(var(--accent));outline-offset:2px}
@@ -518,7 +543,7 @@ body .list-table .list-item .data.image::after,body .data.title::before,body[dat
 body .data .score-label:is(.score-8,.score-9,.score-10)::after{border-radius:0 0 var(--chipR) var(--chipR)}
 /* while NOTES / ADD / MORE show, the tab moves up off them */
 body .data .score-label:is(.score-8,.score-9,.score-10)::after{transition:transform var(--timeButton) var(--bezierFast)}
-body .list-item:is(:hover,:focus-within) .data .score-label:is(.score-8,.score-9,.score-10)::after{transform:translate(-50%,-9px);border-radius:var(--chipR)}
+@container card style(--open:1){body .list-item.list-item .data .score-label:is(.score-8,.score-9,.score-10)::after{transform:translate(-50%,-9px);border-radius:var(--chipR)}}
 body .list-item .data.image .link::after{border-radius:var(--cardR)}
 body .list-table .list-item:has(.data.tags a[href$="tag=Hentai"]) .list-table-data::before{border-radius:var(--cardR)}
 /* MAL's own click handler slides the footer stats up/down: neutralise it */
@@ -559,7 +584,7 @@ def side_cover_rules():
     keeps the right side, where one column of room is enough). The header tbody is child 1, so card i is
     child i + 1. Favourites first (--fav:1) reorders the cards, so there columns are counted within the
     favourites and within the rest, and a full-width break makes the rest start on a new row."""
-    left = "{--sL:auto;--sR:100%;--sM:0 12px 0 0;--sX:56px}"
+    left = "{--sL:auto;--sR:100%;--sM:0 12px 0 0;--sX:56px;--xL:-48px}"
     fav = '.list-item:has(.data.tags a[href*="=Favourite"])'
     rest = '.list-item:not(:has(.data.tags a[href*="=Favourite"]))'
     out, moved = [], []
@@ -572,7 +597,7 @@ def side_cover_rules():
         moved.append(f"@media {cond}{{body .list-table>tbody.list-item:is({picks}){left}}}")
     return "\n".join(out + ["@container style(--fav:1){",
                             'body .list-table::before{content:"";flex:0 0 100%;height:0}',
-                            "body .list-table>tbody.list-item:nth-child(n){--sL:100%;--sR:auto;--sM:0 0 0 12px;--sX:-56px}",
+                            "body .list-table>tbody.list-item:nth-child(n){--sL:100%;--sR:auto;--sM:0 0 0 12px;--sX:-56px;--xL:390px}",
                             *moved, "}"])
 
 

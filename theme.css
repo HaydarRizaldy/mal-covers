@@ -1091,8 +1091,10 @@ tbody:first-of-type,
     cursor: default
 }
 
-.list-item:hover .data:not(.image) {
+@container card style(--open:1){
+.list-item.list-item .data:not(.image) {
     opacity: 1
+}
 }
 
 .list-table .list-table-data .data a {
@@ -1108,12 +1110,16 @@ tbody:first-of-type,
     pointer-events: none
 }
 
-.list-item:not(:hover) .list-table-data {
+@container card not style(--open:1){
+.list-item.list-item .list-table-data {
     scrollbar-color: transparent transparent
 }
+}
 
-.list-item:not(:hover) .list-table-data::-webkit-scrollbar-thumb {
+@container card not style(--open:1){
+.list-item.list-item .list-table-data::-webkit-scrollbar-thumb {
     background: transparent
+}
 }
 
 .list-table-data::-webkit-scrollbar {
@@ -1183,8 +1189,10 @@ tbody:first-of-type,
     transition: filter var(--timeItem) var(--bezierFast) !important
 }
 
-.list-item:hover .data.image .link {
+@container card style(--open:1){
+.list-item.list-item .data.image .link {
     filter: brightness(var(--imageBrightnessHov)) opacity(var(--imageBrightnessHov)) blur(var(--imageBlurHov))
+}
 }
 
 .data.image .link:before {
@@ -1252,8 +1260,10 @@ div[class^="icon-watch"] {
     transition: opacity calc(var(--timeItem) * 1.5) var(--bezierFast)
 }
 
-.list-item:hover .malicon {
+@container card style(--open:1){
+.list-item.list-item .malicon {
     opacity: 1
+}
 }
 
 .malicon:after {
@@ -1303,8 +1313,10 @@ div[class^="icon-watch"] {
     transition: inherit
 }
 
-.list-item:hover .add-edit-more {
+@container card style(--open:1){
+.list-item.list-item .add-edit-more {
     opacity: 1
+}
 }
 
 .add-edit-more span {
@@ -1339,7 +1351,11 @@ div[class^="icon-watch"] {
     pointer-events: none
 }
 
-.list-item:hover .notes,
+@container card style(--open:1){
+.list-item.list-item .notes {
+    opacity: 1
+}
+}
 .notes:has(textarea) {
     opacity: 1
 }
@@ -1403,25 +1419,33 @@ div[class^="icon-watch"] {
     transition: none
 }
 
-.list-item:hover .notes .text {
+@container card style(--open:1){
+.list-item.list-item .notes .text {
     visibility: collapse;
     transition: visibility 0s 86400s
 }
+}
 
-@starting-style {
-    .list-item:hover .notes .text {
-        visibility: visible
+@container card style(--open:1) {
+    @starting-style {
+        .list-item.list-item .notes .text {
+            visibility: visible
+        }
     }
 }
 
-.list-item:hover .notes:active .text {
+@container card style(--open:1){
+.list-item.list-item .notes:active .text {
     visibility: visible;
     transition: none
 }
+}
 
-.list-item:hover .list-table-data:active:not(:has(.notes:active)) .notes .text {
+@container card style(--open:1){
+.list-item.list-item .list-table-data:active:not(:has(.notes:active)) .notes .text {
     visibility: collapse;
     transition: none
+}
 }
 
 .notes textarea {
@@ -1649,10 +1673,10 @@ div[class^="icon-watch"] {
     transition: all var(--timeItem) var(--bezierFast)
 }
 
-.list-item:hover .plantowatch~.data.progress span:first-of-type,
-.list-item:hover .plantoread~.data.chapter span:first-of-type,
-.list-item:hover .plantoread~.data.volume span:first-of-type {
+@container card style(--open:1){
+.list-item.list-item .plantowatch~.data.progress span:first-of-type,.list-item.list-item .plantoread~.data.chapter span:first-of-type,.list-item.list-item .plantoread~.data.volume span:first-of-type {
     opacity: 1
+}
 }
 
 .progress span:nth-of-type(2),
@@ -1686,9 +1710,11 @@ span:nth-of-type(2):after {
     transition: all var(--timeItem) var(--bezierFast)
 }
 
-[data-owner="1"] .list-item:hover span:nth-of-type(2):after {
+@container card style(--open:1){
+[data-owner="1"] .list-item.list-item span:nth-of-type(2):after {
     color: transparent;
     text-shadow: none
+}
 }
 
 .list-table .list-item .data [class^="icon-add-"] {
@@ -1702,9 +1728,11 @@ span:nth-of-type(2):after {
     transition: all var(--timeItem) var(--bezierFast)
 }
 
-.list-table .list-item:hover .data [class^="icon-add-"] {
+@container card style(--open:1){
+.list-table .list-item.list-item .data [class^="icon-add-"] {
     color: hsla(var(--text), 83%) !important;
     text-shadow: inherit
+}
 }
 
 [class^="icon-add-"] i:before {
@@ -1801,7 +1829,11 @@ span:nth-of-type(2):after {
     text-transform: uppercase
 }
 
-.list-item:not(:hover) :nth-child(2):not(.number)~.data.type,
+@container card not style(--open:1){
+.list-item.list-item :nth-child(2):not(.number)~.data.type {
+    opacity: var(--numberOpacity)
+}
+}
 .data.number {
     opacity: var(--numberOpacity)
 }
@@ -2008,8 +2040,10 @@ span:nth-of-type(2):after {
     pointer-events: none
 }
 
-.list-item:hover .more-info {
+@container card style(--open:1){
+.list-item.list-item .more-info {
     opacity: 1
+}
 }
 
 .more-info td,
@@ -2641,9 +2675,11 @@ div[style="padding-top: 8px"] {
     transition: opacity calc(var(--timeItem) * 1.5) var(--bezierFast);
 }
 
-.list-item:hover .data.tags span a[href*="=Favourite"] {
+@container card style(--open:1){
+.list-item.list-item .data.tags span a[href*="=Favourite"] {
     opacity: 0;
     pointer-events: none;
+}
 }
 
 .data.tags span a[href*="=Favourite"]::before {
@@ -2684,8 +2720,10 @@ div[style="padding-top: 8px"] {
     pointer-events: none;
 }
 
-.list-item:is(:hover, :focus-within) .list-table-data:before {
+@container card style(--open:1){
+.list-item.list-item .list-table-data:before {
     opacity: 0;
+}
 }
 
 @supports not (backdrop-filter: blur(4px)) {
@@ -2749,6 +2787,8 @@ div[style="padding-top: 8px"] {
         opacity calc(var(--timeItem) * 1.5) var(--bezierFast);
 }
 
-.list-item:hover .data.tags a {
+@container card style(--open:1){
+.list-item.list-item .data.tags a {
     opacity: 1;
+}
 }

@@ -72,3 +72,12 @@ def test_cover_colour_picks_the_vivid_hue_and_glow_hsl_tunes_it():
     assert generate.glow_hsl(raw).endswith("%,64%")
     grey = _io.BytesIO(); Image.new("RGB", (40, 56), (90, 90, 90)).save(grey, "PNG")
     assert generate.cover_colour(grey.getvalue()) == ""
+
+
+def test_card_details_open_on_click_not_hover():
+    from generate import EXTRA_CSS, THEME
+    # hover may only zoom, glow and lift the planned dim; anything inside the card belongs to style(--open:1)
+    hover = [l for l in re.sub(r"/\*.*?\*/", "", EXTRA_CSS + THEME, flags=re.S).splitlines() if re.search(r"\.list-item(:has\([^)]*\))?:hover", l)]
+    assert not [l for l in hover if re.search(r"\.data\.title|\.notes|\.more-info|\.data\.tags span|link::after", l)]
+    # nested :has() is invalid and silently drops the whole rule
+    assert not re.search(r":has\((?:[^()]|\((?:[^()]|\([^()]*\))*\))*:has\(", EXTRA_CSS)
