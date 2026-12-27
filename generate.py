@@ -79,7 +79,8 @@ body .data.image .link{background-image:none!important}
 body .data.image .link::before{background:linear-gradient(to right,hsla(var(--statusColor,var(--accent)),calc(.95 * max(var(--progOn,0),var(--allView,0)))) var(--prog,100%),hsla(var(--text),calc(.18 * var(--progOn,0))) var(--prog,100%)) left bottom/100% 3px no-repeat,linear-gradient(to top,hsla(var(--bg),var(--imageFade)) 0,hsla(var(--bg),calc(var(--imageFade) * .6)) 20%,transparent 45%),var(--pvCover,none) center/cover no-repeat}
 /* dim Plan-to-watch covers in the ALL view so watched entries stand out; full colour on hover */
 .data.image{transition:filter calc(var(--timeItem)*2) var(--bezierFast)}
-[data-query*='"status":7'] .list-item:not(:hover):not(:focus-within) .data.status[class*="planto"]~.data.image{filter:saturate(.3) brightness(.62)}
+/* ...but only once something is not planned: on an all-planned list (manga, for now) it would just grey out everything */
+body[data-query*='"status":7']:has(.list-item .data.status:not([class*="planto"])) .list-item:not(:hover):not(:focus-within) .data.status[class*="planto"]~.data.image{filter:saturate(.3) brightness(.62)}
 /* UPDATED chip under the #number for recently changed entries */
 .data.image::after{content:var(--updated,none);position:absolute;top:33px;left:12px;z-index:2;padding:1px 6px;background:hsl(var(--accent));border-radius:3px;box-shadow:0 1px 4px hsla(0,0%,0%,50%);color:hsl(var(--bg));font:bold 9.5px/14px var(--font);letter-spacing:1px}
 /* your score vs MAL, in the hover info: "+2.6 above" / "MAL: 7.40" (per-entry --diff / --diffColor) */
@@ -416,6 +417,9 @@ body .list-table .list-item:has(.data.tags a[href$="tag=Hentai"]) .data.score::b
   box-shadow:0 4px 14px hsla(0,0%,0%,.5);color:hsl(var(--textProminent));font:700 10.5px/18px var(--font);
   letter-spacing:2px;white-space:nowrap;text-align:center;text-shadow:none;cursor:zoom-in;
   opacity:0;pointer-events:none;transition:opacity calc(var(--timeItem) * 1.5) var(--bezierFast),background .15s,color .15s}
+/* cards with a vertical status label (PUBLISHING, NOT YET AIRED...): the tab starts below it
+   shortcut: clears labels up to 119px; "NOT YET PUBLISHED" (154px) would still touch it, no such entry on the list yet */
+body .list-table .list-item:has(.data.tags a[href$="tag=Hentai"]):has(:is(.content-status,.rewatching,.rereading):not([style*="none"])) .data.score::before{top:-81px}
 body .list-table .list-item:has(.data.tags a[href$="tag=Hentai"]):hover .data.score::before{opacity:1;pointer-events:auto}
 /* planned entries: the theme forces the score cell's ::before to "Planned" with !important (hence the !important above), and
    the PLANNED tab hides the score cell; keep the cell (its text invisible) so the peek tab still exists there */

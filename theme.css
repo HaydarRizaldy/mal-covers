@@ -1970,7 +1970,7 @@ span:nth-of-type(2):after {
 }
 
 .data.priority:after {
-    content: "\f005"
+    content: "\f024"
 }
 
 .data.priority {
